@@ -31,7 +31,7 @@ function buildPicker(app) {
   $("picker").append(...CATALOGUE.map((p) => h("li", { class: "programme", "data-desk": p.site },
     h("div", { class: "programme-name" }, h("strong", {}, p.en), " ", h("span", { lang: "ko" }, p.ko)),
     h("p", { class: "programme-facts" }, `${p.who}. ${p.pays}. ${DESKS[p.site].name}.`),
-    h("div", { class: "programme-picks" }, box("held", "Already had it", p), box("want", "Want it", p)))));
+    h("div", { class: "programme-picks" }, box("held", "Had it in an earlier year", p), box("want", "Want it, or got it this year", p)))));
 }
 
 function receipt(r) {

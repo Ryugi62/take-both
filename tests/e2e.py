@@ -133,7 +133,7 @@ with sync_playwright() as p:
                 ids = ["youth"] if "Youth" in json.dumps(body["messages"][-1]) else ["local"]
                 return "Sure, ask me anything." if lazy or done else [("website_get_exclusion_rules", {"programmes": ids})]
             if done == 0:
-                return [("website_set_choices", {"held": ["pre"], "want": ["youth", "local"]})]
+                return [("website_set_choices", {"earlier": ["pre"], "this_year": ["youth"], "want": ["local"]})]
             if done == 1:
                 todo = json.loads(tool_results(body)[0]["content"])
                 todo = todo.get("result", todo) if "askNow" not in json.dumps(todo.get("askNow", "")) else todo
@@ -165,7 +165,7 @@ with sync_playwright() as p:
         done = len(tool_results(body))
         if "website_get_exclusion_rules" in tools or "website_set_choices" not in tools:
             return letter
-        return [[("website_set_choices", {"held": [], "want": ["global", "region"]})], [("agency_letter_writer", {"request": "write it"})], "done"][min(done, 2)]
+        return [[("website_set_choices", {"earlier": [], "this_year": [], "want": ["global", "region"]})], [("agency_letter_writer", {"request": "write it"})], "done"][min(done, 2)]
 
     scripted(page, steps, [])
     say(page, "Write the agency a message about Global Startup Academy and the Regional Startup Package")

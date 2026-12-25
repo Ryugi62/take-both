@@ -43,14 +43,16 @@ export class App {
   }
 
   /** For the assistant: set the choices and say whom to ask. */
-  static setChoices(args) {
-    const set = App.choose(args);
+  static setChoices({ earlier = [], this_year = [], want = [] }) {
+    // Anything from this year is judged against the rest as a same-year pair, never as earlier funding.
+    const now = [...this_year, ...want];
+    const set = App.choose({ held: earlier.filter((id) => !this_year.includes(id)), want: now });
     if (!set.ok) return set;
     App.chosenThisTurn = true;
     if (!App.want.length) return { ok: false, reason: "No wanted programme was recognised. Ask the visitor which programmes they want." };
     const names = (ids) => ids.map((id) => CATALOGUE.find((c) => c.id === id).en);
     return {
-      ok: true, alreadyHad: names(App.held), wants: names(App.want),
+      ok: true, signedInAnEarlierYear: names(App.held), thisYearOrNext: names(App.want),
       askNow: Object.entries(App.needed()).map(([desk, ids]) => ({ tool: DESKS[desk].network, request: requestText(ids, CATALOGUE) })),
       then: "Call every tool in askNow with exactly that request, then call website_get_answers.",
     };

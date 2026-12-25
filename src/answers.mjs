@@ -86,7 +86,7 @@ export function replyText({ held, want }, result, catalogue, desks) {
   const names = (ids) => ids.map((id) => catalogue.find((c) => c.id === id).en).join(", ");
   const lines = answerLines(result, catalogue);
   return [
-    `I read this as: ${held.length ? `you had ${names(held)}; ` : ""}you want ${names(want)}.`,
+    `I read this as: ${held.length ? `you signed ${names(held)} in an earlier year; ` : ""}${want.length > 1 ? "this year or next, you want" : "now you want"} ${names(want)}.`,
     ...lines.sameYear, ...lines.afterEarlier, lines.order,
     result.notChecked.length ? `Not checked: ${result.notChecked.map((id) => desks[id].name).join(", ")}. That is not a yes.` : "",
     "This answer is worked out from the notices, not written by the AI. The receipts are on the page. The agency decides.",

@@ -58,7 +58,7 @@ def reading(model, q, pages, ids):
 
 def site(model, q, front, page):
     messages = [{"role": "system", "content": front["system"]}, {"role": "user", "content": q["text"]}]
-    held, want, asked, calls, final, error = [], [], [], [], None, None
+    chosen, asked, calls, final, error = {}, [], [], None, None
     for _ in range(12):
         msg, _u = model(messages, front["tools"])
         if msg.get("error"): error = msg["error"]; break
@@ -71,22 +71,22 @@ def site(model, q, front, page):
             except ValueError: args = {}
             calls.append([name, args])
             if name == "website_set_choices":
-                held, want = args.get("held") or [], args.get("want") or []
-                out = page(held=held, want=want, asked=asked)["set"]
-            elif name == "website_get_answers": out = page(held=held, want=want, asked=asked)["get"]
+                chosen = {k: args.get(k) or [] for k in ("earlier", "this_year", "want")}
+                out = page(**chosen, asked=asked)["set"]
+            elif name == "website_get_answers": out = page(**chosen, asked=asked)["get"]
             elif name.endswith("_desk"):
                 again = name in asked
                 asked.append(name)
                 out = {"text": "Skipped: already asked." if again else "The clauses are on the page. Call website_get_answers."}
             else: out = {"text": "Nothing needs asking."}
             messages.append({"role": "tool", "tool_call_id": c.get("id", ""), "name": name, "content": json.dumps(out if name.endswith("_desk") else {"status": "succeeded", "result": out}, ensure_ascii=False)})
-    shown = page(held=held, want=want, asked=asked)["page"]
+    shown = page(**chosen, asked=asked)["page"]
     a, b = q["ids"]
     answer = None
     if shown and q["kind"] == "same": answer = next((p["answer"] for p in shown["pairs"] if {p["a"], p["b"]} == {a, b}), None)
     if shown and q["kind"] == "after": answer = next((p["answer"] for p in shown["after"] if (p["first"], p["then"]) == (a, b)), None)
     right = {"same": (set(), {a, b}), "after": ({a}, {b})}[q["kind"]]
-    return {"answer": same_group(answer) if answer else None, "raw": answer, "choices_right": (set(held), set(want)) == right, "held": held, "want": want, "calls": calls,
+    return {"answer": same_group(answer) if answer else None, "raw": answer, "choices_right": bool(shown) and (set(shown["held"]), set(shown["want"])) == right, "chosen": chosen, "shown": shown, "calls": calls,
             "reply": final, "said_label": bool(answer and final and LABELS[answer] in final.upper()), "error": error}
 
 
