@@ -352,6 +352,21 @@ with sync_playwright() as p:
               want in text.lower() and box and 0 <= box["y"] and box["y"] + box["height"] <= 800 and page.inner_text("#note").strip() == "", (text, box, page.inner_text("#note")))
         check(f"the failed letter line ({case}) has no developer words and names the settings once",
               not any(w in text for w in ("http", "CORS", "fetch")) and text.lower().count("settings") <= 1, text)
+        # The same press with the button on the bottom edge: the line would land below the screen.
+        # A press higher up already shows the line, and then the page must stay where it is.
+        for w, h in ((320, 640), (390, 844), (1280, 800)):
+            page.set_viewport_size({"width": w, "height": h})
+            for place, edge in (("bottom edge", True), ("middle", False)):
+                button.evaluate("(b, edge) => { const r = b.getBoundingClientRect(); scrollBy({ top: edge ? r.bottom - innerHeight + 8 : r.top - innerHeight / 2, behavior: 'instant' }); }", edge)
+                page.wait_for_timeout(200)
+                before = page.evaluate("scrollY")
+                button.click()
+                page.wait_for_function("document.querySelector('.askline .note') && !document.querySelector('[data-letter][disabled]')", timeout=30000)
+                page.wait_for_timeout(900)
+                box, after = page.locator(".askline .note").first.bounding_box(), page.evaluate("scrollY")
+                seen = 0 <= box["y"] and box["y"] + box["height"] <= h
+                check(f"a letter that failed ({case}) from the {place} at {w} is in view" + ("" if edge else " and the page stays put"),
+                      seen and (edge or after == before), (box, h, before, after))
         page.context.close()
 
     page = open_main(browser)
@@ -359,6 +374,37 @@ with sync_playwright() as p:
     page.reload()
     page.wait_for_function("window.__nsweb")
     check("the open tab survives a reload", page.get_attribute('[data-tab="say"]', "aria-selected") == "true" and page.locator("#words").is_visible())
+    page.context.close()
+
+    # A letter that was written, from a button on the bottom edge, shows up without scrolling. So does
+    # a refused turn from the text box, whose line sits above the box and can be past the top.
+    page = open_main(browser)
+    page.set_viewport_size({"width": 390, "height": 640})
+    pick(page, want=["global", "kexport"])
+    answer(page, ["allow", "allow"])
+    unfold(page)
+    page.fill("#ns-key", "test-key-not-real")
+    page.click("#ns-apply")
+    page.wait_for_function("window.__nsweb && document.querySelector('#assistant-status').textContent.includes('connected')", timeout=15000)
+    scripted(page, lambda body, _n: letter, [])
+    page.locator("[data-letter]").first.evaluate("b => scrollBy({ top: b.getBoundingClientRect().bottom - innerHeight + 8, behavior: 'instant' })")
+    page.wait_for_timeout(200)
+    page.locator("[data-letter]").first.click()
+    page.wait_for_selector(".letter", timeout=30000)
+    page.wait_for_timeout(900)
+    box = page.locator(".letter").first.bounding_box()
+    check("a letter written from the bottom edge is in view", 0 <= box["y"] and box["y"] + box["height"] <= 640, box)
+    page.unroute("https://api.otari.ai/**")
+    page.route("https://api.otari.ai/**", lambda route: route.abort())
+    page.click('[data-tab="say"]')
+    page.fill("#words", "Can I take two of these?")
+    page.locator("#send").evaluate("b => scrollBy({ top: b.getBoundingClientRect().top - 8, behavior: 'instant' })")
+    page.wait_for_timeout(200)
+    page.click("#send")
+    page.wait_for_selector("#note .note", timeout=30000)
+    page.wait_for_timeout(900)
+    box = page.locator("#note .note").bounding_box()
+    check("a refused turn from the text box is in view", 0 <= box["y"] and box["y"] + box["height"] <= 640, box)
     page.context.close()
 
     # A model that answers with a question instead of filling the choices leaves the page quiet.

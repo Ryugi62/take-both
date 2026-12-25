@@ -41,6 +41,7 @@ For founders in Korea (and the people who advise them) who are about to sign a s
 - AC-5 Given a desk agent that skips its tool, when it was allowed, then the page reads the clauses itself. (`tests/e2e.py`)
 - AC-6 Every Korean sentence is found on the page it cites. (`tests/quotes.test.mjs`)
 - AC-7 A desk's reply counts only for its own programmes and only with a source. (`tests/answers.test.mjs`)
+- AC-8 Given a button at the edge of the screen, when its turn fails or answers just past that edge, then the page moves only until the line is in view, and stays put when it already is. (`tests/e2e.py`)
 
 ## 6. Layout
 data/ (clauses) → src/ (decisions and words) → sites/ (pages) → scripts/build.mjs → dist/

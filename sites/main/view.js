@@ -177,7 +177,7 @@ function card(x, big, open) {
   const one = x.oneSided
     ? `<p class="one"><span class="half" aria-hidden="true"><i class="${x.receipts[0].from === x.a ? "on" : "off"}"></i><i class="${x.receipts[0].from === x.b ? "on" : "off"}"></i></span>Only the ${esc(deskName(by[x.receipts[0].from].site))} says this.</p>` : "";
   const letter = view.letters[key];
-  const ask = x.ask ? `<div class="askline"><p><b>Ask the agency:</b> ${esc(x.ask)}</p><div class="acts"><button class="btn slim" type="button" data-copy="${esc(x.ask)}">Copy the question</button>${letter ? "" : `<button class="btn slim" type="button" data-letter="${key}" ${view.writing === key ? "disabled" : ""}>${view.writing === key ? "Writing…" : "Write it in Korean"}</button>`}</div>${view.letterTrouble?.key === key ? `<p class="note" role="alert"><b>The letter was not written.</b> ${esc(view.letterTrouble.text)}</p>` : ""}${letter ? `<p class="letter" lang="ko">${esc(letter)}</p><div class="acts"><button class="btn slim" type="button" data-copy="${esc(letter)}">Copy the Korean</button></div>` : ""}</div>` : "";
+  const ask = x.ask ? `<div class="askline"><p><b>Ask the agency:</b> ${esc(x.ask)}</p><div class="acts"><button class="btn slim" type="button" data-copy="${esc(x.ask)}" data-for="${key}">Copy the question</button>${letter ? "" : `<button class="btn slim" type="button" data-letter="${key}" ${view.writing === key ? "disabled" : ""}>${view.writing === key ? "Writing…" : "Write it in Korean"}</button>`}</div>${view.letterTrouble?.key === key ? `<p class="note" role="alert"><b>The letter was not written.</b> ${esc(view.letterTrouble.text)}</p>` : ""}${letter ? `<p class="letter" lang="ko">${esc(letter)}</p><div class="acts"><button class="btn slim" type="button" data-copy="${esc(letter)}">Copy the Korean</button></div>` : ""}</div>` : "";
   return `<li class="pair ${big ? "big" : ""}" data-a="${a}">${glyph(a)}<div><strong class="word">${word}</strong><h4>${esc(title)}</h4><p class="why">${esc(strip(x.text))}</p>${one}</div><div class="full">${show}${ask}</div></li>`;
 }
 
@@ -241,6 +241,22 @@ function drawAnswers() {
 function bringIntoView(el, pad = 16) {
   const top = el.getBoundingClientRect().top + scrollY - pad;
   scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+}
+
+/**
+ * What a turn came back with can land just past the edge of the screen its button was pressed on,
+ * and then the press looks like it did nothing. Moves the page only as far as it takes, and only
+ * for a visitor who is still at that button. The gap below clears the fixed bar.
+ */
+function reveal(line, button) {
+  const at = button?.getBoundingClientRect();
+  if (!line || !at || at.bottom <= 0 || at.top >= innerHeight) return;
+  const box = line.getBoundingClientRect();
+  const bar = $("#bar");
+  const floor = innerHeight - (bar.hidden ? 0 : bar.offsetHeight);
+  if (box.top >= 0 && box.bottom <= floor) return;
+  const by = box.top < 0 ? box.top - 16 : Math.min(box.bottom - (innerHeight - 88), box.top - 16);
+  scrollBy({ top: by, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 /** The card shown before any contact with a desk. Resolves allow, always or decline. */
@@ -399,7 +415,15 @@ export function watch(live) {
       if (letter) view.letterTrouble = { key: letter, text: troubleText(error) };
       else view.trouble = troubleText(error);
       throw error;
-    } finally { view.busy = false; render(app); }
+    } finally {
+      view.busy = false;
+      render(app);
+      // A letter that was written takes its button's place, so the row of buttons stands for it.
+      const card = letter && $(`[data-copy][data-for="${letter}"]`)?.closest(".askline");
+      if (card) reveal(card.querySelector(".note, .letter"), card.querySelector(".acts"));
+      else if (view.trouble) reveal($("#note .note"), $("#send"));
+      else if (view.said) reveal($("#say .readas"), $("#send"));
+    }
   };
 }
 
