@@ -156,5 +156,13 @@ with sync_playwright() as p:
         page.context.close()
     browser.close()
 
+if os.environ.get("SAVE_REQUESTS"):
+    # The exact prompts and tools the runtime sends, for measure/.
+    sent = {}
+    for b in bodies:
+        tools = [t["function"]["name"] for t in b.get("tools", [])]
+        key = "front" if "website_set_choices" in tools else b["messages"][0]["content"].split(",")[0].replace("You are the clerk at the ", "")
+        sent[key] = {"system": b["messages"][0]["content"], "tools": b["tools"], "last": b["messages"][-3:]}
+    json.dump(sent, open(os.environ["SAVE_REQUESTS"], "w"), ensure_ascii=False, indent=1)
 print(f"{sum(checks)}/{len(checks)} passed")
 sys.exit(0 if all(checks) else 1)

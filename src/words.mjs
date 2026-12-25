@@ -53,6 +53,6 @@ export function planText(held, want, result, book) {
   if (!result.best) return held.length ? "None of these is open to you after what you already had." : "None of these works.";
   if (result.dropped.length) return `No order covers all of them. The most you can take, one a year: ${names(result.best.order)}. Left out: ${list(result.dropped.map(book.name))}.`;
   if (want.length === 1) return "";
-  if (result.workable === result.tried) return `One a year, any order works. No notice blocks any of the ${result.tried}.`;
+  if (result.workable === result.tried) return `One a year, no notice blocks any order.`;
   return `One a year, ${orders}: ${names(result.best.order)}${result.workable > 1 ? " is the clearest" : ""}.`;
 }
