@@ -164,7 +164,7 @@ export const PROGRAMMES = [
         pre: "예비창업패키지", early: "초기창업패키지(일반형)", scaleup: "창업도약패키지(일반형)", univ: "창업중심대학", restart: "재도전성공패키지", youth: "창업성공패키지(청년창업사관학교)" } },
       { kind: "year_no", page: 12, ko: "지역창업패키지는 타 창업사업화와 동시수행 가능하나, 투자연계형 창업패키지와 동시수행 불가", en: "The Regional Startup Package can run together with other startup programmes, but not with this one.", on: { region: "투자연계형 창업패키지와 동시수행 불가" } },
       { kind: "year_listed_only", page: 12, listPage: 16, ko: "동시수행이 불가한 중앙정부, 공공기관의 창업사업화 지원사업은 ｢참고1. 2026년 동시수행 불가 창업지원사업 목록｣에서 확인(목록에 포함되지 않은 사업은 동시수행 가능)", en: "The programmes that cannot be run together are the ones on the list; a programme that is not on the list can be run together.",
-        scope: "the thirty-six programmes listed on page 16" },
+        scope: "the 34 programmes listed on page 16 (numbered to 36, with 5 and 8 missing)" },
       { kind: "other_year", page: 6, ko: "현재 수행 중인 창업지원사업의 연도가 2026년이 아닌 경우 사업 선정·수행 여부, 잔여 협약기간에 관계 없이 신청·선정 가능", en: "If the programme you are running is not a 2026 one, you may apply whatever time is left on it." },
     ],
   },

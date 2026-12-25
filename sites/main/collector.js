@@ -8,6 +8,7 @@ import { readReply, requestText } from "./answers.mjs";
 
 const ACTION = "get_exclusion_rules";
 const WAIT_MS = 15000;
+const SAID = "take-both-said";
 const within = (promise, ms) => {
   let timer;
   const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("The desk did not answer in time.")), ms); });
@@ -21,6 +22,19 @@ export class Collector {
     this.onChange = onChange;
     this.rules = {};
     this.status = Object.fromEntries(Object.keys(desks).map((id) => [id, "idle"]));
+    // Saving an AI key reloads the page. What the desks already said is kept for the session,
+    // so the visitor is not asked to allow the same desks again for answers already on screen.
+    try {
+      const back = JSON.parse(sessionStorage.getItem(SAID) || "{}");
+      Object.assign(this.rules, back.rules || {});
+      for (const desk of back.answered || []) if (desk in this.status) this.status[desk] = "answered";
+    } catch { /* nothing kept, or a private window */ }
+  }
+
+  keep() {
+    try {
+      sessionStorage.setItem(SAID, JSON.stringify({ rules: this.rules, answered: Object.keys(this.status).filter((d) => this.status[d] === "answered") }));
+    } catch { /* a private window can refuse */ }
   }
 
   set(desk, status) { this.status[desk] = status; this.onChange(); }
@@ -29,6 +43,7 @@ export class Collector {
   accept(desk, reply, asked) {
     Object.assign(this.rules, readReply(reply, desk, asked, this.catalogue));
     this.set(desk, "answered");
+    this.keep();
   }
 
   /** Watch the runtime: which desks the visitor allowed, and what each desk's read returned. */

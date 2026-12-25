@@ -267,13 +267,16 @@ with sync_playwright() as p:
     check("a refresh keeps what was ticked",
           page.is_checked('input[data-list="want"][data-id="pre"]') and page.is_checked('input[data-list="want"][data-id="local"]'),
           page.inner_text("#picker")[:200])
+    check("a refresh keeps what the desks already said",
+          page.locator('#answers li.pair').count() >= 1 and page.locator("#askbar [data-ask]").count() == 0
+          and page.locator('#answers li[data-a="wait"]').count() == 0, page.inner_text("#answers")[:300])
     page.uncheck('input[data-list="want"][data-id="pre"]')
     page.uncheck('input[data-list="want"][data-id="local"]')
-    pick(page, want=["pre", "local"])
+    pick(page, want=["early", "strong"])
     page.click("#askbar [data-ask]")
     page.wait_for_selector("#consents .consent")
-    page.uncheck('input[data-list="want"][data-id="pre"]')
-    page.uncheck('input[data-list="want"][data-id="local"]')
+    page.uncheck('input[data-list="want"][data-id="early"]')
+    page.uncheck('input[data-list="want"][data-id="strong"]')
     check("a card for choices that are gone is taken back",
           page.locator("#consents .consent").count() == 0 and "You declined" not in page.inner_text("#desks"), page.inner_text("#desks"))
     page.context.close()
@@ -320,6 +323,43 @@ with sync_playwright() as p:
         note = page.inner_text("#note")
         check(f"{case} is said on the page", "did not go through" in note and want in note.lower(), note)
         page.context.close()
+
+    # A letter asked for from an answer card far down the page fails where it was pressed, and a
+    # lost connection is told without URLs. The open tab survives the reload a saved key causes.
+    for case, fail, want in (("a refused key", "key", "key"), ("a lost connection", "drop", "could not be reached")):
+        page = open_main(browser)
+        page.set_viewport_size({"width": 390, "height": 800})
+        pick(page, want=["global", "kexport"])
+        answer(page, ["allow", "allow"])
+        unfold(page)
+        page.fill("#ns-key", "test-key-not-real")
+        page.click("#ns-apply")
+        page.wait_for_function("window.__nsweb && document.querySelector('#assistant-status').textContent.includes('connected')", timeout=15000)
+        if fail == "key":
+            page.route("https://api.otari.ai/**", lambda route: route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*"})
+                       if route.request.method == "OPTIONS" else
+                       route.fulfill(status=401, headers={"access-control-allow-origin": "*", "content-type": "application/json"}, body=json.dumps({"error": {"message": "no good"}})))
+        else:
+            page.route("https://api.otari.ai/**", lambda route: route.abort())
+        button = page.locator("[data-letter]").first
+        button.scroll_into_view_if_needed()
+        button.click()
+        page.wait_for_selector(".askline .note", timeout=30000)
+        line = page.locator(".askline .note").first
+        text = line.inner_text()
+        box = line.bounding_box()
+        check(f"a failed letter ({case}) is said by the button, inside the screen",
+              want in text.lower() and box and 0 <= box["y"] and box["y"] + box["height"] <= 800 and page.inner_text("#note").strip() == "", (text, box, page.inner_text("#note")))
+        check(f"the failed letter line ({case}) has no developer words and names the settings once",
+              not any(w in text for w in ("http", "CORS", "fetch")) and text.lower().count("settings") <= 1, text)
+        page.context.close()
+
+    page = open_main(browser)
+    page.click('[data-tab="say"]')
+    page.reload()
+    page.wait_for_function("window.__nsweb")
+    check("the open tab survives a reload", page.get_attribute('[data-tab="say"]', "aria-selected") == "true" and page.locator("#words").is_visible())
+    page.context.close()
 
     # A model that answers with a question instead of filling the choices leaves the page quiet.
     page = open_main(browser)

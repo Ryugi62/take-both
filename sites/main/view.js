@@ -34,7 +34,13 @@ const KEPT = "take-both-words";
 // `trouble` is what went wrong in the visitor's own words, and `said` is a reply that came
 // back without filling the choices. Both belong on the page: the transcript is folded away.
 const LIMIT_HINT = "Untick one of the 6 you picked, then tick this one.";
-const view = { tab: sessionStorage.getItem(KEPT) ? "say" : "pick", words: sessionStorage.getItem(KEPT) || "", busy: false, letters: {}, writing: "", note: "", limit: "", trouble: "", said: "" };
+// The open tab and the letters already written are kept for the same hop, so saving a key does
+// not send the visitor back to the list or throw away a letter.
+const TAB = "take-both-tab";
+const LETTERS = "take-both-letters";
+const stored = (k, fallback) => { try { return JSON.parse(sessionStorage.getItem(k)) ?? fallback; } catch { return fallback; } };
+const store = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* a private window can refuse */ } };
+const view = { tab: stored(TAB, sessionStorage.getItem(KEPT) ? "say" : "pick"), words: sessionStorage.getItem(KEPT) || "", busy: false, letters: stored(LETTERS, {}), writing: "", letterTrouble: null, note: "", limit: "", trouble: "", said: "" };
 
 /** The assistant's own chat is folded away, so this page's text box pushes the same engine. */
 function sendToChat(text) {
@@ -88,6 +94,7 @@ function drawLeft() {
     tab.setAttribute("aria-selected", on);
     tab.tabIndex = on ? 0 : -1;
   }
+  store(TAB, view.tab);
   $("#pick").hidden = view.tab !== "pick";
   $("#say").hidden = view.tab !== "say";
   if (view.tab === "say") drawSay();
@@ -170,7 +177,7 @@ function card(x, big, open) {
   const one = x.oneSided
     ? `<p class="one"><span class="half" aria-hidden="true"><i class="${x.receipts[0].from === x.a ? "on" : "off"}"></i><i class="${x.receipts[0].from === x.b ? "on" : "off"}"></i></span>Only the ${esc(deskName(by[x.receipts[0].from].site))} says this.</p>` : "";
   const letter = view.letters[key];
-  const ask = x.ask ? `<div class="askline"><p><b>Ask the agency:</b> ${esc(x.ask)}</p><div class="acts"><button class="btn slim" type="button" data-copy="${esc(x.ask)}">Copy the question</button>${letter ? "" : `<button class="btn slim" type="button" data-letter="${key}" ${view.writing === key ? "disabled" : ""}>${view.writing === key ? "Writing…" : "Write it in Korean"}</button>`}</div>${letter ? `<p class="letter" lang="ko">${esc(letter)}</p><div class="acts"><button class="btn slim" type="button" data-copy="${esc(letter)}">Copy the Korean</button></div>` : ""}</div>` : "";
+  const ask = x.ask ? `<div class="askline"><p><b>Ask the agency:</b> ${esc(x.ask)}</p><div class="acts"><button class="btn slim" type="button" data-copy="${esc(x.ask)}">Copy the question</button>${letter ? "" : `<button class="btn slim" type="button" data-letter="${key}" ${view.writing === key ? "disabled" : ""}>${view.writing === key ? "Writing…" : "Write it in Korean"}</button>`}</div>${view.letterTrouble?.key === key ? `<p class="note" role="alert"><b>The letter was not written.</b> ${esc(view.letterTrouble.text)}</p>` : ""}${letter ? `<p class="letter" lang="ko">${esc(letter)}</p><div class="acts"><button class="btn slim" type="button" data-copy="${esc(letter)}">Copy the Korean</button></div>` : ""}</div>` : "";
   return `<li class="pair ${big ? "big" : ""}" data-a="${a}">${glyph(a)}<div><strong class="word">${word}</strong><h4>${esc(title)}</h4><p class="why">${esc(strip(x.text))}</p>${one}</div><div class="full">${show}${ask}</div></li>`;
 }
 
@@ -325,11 +332,12 @@ async function onClick(e) {
     if (keyState() !== "ok") { view.tab = "say"; render(app); openSettings(); return; }
     const [x, y] = d.letter.split(/[->]/).filter(Boolean);
     view.writing = d.letter;
+    view.letterTrouble = null;
     render(app);
     const sent = sendToChat(`Write a short, polite Korean letter to the agency asking whether one company may sign ${name(x)} (${by[x].ko}) and ${name(y)} (${by[y].ko}) in the same programme year. Reply with the Korean letter only.`);
     if (!sent) {
       view.writing = "";
-      view.trouble = "The assistant is not ready yet, so the Korean letter was not written. Open the AI model settings below and save a key.";
+      view.letterTrouble = { key: d.letter, text: "The assistant is not ready yet. Open the AI model settings below and save a key." };
       render(app);
       openSettings();
     }
@@ -355,6 +363,9 @@ function troubleText(error) {
   const said = String(error?.message || "").trim();
   if (!said) return "The assistant stopped without saying why. The full transcript is at the bottom of this page.";
   const key = /\b(401|403|api key|unauthorized|invalid[_ ]api)/i.test(said);
+  // The runtime's line for a lost connection names URLs and CORS, which is for developers.
+  if (!key && /failed to fetch|network ?error|load failed|cors|https?:\/\//i.test(said)) return "The AI provider could not be reached. Check the connection and try again.";
+  if (key && /settings/i.test(said)) return said;
   return `${said}${key ? " Open the AI model settings below and put the key in again." : ""}`;
 }
 
@@ -373,7 +384,8 @@ export function watch(live) {
       if (letter) {
         // A turn that refilled the choices answers with the page's own words, which is not a letter.
         const written = app?.chosenThisTurn ? "" : String(result?.text || "").trim();
-        if (written) view.letters[letter] = written;
+        if (written) { view.letters[letter] = written; store(LETTERS, view.letters); }
+        else view.letterTrouble = { key: letter, text: "The assistant answered without a letter. Try again." };
         view.writing = "";
       } else if (!app?.chosenThisTurn) {
         // The model stopped, asked something back, or never called the tool. The page would
@@ -383,7 +395,9 @@ export function watch(live) {
       return result;
     } catch (error) {
       view.writing = "";
-      view.trouble = troubleText(error);
+      // A letter is asked for from an answer card far down the page; say it there, by the button.
+      if (letter) view.letterTrouble = { key: letter, text: troubleText(error) };
+      else view.trouble = troubleText(error);
       throw error;
     } finally { view.busy = false; render(app); }
   };
