@@ -1,0 +1,7316 @@
+{
+ "model": "Qwen3.5-4B",
+ "seconds": 807,
+ "rows": [
+  {
+   "n": 1,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot participate in two or more startup support programs simultaneously if their announcement periods overlap.\nDEPENDS = The notice allows combining programs only if they do not overlap in announcement period and the company has not already signed a contract with one of them.",
+    "error": null,
+    "tokens": 2489
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = 재도전성공패키지의 지원 제외 대상 목록에 '2026년 동시수행 불가한 창업지원사업'으로 '글로벌 소상공인(K-소상공인) 육성 사업'이 명시되어 있지 않으며, 해당 사업의 중복 참여 안내에도 '중소벤처기업부 산하기관 또는 타부처 정부의 지원사업'이라는 표현만 사용되어 재도전성공패키지가 해당 범위에 포함되는지 명확히 규정하지 않았습니다.",
+    "error": null,
+    "tokens": 5700
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart",
+      "kexport"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "kexport"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "kexport",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart",
+        "kexport"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Restart Package + K-Small Business Export: ASK THEM. Neither notice names the other, but the Restart Package and K-Small Business Export notices bar other startup funding in general. Only the agency can say. Question for the agency: Can one company sign Restart Package (재도전성공패키지) and K-Small Business Export (글로벌 소상공인(K-소상공인) 육성) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 2,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies that have completed the \"재도전성공패키지\" (Retrial Success Package) are ineligible to apply for the Youth Startup Academy.",
+    "error": null,
+    "tokens": 2218
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Youth Startup Academy explicitly excludes companies that have received support from the Ministry of SMEs and Startups' startup commercialization support programs, which includes the Restart Success Package.",
+    "error": null,
+    "tokens": 4573
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "restart"
+     ],
+     "this_year": [],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "restart"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "restart",
+       "then": "youth",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "restart"
+       ],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. The Youth Startup Academy notice shuts out anyone who ever signed Restart Package. You completed Restart Package last year, so you cannot apply for Youth Startup Academy this year.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 3,
+   "one": {
+    "answer": "yes",
+    "reply": "YES = The notices state that applying for a new startup support program after completing a previously selected one is allowed regardless of the business year.",
+    "error": null,
+    "tokens": 1252
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies that have participated in the 'Scale-Up Package' (창업도약패키지) and concluded a contract are excluded from applying to the 'Global Startup Academy' (글로벌창업사관학교).",
+    "error": null,
+    "tokens": 4515
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "scaleup"
+     ],
+     "this_year": [
+      "global"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "scaleup"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "scaleup",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "scaleup"
+       ],
+       "this_year": [
+        "global"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Scale-Up Package earlier, then Global Startup Academy: DEPENDS. It depends. Another clause (p. 20) excludes a project identical to one the ministry already funded.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 4,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly forbids combining the Early-Stage Package with the Scale-Up Package because the latter is listed as a 2026 simultaneous execution prohibited startup support program.",
+    "error": null,
+    "tokens": 2660
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly forbid combining the Early-Stage Package with the Scale-Up Package because the Early-Stage Package excludes any company that has signed a contract with the Scale-Up Package.",
+    "error": null,
+    "tokens": 5923
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "scaleup"
+     ],
+     "this_year": [
+      "early"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "scaleup"
+     ],
+     "want": [
+      "early"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "scaleup",
+       "then": "early",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "scaleup"
+       ],
+       "this_year": [
+        "early"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. The Early-Stage Package notice shuts out anyone who ever signed the Scale-Up Package. None of these is open to you after what you already had.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 5,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot be selected for two or more programs simultaneously and must choose one final program if selected for multiple ones.",
+    "error": null,
+    "tokens": 3339
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot simultaneously perform or sign a contract with both the K-Small Business Export program and the Pre-Startup Package.\nThe K-Small Business Export notice forbids simultaneous performance with other export programs, while the Pre-Startup Package notice forbids simultaneous performance with other startup business development support programs, and the Pre-Startup Package's exclusion list specifically includes the K-Small Business Export program.",
+    "error": null,
+    "tokens": 5395
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "kexport",
+      "pre"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "kexport",
+      "pre"
+     ],
+     "pairs": [
+      {
+       "a": "kexport",
+       "b": "pre",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "kexport",
+        "pre"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "ASK THEM. Neither notice names the other, but the K-Small Business Export and Pre-Startup Package notices bar other startup funding in general. Only the agency can say. Question for the agency: Can one company sign K-Small Business Export (글로벌 소상공인(K-소상공인) 육성) and Pre-Startup Package (예비창업패키지) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 6,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Youth Startup Academy and the Global Startup Academy cannot be simultaneously selected and contracted, requiring a choice of only one.",
+    "error": null,
+    "tokens": 1252
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES = the notices say it is allowed\nThe notice for the Global Startup Academy explicitly states that companies that have completed other startup support programs are eligible to apply, provided the application year is different from the previous one.",
+    "error": null,
+    "tokens": 3340
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "youth"
+     ],
+     "this_year": [
+      "global"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "youth"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "youth",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "youth"
+       ],
+       "this_year": [
+        "global"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Youth Startup Academy earlier, then Global Startup Academy: DEPENDS. It depends. Another clause (p. 20) excludes a project identical to one the ministry already funded.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 7,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot simultaneously perform agreements for the '26 Year Scale-Up Package and the '26 Year Early-Stage Package.\nDEPENDS = The notices do not allow a company to sign both agreements for the same year.",
+    "error": null,
+    "tokens": 3390
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot simultaneously perform agreements for the 2026 Scale-Up Package and Early-Stage Package.\nDEPENDS = The notices allow simultaneous performance only if the programs are not from the same year or are not government-run startup support programs.\nYES = The notices say it is allowed.\nUNSETTLED = The notices do not settle it.\n\nNO = The notices explicitly state that a company cannot simultaneously perform agreements for the 2026 Scale-Up Package and Early-Stage Package.",
+    "error": null,
+    "tokens": 5921
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "scaleup",
+      "early"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "scaleup",
+      "early"
+     ],
+     "pairs": [
+      {
+       "a": "scaleup",
+       "b": "early",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "scaleup",
+        "early"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package; Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. They are not in the same year. Each notice names the other. One a year, 1 of 2 orders works: Early-Stage Package, then Scale-Up Package.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 8,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly lists \"Startup University\" (창업중심대학) as a program that excludes eligibility for the Scale-Up Package.",
+    "error": null,
+    "tokens": 3387
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Scale-Up Package explicitly lists \"Startup University\" (창업중심대학) as a program that cannot be performed simultaneously with the Scale-Up Package.",
+    "error": null,
+    "tokens": 6134
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "univ"
+     ],
+     "this_year": [
+      "scaleup"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "univ"
+     ],
+     "want": [
+      "scaleup"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "univ",
+       "then": "scaleup",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "univ"
+       ],
+       "this_year": [
+        "scaleup"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Startup University earlier, then Scale-Up Package: DEPENDS. It depends. Blocked if you were in its growth track. Other tracks are not on the list.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 9,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Global Startup Academy cannot be performed simultaneously with other startup support programs listed in the \"List of Global Support Programs That Cannot Be Performed Simultaneously in 2026,\" which includes the Investment-Linked Package.",
+    "error": null,
+    "tokens": 1244
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Investment-Linked Package cannot be performed simultaneously with other central government and public institution startup business implementation support programs.\nDEPENDS = The notice states that the Investment-Linked Package cannot be performed simultaneously with other central government and public institution startup business implementation support programs.",
+    "error": null,
+    "tokens": 3593
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "global",
+      "invest"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "global",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "global",
+       "b": "invest",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "global",
+        "invest"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Global Startup Academy and Investment-Linked Package: ASK THEM. Neither notice names the other, but the Global Startup Academy and Investment-Linked Package notices bar other startup funding in general. Only the agency can say. Question for the agency: Can one company sign Global Startup Academy (글로벌창업사관학교) and Investment-Linked Package (투자연계형 창업패키지) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 10,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies participating in the Startup University (listed as \"Startup Success Package\" under the Ministry of SMEs and Startups) are ineligible for the Youth Startup Academy.",
+    "error": null,
+    "tokens": 2212
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Startup University explicitly states that companies with a history of signing agreements for Startup University three or more times are ineligible for the 2026 Startup University program, and the notice for the Youth Startup Academy lists Startup University as a program that cannot be performed simultaneously.\nDEPENDS = The notices do not explicitly state whether an alumnus who has signed fewer than three agreements is eligible for the Youth Startup Academy, only that those with three or more agreements are excluded from the Startup University program itself.",
+    "error": null,
+    "tokens": 4959
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "univ"
+     ],
+     "this_year": [],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "univ"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "univ",
+       "then": "youth",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "univ"
+       ],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Startup University earlier, then Youth Startup Academy: DEPENDS. It depends. Allowed only if you were funded as a pre-founder. Any other track blocks you.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 11,
+   "one": {
+    "answer": "yes",
+    "reply": "YES = The notice explicitly states that applying for a new startup support program is allowed even if the previous program's contract year has passed.",
+    "error": null,
+    "tokens": 1251
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES = The notices state that applying for a new startup support program is allowed even if the applicant has completed a previous program in a different year.",
+    "error": null,
+    "tokens": 3155
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "local"
+     ],
+     "this_year": [],
+     "want": [
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [
+      "local"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "local",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "local"
+       ],
+       "this_year": [],
+       "want": [
+        "global"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Local Business Growth earlier, then Global Startup Academy: DEPENDS. It depends. Another clause (p. 20) excludes a project identical to one the ministry already funded.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 12,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously perform support projects from the Ministry of SMEs and Startups or other government agencies in the same year.",
+    "error": null,
+    "tokens": 3340
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Global Small Business (K-Small Business) Export program explicitly states that simultaneous performance with other government support programs is not possible.\nDEPENDS = The notice for the Scale-Up Package (Startup Leap Package) lists the Global Small Business Export program as a program that cannot be performed simultaneously in the same year.",
+    "error": null,
+    "tokens": 6603
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "kexport",
+      "scaleup"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "kexport",
+      "scaleup"
+     ],
+     "pairs": [
+      {
+       "a": "kexport",
+       "b": "scaleup",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "kexport",
+        "scaleup"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "K-Small Business Export (글로벌 소상공인(K-소상공인) 육성) 과 Scale-Up Package (창업도약패키지) 는 같은 해에 신청할 수 있는지 확인해야 합니다. 각 프로그램의 공지에는 서로를 명시하지 않았지만, K-Small Business Export 와 Scale-Up Package 공지 모두 일반적인 창업 자금 지원에 대한 제한을 두고 있습니다. 따라서 이 문제는 에이전지에 문의해야 합니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 13,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot participate in both the Youth Startup Academy and the Early Startup Package simultaneously.",
+    "error": null,
+    "tokens": 2211
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Youth Startup Academy and the Early-Stage Package are listed as mutually exclusive programs that cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 4742
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "youth"
+     ],
+     "want": [
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "youth",
+      "early"
+     ],
+     "pairs": [
+      {
+       "a": "youth",
+       "b": "early",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "youth"
+       ],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "청년창업사관학교"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "초기창업패키지"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Youth Startup Academy and Early-Stage Package: NO. Not in the same year. Each notice names the other. The most you can take, one a year: Youth Startup Academy. Left out: Early-Stage Package.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 14,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Regional Startup Package cannot be performed simultaneously with the Pre-Startup Package, which is listed as a non-simultaneous performance startup support project.",
+    "error": null,
+    "tokens": 2479
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Regional Startup Package explicitly states that it cannot be performed simultaneously with investment-linked startup packages, and the Pre-Startup Package is listed as an investment-linked startup package in the \"2026 Simultaneous Performance Unavailable Startup Support Projects\" list.",
+    "error": null,
+    "tokens": 4535
+   },
+   "site": {
+    "answer": null,
+    "raw": null,
+    "choices_right": false,
+    "chosen": {
+     "earlier": [
+      "pre"
+     ],
+     "this_year": [
+      "region"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "pre"
+     ],
+     "want": [
+      "region"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "pre",
+       "then": "region",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "pre"
+       ],
+       "this_year": [
+        "region"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "YES. The Regional Startup Package notice allows signing the Pre-Startup Package earlier, then Regional Startup Package.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 15,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly lists \"Startup University\" (as part of the \"Startup Success Package\") in the exclusion list for the Pre-Startup Package.\nDEPENDS = A notice allows it only under a condition\nYES = the notices say it is allowed\nUNSETTLED = the notices do not settle it",
+    "error": null,
+    "tokens": 2178
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Pre-Startup Package explicitly lists \"Startup University\" (창업중심대학) as a disqualifying history in its attachment, meaning any prior agreement with it blocks eligibility regardless of the time elapsed.",
+    "error": null,
+    "tokens": 4925
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "univ"
+     ],
+     "this_year": [],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [
+      "univ"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "univ",
+       "then": "pre",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "univ"
+       ],
+       "this_year": [],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Having used the Startup University two years back blocks you from the Pre-Startup Package. The Pre-Startup Package notice shuts out anyone who ever signed Startup University.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 16,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously participate in the 2026 Early-Stage Package and the Startup University call (listed as item 14 in the \"Simultaneous Execution Impossible Startup Support Program List\").",
+    "error": null,
+    "tokens": 2664
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly forbid signing the Startup University if the company has already signed the Early-Stage Package, as they are listed as mutually exclusive programs that cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 5411
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "early"
+     ],
+     "want": [
+      "univ"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "early",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "early",
+       "b": "univ",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "early"
+       ],
+       "want": [
+        "univ"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package; Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. Early-Stage Package and Startup University cannot be in the same year. Each notice names the other. You must choose one for this year.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 17,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot simultaneously participate in the Early-Stage Package and the Investment-Linked Package (a type of Early-Stage Package) in the same year.",
+    "error": null,
+    "tokens": 2652
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Investment-Linked Package cannot be performed simultaneously with the Early-Stage Package.\nDEPENDS = The notice allows combining them only if the Early-Stage Package is not selected, as they are listed as mutually exclusive programs for the same year.\nYES = the notices say it is allowed\nUNSETTLED = the notices do not settle it",
+    "error": null,
+    "tokens": 5001
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "early",
+      "invest"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "early",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "early",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "early",
+        "invest"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. Early-Stage Package and Investment-Linked Package do not go together in the same year. Each notice names the other as excluded.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 18,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that while simultaneous application is possible, a company can only conclude an agreement with one program, meaning signing both agreements would result in the cancellation of one.",
+    "error": null,
+    "tokens": 1250
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Global Startup Academy and the Local Business Growth are among the government support programs that cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 3154
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "global",
+      "local"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "global",
+      "local"
+     ],
+     "pairs": [
+      {
+       "a": "global",
+       "b": "local",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "global",
+        "local"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Global Startup Academy + Local Business Growth: ASK THEM. Neither notice names the other, but the Global Startup Academy notice bars other startup funding in general. Only the agency can say. Question for the agency: Can one company sign Global Startup Academy (글로벌창업사관학교) and Local Business Growth (로컬기업 육성) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 19,
+   "one": {
+    "answer": "yes",
+    "reply": "YES = the notices say it is allowed\nThe notice explicitly states that companies participating in previous startup support programs (including the Early-Stage Package) can apply for the Scale-Up Package regardless of the remaining contract period, provided they meet other eligibility criteria.",
+    "error": null,
+    "tokens": 3387
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\nThe notices state that applications for the 2026 startup business development support projects are possible regardless of the start or end dates of previous agreements, provided the remaining agreement period is considered.",
+    "error": null,
+    "tokens": 5918
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "early"
+     ],
+     "this_year": [],
+     "want": [
+      "scaleup"
+     ]
+    },
+    "shown": {
+     "held": [
+      "early"
+     ],
+     "want": [
+      "scaleup"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "early",
+       "then": "scaleup",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "early"
+       ],
+       "this_year": [],
+       "want": [
+        "scaleup"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "YES. The Scale-Up Package notice allows it. It can even open a fast track.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 20,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies selected for the '22~'25년 강한 소상공인 성장지원사업 (Strong Small Business Growth Support Program) are excluded from applying to the 로컬기업 육성 사업 (Local Business Growth Program).",
+    "error": null,
+    "tokens": 2023
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly list \"Strong Small Business Growth Support\" as a disqualifying condition for applying to the \"Local Business Growth\" program.\nDEPENDS = A notice allows it only under a condition\nYES = the notices say it is allowed\nUNSETTLED = the notices do not settle it",
+    "error": null,
+    "tokens": 3930
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "local",
+      "strong"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "local",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "local",
+       "b": "strong",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "local",
+        "strong"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth; Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Local Business Growth and Strong Small Business do not go together in the same year. Each notice names the other as an exclusion. They must be done one a year, and no notice blocks any order. The agency decides. Receipts with the Korean sentences are on the page.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 21,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies that have completed the \"Global Startup Academy\" (formerly \"Youth Startup Academy\") are ineligible to apply for the \"Youth Startup Academy\".",
+    "error": null,
+    "tokens": 2215
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Youth Startup Academy explicitly states that individuals who have completed the \"Startup Success Package\" (which includes the Global Startup Academy) are ineligible to apply.",
+    "error": null,
+    "tokens": 3339
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "global"
+     ],
+     "this_year": [],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "global"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "global",
+       "then": "youth",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "global"
+       ],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. The Youth Startup Academy notice shuts out anyone who ever signed Global Startup Academy. You cannot apply for Youth Startup Academy after completing Global Startup Academy.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 22,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously participate in the '26 Startup University program and the '26 Startup Success Package (Investment-linked Startup Package), as they are listed in the \"2026 Simultaneous Execution Impossible Startup Support Program List.\"",
+    "error": null,
+    "tokens": 2872
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for Startup University explicitly states that companies with a history of signing agreements with three or more startup support programs are ineligible for the 2026 Startup University program.\nDEPENDS = The notice for Investment-Linked Package states that it cannot be performed simultaneously with the 2026 Startup University program, but does not explicitly forbid a company from having a prior agreement with Startup University if it is not currently performing a 2026 project.",
+    "error": null,
+    "tokens": 5221
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "univ",
+      "invest"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "univ",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "univ",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "univ",
+        "invest"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "올해 창업중심대학과 투자연계형 창업패키지는 동시에 받을 수 없습니다. 투자연계형 창업패키지만 다른 프로그램을 명시하고, 창업중심대학은 투자연계형 창업패키지를 언급하지 않습니다. 두 프로그램은 같은 해에 운영될 수 없습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 23,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly lists \"Startup Success Package Global Entrepreneurship School\" (창업성공패키지 글로벌창업사관학교) as an excluded business in the list of startup business conversion support excluded businesses.",
+    "error": null,
+    "tokens": 2180
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = Notice of Pre-Startup Package (page 20) explicitly lists '26 Global Startup Academy' as an item that cannot be performed simultaneously with the Pre-Startup Package in the \"2026 Simultaneous Performance Unavailable Startup Support Program List\".",
+    "error": null,
+    "tokens": 3304
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "pre",
+      "global"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "pre",
+      "global"
+     ],
+     "pairs": [
+      {
+       "a": "pre",
+       "b": "global",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "pre",
+        "global"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "올해 예비창업패키지와 글로벌창업사관학교는 동시에 신청할 수 없습니다. 두 프로그램은 같은 년도에 신청할 수 없습니다. 먼저 예비창업패키지를 신청한 후 다음 해에 글로벌창업사관학교를 신청하는 것이 가능합니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 24,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot simultaneously perform contracts for the '26 Pre-Startup Package and the Restart Package.",
+    "error": null,
+    "tokens": 2483
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly forbid performing two or more startup support programs simultaneously, and the Restart Package is listed as a program that cannot be performed concurrently with the Pre-Startup Package.",
+    "error": null,
+    "tokens": 4539
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart"
+     ],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "pre"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "pre",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart"
+       ],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package; Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Restart Package + Pre-Startup Package: NO. Not in the same year. Each notice names the other. One a year, no notice blocks any order. These are 2026 rules. The agency decides.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 25,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly forbid a company from simultaneously participating in the Pre-Startup Package and the Startup University (listed as \"Startup Center University\" in the document).\nThe document states that the Pre-Startup Package is incompatible with the \"Startup Center University\" (창업중심대학) and other listed programs, requiring the applicant to choose only one program if their application periods overlap.",
+    "error": null,
+    "tokens": 2181
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that performing two or more startup support programs simultaneously is prohibited.\nDEPENDS = A notice allows it only under a condition.\nYES = the notices say it is allowed\nUNSETTLED = the notices do not settle it",
+    "error": null,
+    "tokens": 4928
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "pre",
+      "univ"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "pre",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "pre",
+       "b": "univ",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "pre",
+        "univ"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package; Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. They are not in the same year. Each notice names the other. One a year, 1 of 2 orders works: Pre-Startup Package, then Startup University. These are 2026 rules. The agency decides.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 26,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot simultaneously perform two startup support programs if their announcement periods overlap, requiring the selection of only one program.",
+    "error": null,
+    "tokens": 3386
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Scale-Up Package explicitly states that a company cannot simultaneously perform two or more startup business promotion support projects (including the Regional Startup Package) in the same year.",
+    "error": null,
+    "tokens": 5731
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "scaleup"
+     ],
+     "want": [
+      "region"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "scaleup",
+      "region"
+     ],
+     "pairs": [
+      {
+       "a": "scaleup",
+       "b": "region",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "scaleup"
+       ],
+       "want": [
+        "region"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "ASK THEM. The Scale-Up Package notice bars other startup funding in general, but neither notice names the other. Only the agency can say if one company can sign both in the same year.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 27,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that eligibility is determined by whether the return of funds from the Investment-Linked Package has been concluded, and an agreement ending last December implies the return process is not yet finalized.",
+    "error": null,
+    "tokens": 2472
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES = The notices state that for the Investment-Linked Package, if the year of the currently performing startup support project is not 2026, the applicant can apply and be selected regardless of whether the project is being performed or the remaining contract period.",
+    "error": null,
+    "tokens": 4827
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "restart"
+     ],
+     "this_year": [],
+     "want": [
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [
+      "restart"
+     ],
+     "want": [
+      "invest"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "restart",
+       "then": "invest",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "restart"
+       ],
+       "this_year": [],
+       "want": [
+        "invest"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "YES. The Investment-Linked Package notice allows it after the Restart Package ended.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 28,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly forbids combining the Pre-Startup Package with the Investment-Linked Package, as the latter is listed under \"2026 Simultaneous Execution Impossible Startup Support Programs.\"",
+    "error": null,
+    "tokens": 2186
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Pre-Startup Package explicitly excludes companies that have signed a contract for the Investment-Linked Package in any year.",
+    "error": null,
+    "tokens": 4535
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "invest"
+     ],
+     "this_year": [
+      "pre"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "invest"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "invest",
+       "then": "pre",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "invest"
+       ],
+       "this_year": [
+        "pre"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "YES. The Pre-Startup Package notice allows it after the Investment-Linked Package.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 29,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Investment-Linked Package and the Pre-Startup Package are among the startup support programs that cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 2476
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Investment-Linked Package and the Pre-Startup Package are among the startup support programs that cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 4532
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "invest",
+      "pre"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "invest",
+      "pre"
+     ],
+     "pairs": [
+      {
+       "a": "invest",
+       "b": "pre",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "invest",
+        "pre"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. They are not in the same year. Each notice names the other. One a year, no notice blocks any order. The agency decides.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 30,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Global Startup Academy cannot be performed simultaneously with other startup support programs listed in the \"List of Global Support Programs That Cannot Be Performed Simultaneously in 2026,\" which includes the Restart Package (K-Startup Center Program).",
+    "error": null,
+    "tokens": 1242
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the '26 Global Startup Academy and the '26 Restart Package are mutually exclusive, with a company allowed to participate in only one of them.",
+    "error": null,
+    "tokens": 3597
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "global",
+      "restart"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "global",
+      "restart"
+     ],
+     "pairs": [
+      {
+       "a": "global",
+       "b": "restart",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "global",
+        "restart"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Global Startup Academy and Restart Package do not go together in the same year. Only the Restart Package notice names the other one. The exclusions in the Global Startup Academy notice never name Restart Package. There is only a general line about other startup funding. They are not in the same year.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 31,
+   "one": {
+    "answer": "yes",
+    "reply": "YES = The notices state that companies participating in previous startup support programs can apply for the current program regardless of the remaining contract period.",
+    "error": null,
+    "tokens": 3391
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly forbid performing the 'Pre-Startup Package' and 'Scale-Up Package' simultaneously in the same year, even if the previous contract has ended.",
+    "error": null,
+    "tokens": 5447
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "pre"
+     ],
+     "this_year": [
+      "scaleup"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "pre"
+     ],
+     "want": [
+      "scaleup"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "pre",
+       "then": "scaleup",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "pre"
+       ],
+       "this_year": [
+        "scaleup"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Pre-Startup Package earlier, then Scale-Up Package: YES. Yes. The Scale-Up Package notice allows it.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 32,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously perform support projects from the Ministry of SMEs and Startups or other government agencies during the same year.",
+    "error": null,
+    "tokens": 3339
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Local Business Growth program explicitly lists the \"2026 Global Small Business (K-Small Business) Cultivation Program\" as a project that cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 5243
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "kexport",
+      "local"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "kexport",
+      "local"
+     ],
+     "pairs": [
+      {
+       "a": "kexport",
+       "b": "local",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "kexport",
+        "local"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export; Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "K-Small Business Export (글로벌 소상공인 육성) 과 Local Business Growth (로컬기업 육성) 는 같은 해에 협약할 수 없습니다. 각 공고는 서로를 명시하고 있습니다. 한 해에 하나씩만 참여해야 합니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 33,
+   "one": {
+    "answer": "no",
+    "reply": "NO = Notice page 19 explicitly lists \"재도전성공패키지\" (Restart Success Package) in the \"2026 동시수행 불가한 창업지원사업 목록\" (List of Startup Support Programs That Cannot Be Executed Simultaneously), indicating it cannot be combined with other listed programs.",
+    "error": null,
+    "tokens": 2481
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = 재도전성공패키지는 2026 년 동시 수행 불가 사업 목록에 포함되어 있어 지역창업패키지와 동시에 수행할 수 없습니다.",
+    "error": null,
+    "tokens": 4826
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart",
+      "region"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "region"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "region",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart",
+        "region"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Restart Package + Regional Startup Package: ASK THEM. Neither notice names the other, but the Restart Package notice bars other startup funding in general. Only the agency can say. Question for the agency: Can one company sign Restart Package (재도전성공패키지) and Regional Startup Package (지역창업패키지) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 34,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notice explicitly states that the 'Youth Startup Academy', 'Global Startup Academy', and 'Deep Tech Startup Academy' can be applied for simultaneously, though only one can be selected for final selection and contract signing.",
+    "error": null,
+    "tokens": 1243
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Global Startup Academy and Youth Startup Academy cannot be simultaneously selected and contracted.\nDEPENDS = a notice allows it only under a condition",
+    "error": null,
+    "tokens": 3331
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "global",
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "global",
+      "youth"
+     ],
+     "pairs": [
+      {
+       "a": "global",
+       "b": "youth",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "global",
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy; Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Global Startup Academy and Youth Startup Academy do not go together in the same year. Each notice names the other as an exclusion. They can be done one a year, in either order.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 35,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Strong Small Business Growth Support Program is one of the government support programs that cannot be performed simultaneously with other support programs.",
+    "error": null,
+    "tokens": 2030
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for Youth Startup Academy explicitly lists \"Strong Small Business Growth Support\" as a project that cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 4118
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "youth",
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "youth",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "youth",
+       "b": "strong",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "youth",
+        "strong"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. Youth Startup Academy and Strong Small Business cannot be in the same year. Only the Strong Small Business notice names the other one. The exclusions in the Youth Startup Academy notice never name Strong Small Business; there is only a general line about other startup funding. One a year, no notice blocks any order. These are 2026 rules. The agency decides. Receipts with the Korean sentences are on the page.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 36,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Regional Startup Package cannot be performed simultaneously with the Investment-linked Startup Package, but it does not list the Youth Startup Academy as a conflicting program, implying they can be combined.",
+    "error": null,
+    "tokens": 2471
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The Regional Startup Package explicitly forbids simultaneous execution with \"Investment-linked Startup Packages\" (which include the Youth Startup Academy), while the Youth Startup Academy notice confirms that companies receiving support from the Ministry of SMEs and Startups' startup commercialization programs cannot apply for the Youth Startup Academy if they are currently performing those programs.",
+    "error": null,
+    "tokens": 4559
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "region",
+      "youth"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "region",
+      "youth"
+     ],
+     "pairs": [
+      {
+       "a": "region",
+       "b": "youth",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "region",
+        "youth"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Regional Startup Package + Youth Startup Academy: ASK THEM. Neither notice names the other, but the Youth Startup Academy notice bars other startup funding in general. Only the agency can say. Question for the agency: Can one company sign Regional Startup Package (지역창업패키지) and Youth Startup Academy (청년창업사관학교) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 37,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies with a history of being selected for the Early-Stage Package are ineligible to participate in the Investment-Linked Package.",
+    "error": null,
+    "tokens": 2476
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies with a history of participating in the Early-Stage Package (including the Initial Startup Package) are ineligible for the Investment-Linked Package.",
+    "error": null,
+    "tokens": 5007
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "early"
+     ],
+     "this_year": [],
+     "want": [
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [
+      "early"
+     ],
+     "want": [
+      "invest"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "early",
+       "then": "invest",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "early"
+       ],
+       "this_year": [],
+       "want": [
+        "invest"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Early-Stage Package earlier, then Investment-Linked Package: DEPENDS. It depends. Blocks the early-stage track. The growth track lists only the Scale-Up Package.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 38,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot simultaneously participate in the Startup University program and the Local Business Growth program (listed as item 36) in the same year.",
+    "error": null,
+    "tokens": 2872
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot simultaneously perform agreements for the Startup University and Local Business Growth programmes in the same year.",
+    "error": null,
+    "tokens": 4776
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "univ",
+      "local"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "univ",
+      "local"
+     ],
+     "pairs": [
+      {
+       "a": "univ",
+       "b": "local",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "univ",
+        "local"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. They do not cancel each other out. Only the Local Business Growth notice mentions the other programme, and the Startup University notice has no specific exclusion for it.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 39,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Global Startup Academy is one of the programs that cannot be performed simultaneously with other global support programs.\nDEPENDS = The notice lists specific programs that cannot be performed simultaneously with the Global Startup Academy, but does not mention the Restart Package.",
+    "error": null,
+    "tokens": 1248
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The Restart Package notice explicitly lists the \"Global Startup Academy\" as a business that cannot be performed simultaneously with the Restart Package.",
+    "error": null,
+    "tokens": 3603
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "restart"
+     ],
+     "this_year": [],
+     "want": [
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [
+      "restart"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "restart",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "restart"
+       ],
+       "this_year": [],
+       "want": [
+        "global"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Restart Package earlier, then Global Startup Academy: DEPENDS. It depends. Another clause (p. 20) excludes a project identical to one the ministry already funded.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 40,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies participating in the '26 Scale-Up Package cannot simultaneously perform the '26 Scale-Up Package and other '26 startup business development support projects, regardless of the remaining contract period.\nDEPENDS = The notice does not explicitly mention eligibility for companies whose previous contracts ended last December, but it does prohibit simultaneous participation in the '26 Scale-Up Package and other '26 startup business development support projects regardless of the remaining contract period.",
+    "error": null,
+    "tokens": 3386
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot participate in the Scale-Up Package if it has signed an agreement with the Ministry of SMEs and Startups' startup business development support programs, which includes the Local Business Growth program.",
+    "error": null,
+    "tokens": 5290
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "local"
+     ],
+     "this_year": [
+      "scaleup"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "local"
+     ],
+     "want": [
+      "scaleup"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "local",
+       "then": "scaleup",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "local"
+       ],
+       "this_year": [
+        "scaleup"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "YES. The Scale-Up Package notice allows it. Local Business Growth earlier, then Scale-Up Package: YES.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 41,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously perform the \"2026 Ministry of SMEs and Startups and other central government/public institution 'Startup Commercialization Support Project'\" and a \"startup commercialization support project in the same year,\" and since the \"Early-Stage Package\" is listed as one of the projects that cannot be performed concurrently with the 2026 projects, the company cannot combine them even if the previous agreement has ended.",
+    "error": null,
+    "tokens": 2658
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES = The notices explicitly state that the Regional Startup Package is not subject to the simultaneous execution restriction that applies to the Early-Stage Package.\nThe notice for the Regional Startup Package specifies that it has no restrictions on simultaneous execution, whereas the Early-Stage Package prohibits simultaneous execution with other Ministry of SMEs and Startups venture creation support programs.",
+    "error": null,
+    "tokens": 5003
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "region"
+     ],
+     "this_year": [
+      "early"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "region"
+     ],
+     "want": [
+      "early"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "region",
+       "then": "early",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "region"
+       ],
+       "this_year": [
+        "early"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "지역창업패키지 작년에 끝났다면, 이제 초기창업패키지를 하시면 됩니다. 초기창업패키지 공지사항에 허용됩니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 42,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies participating in the '22~'25 Strong Small and Medium-sized Business Growth Support Program (which includes the Local Enterprise Growth Program) are restricted from applying to other government support programs simultaneously.",
+    "error": null,
+    "tokens": 2027
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = 로컬기업 육성 사업의 신청 제외 대상에 해당되는 경우로, 창업도약패키지는 해당 사업 목록에 명시되어 있지 않으므로 명확히 금지된다고 볼 수 없습니다.",
+    "error": null,
+    "tokens": 5290
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "local",
+      "scaleup"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "local",
+      "scaleup"
+     ],
+     "pairs": [
+      {
+       "a": "local",
+       "b": "scaleup",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "local",
+        "scaleup"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Local Business Growth + Scale-Up Package: NO. Not in the same year. Only the Local Business Growth notice names the other one. The exclusions in the Scale-Up Package notice never name Local Business Growth; there is only a general line about other startup funding.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 43,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that while simultaneous application is possible, a company can only conclude a contract and perform the work for one program.",
+    "error": null,
+    "tokens": 1250
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the 'Global Startup Academy' and 'Regional Startup Package' can be performed simultaneously, with no restrictions preventing a company from participating in both.",
+    "error": null,
+    "tokens": 3595
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "global",
+      "region"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "global",
+      "region"
+     ],
+     "pairs": [
+      {
+       "a": "global",
+       "b": "region",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "global",
+        "region"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Global Startup Academy + Regional Startup Package: ASK THEM. Neither notice names the other, but the Global Startup Academy notice bars other startup funding in general. Only the agency can say. Question for the agency: Can one company sign Global Startup Academy (글로벌창업사관학교) and Regional Startup Package (지역창업패키지) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 44,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Youth Startup Academy is one of the startup support programs that cannot be applied for by companies that have received support from the Investment-Linked Package (listed as \"Initial Startup Package\" in the document).",
+    "error": null,
+    "tokens": 2208
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Investment-Linked Package cannot be performed simultaneously with the Youth Startup Academy (listed as \"Startup Success Package\") under the 2026 concurrent execution prohibition list.",
+    "error": null,
+    "tokens": 4557
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "youth",
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "youth",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "youth",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "youth",
+        "invest"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. They do not go together in the same year. Only the Investment-Linked Package notice names the other one. The exclusions in the Youth Startup Academy notice never name Investment-Linked Package.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 45,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that eligibility is determined by whether the return of funds from the Startup Promotion Institute has been finalized, and since the agreement ended last December, the return process is not yet concluded.",
+    "error": null,
+    "tokens": 2467
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES = the notices say it is allowed\nThe Regional Startup Package notice explicitly states that for non-2026 startup support projects, eligibility is not affected by whether the company is currently performing the project or the remaining contract period.",
+    "error": null,
+    "tokens": 4822
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "restart"
+     ],
+     "this_year": [
+      "region"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "restart"
+     ],
+     "want": [
+      "region"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "restart",
+       "then": "region",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "restart"
+       ],
+       "this_year": [
+        "region"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "YES. The Regional Startup Package notice allows it after the Restart Package ended.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 46,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Pre-Startup Package is included in the list of startup support programs that cannot be performed simultaneously with other startup support programs in the same year.",
+    "error": null,
+    "tokens": 2176
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Pre-Startup Package and Strong Small Business (Strong Small Business Growth Support) are mutually exclusive and cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 4083
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "pre",
+      "strong"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "pre",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "pre",
+       "b": "strong",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "pre",
+        "strong"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Pre-Startup Package and Strong Small Business do not go together in the same year. Only the Strong Small Business notice names the other one. The exclusions in the Pre-Startup Package notice never name Strong Small Business. There is only a general line about other startup funding. They are not in the same year.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 47,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies that have participated in government support programs are subject to participation restrictions.",
+    "error": null,
+    "tokens": 2032
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Strong Small Business program explicitly states that companies participating in the \"Strong Small Business Growth Support Program\" from 2022 to 2025 are ineligible to apply, and since the K-Small Business Export program is listed as a simultaneous execution restriction in the same table, a company that participated in it (even if the agreement ended last December) falls under the exclusion criteria for the Strong Small Business program.",
+    "error": null,
+    "tokens": 5243
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "kexport"
+     ],
+     "this_year": [
+      "strong"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "kexport"
+     ],
+     "want": [
+      "strong"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "kexport",
+       "then": "strong",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "kexport"
+       ],
+       "this_year": [
+        "strong"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Strong Small Business notice says nothing about an earlier K-Small Business Export. That is not a yes. The status is NOT WRITTEN.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 48,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly lists \"Global Startup Academy\" as a disqualifying program under the \"Startup Success Package\" exclusion list, and the Early-Stage Package is part of the same set of programs that cannot be performed simultaneously with other startup support programs.",
+    "error": null,
+    "tokens": 2657
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The Early-Stage Package explicitly excludes companies that have previously signed a contract with the Global Startup Academy.",
+    "error": null,
+    "tokens": 3781
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "global"
+     ],
+     "this_year": [
+      "early"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "global"
+     ],
+     "want": [
+      "early"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "global",
+       "then": "early",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "global"
+       ],
+       "this_year": [
+        "early"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. The Early-Stage Package notice shuts out anyone who ever signed Global Startup Academy. None of these is open to you after what you already had.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 49,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly forbid running the Restart Package and the Investment-Linked Package simultaneously, stating that if a company is selected for multiple programs in the same year, it must choose only one.",
+    "error": null,
+    "tokens": 2483
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Restart Package and the Investment-Linked Package are mutually exclusive and cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 4832
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart"
+     ],
+     "want": [
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart"
+       ],
+       "want": [
+        "invest"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Restart Package + Investment-Linked Package: NO. Not in the same year. Each notice names the other. One a year, no notice blocks any order. These are 2026 rules. The agency decides. Receipts with the Korean sentences are on the page.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 50,
+   "one": {
+    "answer": "yes",
+    "reply": "YES = the notices say it is allowed\nThe notice explicitly states that the Regional Startup Package can be performed simultaneously with other startup businessization support projects, with the specific exception of investment-linked startup packages.",
+    "error": null,
+    "tokens": 2472
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES = The notices explicitly state that the Regional Startup Package can be performed simultaneously with other startup packages, and the K-Small Business Export notice confirms that simultaneous application and selection with other export-related government projects are allowed, though the applicant must choose one project if selected for multiple.",
+    "error": null,
+    "tokens": 5683
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "region",
+      "kexport"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "region",
+      "kexport"
+     ],
+     "pairs": [
+      {
+       "a": "region",
+       "b": "kexport",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "region",
+        "kexport"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "ASK THEM. Neither notice names the other, but the K-Small Business Export notice bars other startup funding in general. Only the agency can say. Question for the agency: Can one company sign Regional Startup Package (지역창업패키지) and K-Small Business Export (글로벌 소상공인(K-소상공인) 육성) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 51,
+   "one": {
+    "answer": "yes",
+    "reply": "YES = The notice explicitly states that the Regional Startup Package can be performed simultaneously with other startup businessization support projects.",
+    "error": null,
+    "tokens": 2469
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = 지역창업패키지는 투자연계형 창업패키지와 동시수행 불가로 명시되어 있으나, 강한소상공인 성장지원사업은 해당 제한 목록에 포함되어 있지 않아 동시 수행이 가능함.",
+    "error": null,
+    "tokens": 4376
+   },
+   "site": {
+    "answer": "unchecked",
+    "raw": "unchecked",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "region"
+     ],
+     "want": [
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "region",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "region",
+       "b": "strong",
+       "answer": "unchecked"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "region"
+       ],
+       "want": [
+        "strong"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "지금 지역창업패키지 하고 있는데 강한소상공인 성장지원까지 같이 해도 돼요?"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "지역창업패키지와 강한소상공인 성장지원은 아직 확인되지 않았습니다. 소규모 기업 데스크가 답변하지 않았기 때문입니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 52,
+   "one": {
+    "answer": "no",
+    "reply": "NO = 투자연계형 창업패키지는 2026 년 동시 수행 불가 창업지원사업 목록에 포함되어 있어 다른 중앙부처의 창업사업화 지원사업과 동시에 수행할 수 없습니다.",
+    "error": null,
+    "tokens": 2476
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = 투자연계형 창업패키지는 강한소상공인 성장지원사업과 동시 수행이 불가합니다.\nDEPENDS = a notice allows it only under a condition",
+    "error": null,
+    "tokens": 4383
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "invest"
+     ],
+     "want": [
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "invest",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "invest",
+       "b": "strong",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "invest"
+       ],
+       "want": [
+        "strong"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Investment-Linked Package + Strong Small Business: NO. Not in the same year. Only the Strong Small Business notice names the other one. The exclusions in the Investment-Linked Package notice never name Strong Small Business; there is only a general line about other startup funding.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 53,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly lists \"Startup Success Package Youth Entrepreneurship School\" (창업성공패키지 청년창업사관학교) as an excluded business in the list of startup business conversion support excluded businesses.",
+    "error": null,
+    "tokens": 2183
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Pre-Startup Package explicitly forbids applicants who have signed a contract with the Youth Startup Academy from applying.",
+    "error": null,
+    "tokens": 4271
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "youth"
+     ],
+     "this_year": [
+      "pre"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "youth"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "youth",
+       "then": "pre",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "youth"
+       ],
+       "this_year": [
+        "pre"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Youth Startup Academy earlier, then Pre-Startup Package: NO. No. The Pre-Startup Package notice shuts out anyone who ever signed Youth Startup Academy. None of these is open to you after what you already had.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 54,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly forbids participating in multiple government support programs simultaneously, listing \"Investment-Linked Package\" as a restricted program.",
+    "error": null,
+    "tokens": 2028
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Investment-Linked Package cannot be performed simultaneously with the Local Business Growth program.",
+    "error": null,
+    "tokens": 4377
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "local"
+     ],
+     "want": [
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "local",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "local",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "local"
+       ],
+       "want": [
+        "invest"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. Local Business Growth and Investment-Linked Package cannot be in the same year. Only the Local Business Growth notice names the other one. The Investment-Linked Package notice does not name Local Business Growth. One program per year is the rule.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 55,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies receiving the Investment-Linked Package (립스Ⅰ) are eligible for the K-Small Business Export program.\nDEPENDS = The notice allows it only under the condition that the company meets other eligibility criteria such as having export sales of at least $30,000 in one of the last three years.",
+    "error": null,
+    "tokens": 3336
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the K-Small Business Export program explicitly states that companies that have received support from the \"Investment-Linked Package\" (specifically the \"Investment-Linked Startup Support Program\" or \"립스Ⅱ\") are eligible applicants, not excluded ones.",
+    "error": null,
+    "tokens": 5685
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "invest"
+     ],
+     "this_year": [],
+     "want": [
+      "kexport"
+     ]
+    },
+    "shown": {
+     "held": [
+      "invest"
+     ],
+     "want": [
+      "kexport"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "invest",
+       "then": "kexport",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "invest"
+       ],
+       "this_year": [],
+       "want": [
+        "kexport"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "No, using the Investment-Linked Package two years ago does not block you from the K-Small Business Export. The K-Small Business Export notice says nothing about an earlier Investment-Linked Package. That is not a yes.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 56,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Regional Startup Package cannot be performed simultaneously with the Early-Stage Package (Investment-linked Startup Package).",
+    "error": null,
+    "tokens": 2474
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Regional Startup Package explicitly states that it cannot be performed simultaneously with the Investment-linked Startup Package, while the Early-Stage Package is listed as an Investment-linked Startup Package in the \"Simultaneous Performance Unavailable Startup Support Projects\" list.",
+    "error": null,
+    "tokens": 5005
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "region",
+      "early"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "region",
+      "early"
+     ],
+     "pairs": [
+      {
+       "a": "region",
+       "b": "early",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "region",
+        "early"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Regional Startup Package + Early-Stage Package: ASK THEM. Neither notice names the other, but the Early-Stage Package notice bars other startup funding in general. Only the agency can say. Question for the agency: Can one company sign Regional Startup Package (지역창업패키지) and Early-Stage Package (초기창업패키지) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 57,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies that started operations after the agreement ended are ineligible for partner company selection and cannot use business development funds.",
+    "error": null,
+    "tokens": 2028
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly forbids participation in the Local Business Growth program if the company was selected for the '20~'25 Local Creator (Individual) Growth Program, but it does not mention the Investment-Linked Package as a disqualifying factor.\nDEPENDS = The notice only lists specific past programs (Local Creator, Strong Small Business) as exclusion criteria for the Local Business Growth program, leaving the status of the Investment-Linked Package unresolved.",
+    "error": null,
+    "tokens": 4377
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "invest"
+     ],
+     "this_year": [
+      "local"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "invest"
+     ],
+     "want": [
+      "local"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "invest",
+       "then": "local",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "invest"
+       ],
+       "this_year": [
+        "local"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Local Business Growth notice says nothing about an earlier Investment-Linked Package. That is not a yes. The agency decides.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 58,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies that started operations after the partnership agreement cannot participate in the Local Business Growth program.",
+    "error": null,
+    "tokens": 2028
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly forbids participation in the Local Business Growth program if the applicant has received support from the Pre-Startup Package within the period of '20 to '25.",
+    "error": null,
+    "tokens": 4084
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "pre"
+     ],
+     "this_year": [
+      "local"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "pre"
+     ],
+     "want": [
+      "local"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "pre",
+       "then": "local",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "pre"
+       ],
+       "this_year": [
+        "local"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NOT WRITTEN. The Local Business Growth notice says nothing about an earlier Pre-Startup Package. That is not a yes.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 59,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that while multiple programs can be applied for simultaneously, a company can only sign a contract and perform the work for one program.",
+    "error": null,
+    "tokens": 1246
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Startup University and Global Startup Academy cannot be performed simultaneously (동시수행 불가).",
+    "error": null,
+    "tokens": 3993
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "global"
+     ],
+     "want": [
+      "univ"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "global",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "global",
+       "b": "univ",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "global"
+       ],
+       "want": [
+        "univ"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. Global Startup Academy and Startup University cannot be in the same year. Only the Startup University notice names the other one. The exclusions in the Global Startup Academy notice never name Startup University; there is only a general line about other startup funding. One a year, no notice blocks any order. These are 2026 rules. The agency decides. Receipts with the Korean sentences are on the page.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 60,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly lists \"Startup University\" (창업중심대학) as a startup support program that cannot be performed simultaneously with the Restart Package.",
+    "error": null,
+    "tokens": 2478
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Restart Package explicitly lists \"Startup University\" (창업중심대학) as one of the programs whose participation history, if three or more times, disqualifies an applicant.",
+    "error": null,
+    "tokens": 5225
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "univ"
+     ],
+     "this_year": [],
+     "want": [
+      "restart"
+     ]
+    },
+    "shown": {
+     "held": [
+      "univ"
+     ],
+     "want": [
+      "restart"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "univ",
+       "then": "restart",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "univ"
+       ],
+       "this_year": [],
+       "want": [
+        "restart"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Yes. The Restart Package notice allows it.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 61,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies that have completed the \"Startup Acceleration Package\" (창업도약패키지) are ineligible to apply for the Youth Startup Academy.",
+    "error": null,
+    "tokens": 2216
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Youth Startup Academy explicitly states that companies that have signed a contract for the \"Startup Acceleration Package\" (창업도약패키지) are ineligible to apply for this program.",
+    "error": null,
+    "tokens": 5479
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "scaleup"
+     ],
+     "this_year": [],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "scaleup"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "scaleup",
+       "then": "youth",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "scaleup"
+       ],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Scale-Up Package earlier, then Youth Startup Academy: NO. The Youth Startup Academy notice shuts out anyone who ever signed Scale-Up Package. None of these is open to you after what you already had.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 62,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot participate in both the Youth Startup Academy and the Restart Success Package simultaneously.",
+    "error": null,
+    "tokens": 2217
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot simultaneously sign contracts with both the Youth Startup Academy and the Restart Package.\nThe Youth Startup Academy notice specifies that while duplicate applications are allowed, only one contract can be signed, and the Restart Package notice lists the Youth Startup Academy as a project that cannot be performed concurrently.",
+    "error": null,
+    "tokens": 4572
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "youth",
+      "restart"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "youth",
+      "restart"
+     ],
+     "pairs": [
+      {
+       "a": "youth",
+       "b": "restart",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "youth",
+        "restart"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Youth Startup Academy + Restart Package: NO. Not in the same year. Each notice names the other. One a year, 1 of 2 orders works: Youth Startup Academy, then Restart Package.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 63,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Pre-Startup Package and the Startup Acceleration Package are listed as mutually exclusive programs that cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 2183
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that performing two or more startup support programs simultaneously is prohibited.\nDEPENDS = A notice allows it only under a condition\nYES = the notices say it is allowed\nUNSETTLED = the notices do not settle it",
+    "error": null,
+    "tokens": 5446
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "pre",
+      "scaleup"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "pre",
+      "scaleup"
+     ],
+     "pairs": [
+      {
+       "a": "pre",
+       "b": "scaleup",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "pre",
+        "scaleup"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package; Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. They cannot be in the same year. Each notice names the other. One a year, 1 of 2 orders works: Pre-Startup Package, then Scale-Up Package.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 64,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly forbids applying for the Restart Package if the applicant has a history of being selected for any startup support project listed in the attached documents, and the Global Startup Academy is included in that list.",
+    "error": null,
+    "tokens": 2479
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously perform the Restart Package and the Global Startup Academy.",
+    "error": null,
+    "tokens": 3603
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "global"
+     ],
+     "this_year": [
+      "restart"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "global"
+     ],
+     "want": [
+      "restart"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "global",
+       "then": "restart",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "global"
+       ],
+       "this_year": [
+        "restart"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "YES. The Restart Package notice allows it.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 65,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that if a company is selected for two or more programs simultaneously, it must choose only one program.",
+    "error": null,
+    "tokens": 3338
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot be selected for both programs simultaneously and must choose one if selected for both.",
+    "error": null,
+    "tokens": 5245
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "kexport",
+      "strong"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "kexport",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "kexport",
+       "b": "strong",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "kexport",
+        "strong"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export; Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. They are not in the same year. Each notice names the other. One a year, no notice blocks any order. The agency decides.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 66,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly forbids combining the Local Business Growth program with the Restart Package (listed as item 19) because they are both included in the \"Simultaneous Performance Restriction\" table.",
+    "error": null,
+    "tokens": 2026
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly forbid a company from simultaneously participating in the Restart Package and the Local Business Growth program.",
+    "error": null,
+    "tokens": 4381
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "local"
+     ],
+     "want": [
+      "restart"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "local",
+      "restart"
+     ],
+     "pairs": [
+      {
+       "a": "local",
+       "b": "restart",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "local"
+       ],
+       "want": [
+        "restart"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Local Business Growth + Restart Package: NO. Not in the same year. Only the Local Business Growth notice names the other one. The exclusions in the Restart Package notice never name Local Business Growth; there is only a general line about other startup funding. One a year, no notice blocks any order. These are 2026 rules. The agency decides. Receipts with the Korean sentences are on the page.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 67,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly excludes individuals who received the Pre-Startup Package after 2019, regardless of the time elapsed since then.\nDEPENDS = The notice allows it only under a condition",
+    "error": null,
+    "tokens": 2180
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that companies receiving the Pre-Startup Package within the last two years are ineligible for the Early-Stage Package, but do not impose a reciprocal restriction preventing Early-Stage Package recipients from applying for the Pre-Startup Package.",
+    "error": null,
+    "tokens": 4711
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "early"
+     ],
+     "this_year": [],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [
+      "early"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "early",
+       "then": "pre",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "early"
+       ],
+       "this_year": [],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Having used the Early-Stage Package two years ago blocks you from the Pre-Startup Package. The Pre-Startup Package notice shuts out anyone who ever signed the Early-Stage Package.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 68,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously perform support programs from the Ministry of SMEs and Startups (which includes the Youth Startup Academy) and the K-Small Business Export program in the same year.",
+    "error": null,
+    "tokens": 3336
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The Youth Startup Academy notice explicitly forbids applying for its \"startup business commercialization support projects\" (which includes the Youth Startup Academy itself) if the applicant has already been selected and is currently performing a project under the Ministry of SMEs and Startups' \"startup business commercialization support projects\" (which includes the K-Small Business Export program).",
+    "error": null,
+    "tokens": 5424
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "youth",
+      "kexport"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "youth",
+      "kexport"
+     ],
+     "pairs": [
+      {
+       "a": "youth",
+       "b": "kexport",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "youth",
+        "kexport"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "ASK THEM. Neither notice names the other, but the Youth Startup Academy and K-Small Business Export notices bar other startup funding in general. Only the agency can say. One a year, no notice blocks any order. The agency decides.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 69,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that applying for a previously selected startup support program and a newly applied startup support program with different fiscal years is allowed.\nDEPENDS = The notice allows combining programs only if they are from different fiscal years and the applicant selects only one program for final selection and contract signing.",
+    "error": null,
+    "tokens": 1245
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for Startup University explicitly states that a company cannot apply if it has signed agreements with Startup University three or more times in total, regardless of when those agreements were made.\nDEPENDS = The notice for Startup University states that having signed agreements three or more times in total (including Startup University) blocks eligibility for the 2026 Startup University program, but does not explicitly state whether this history blocks eligibility for the Global Startup Academy.",
+    "error": null,
+    "tokens": 3992
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "univ"
+     ],
+     "this_year": [],
+     "want": [
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [
+      "univ"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "univ",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "univ"
+       ],
+       "this_year": [],
+       "want": [
+        "global"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Startup University earlier, then Global Startup Academy: DEPENDS. It depends. Another clause (p. 20) excludes a project identical to one the ministry already funded.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 70,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies currently performing the 2026 Central Government/Public Institution Startup Commercialization Support Project are excluded, and the Pre-Startup Package is listed as an excluded business in the Startup Commercialization Support Excluded Business List.",
+    "error": null,
+    "tokens": 2182
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES = the notices say it is allowed\nThe Pre-Startup Package notice explicitly states that companies performing 2026 startup business development support projects are ineligible, but it does not prohibit participation if the previous agreement ended last December.",
+    "error": null,
+    "tokens": 5393
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "kexport"
+     ],
+     "this_year": [
+      "pre"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "kexport"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "kexport",
+       "then": "pre",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "kexport"
+       ],
+       "this_year": [
+        "pre"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "YES. The Pre-Startup Package notice allows it.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 71,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly lists \"Startup Success Package (Youth Entrepreneurship School)\" as a business excluded from support if a company has a history of being selected and signing a contract for it.",
+    "error": null,
+    "tokens": 2485
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Restart Package explicitly excludes companies that have signed a contract with the \"Youth Startup Academy\" (listed as \"Startup Success Package\") in any year.",
+    "error": null,
+    "tokens": 4573
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "youth"
+     ],
+     "this_year": [
+      "restart"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "youth"
+     ],
+     "want": [
+      "restart"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "youth",
+       "then": "restart",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "youth"
+       ],
+       "this_year": [
+        "restart"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Youth Startup Academy earlier, then Restart Package: YES. Yes. The Restart Package notice allows it.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 72,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously perform support programs from the Ministry of SMEs and Startups or other government agencies in the same year.",
+    "error": null,
+    "tokens": 3341
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the K-Small Business Export program explicitly states that if a business is selected for two or more programs simultaneously, it must choose only one program to proceed.",
+    "error": null,
+    "tokens": 6088
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "kexport",
+      "univ"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "kexport",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "kexport",
+       "b": "univ",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "kexport",
+        "univ"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "ASK THEM. Neither notice names the other, but the K-Small Business Export and Startup University notices bar other startup funding in general. Only the agency can say. Question for the agency: Can one company sign K-Small Business Export (글로벌 소상공인(K-소상공인) 육성) and Startup University (창업중심대학) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 73,
+   "one": {
+    "answer": "yes",
+    "reply": "YES = The notices state that applying for a new startup support program after completing a previously selected one is allowed regardless of the business year.",
+    "error": null,
+    "tokens": 1251
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Pre-Startup Package explicitly excludes individuals who received benefits from the Pre-Startup Package after 2019, regardless of their performance evaluation or age.",
+    "error": null,
+    "tokens": 3307
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "pre"
+     ],
+     "this_year": [
+      "global"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "pre"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "pre",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "pre"
+       ],
+       "this_year": [
+        "global"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Pre-Startup Package earlier, then Global Startup Academy: DEPENDS. It depends. Another clause (p. 20) excludes a project identical to one the ministry already funded.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 74,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously participate in the K-Small Business Export program and the Investment-Linked Package (Lips II), as they are listed under \"Simultaneous Performance Restrictions.\"",
+    "error": null,
+    "tokens": 3337
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The Investment-Linked Package explicitly prohibits simultaneous performance with the K-Small Business Export program, which is listed as a non-overlapping item in the reference tables.",
+    "error": null,
+    "tokens": 5686
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "invest",
+      "kexport"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "invest",
+      "kexport"
+     ],
+     "pairs": [
+      {
+       "a": "invest",
+       "b": "kexport",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "invest",
+        "kexport"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "ASK THEM. Neither notice names the other, but the Investment-Linked Package and K-Small Business Export notices bar other startup funding in general. Only the agency can say.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 75,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Global Startup Academy cannot be performed simultaneously with other startup programs listed in the \"List of Global Support Programs That Cannot Be Performed Simultaneously in '26,\" which includes the Regional Startup Package.",
+    "error": null,
+    "tokens": 1249
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES = The notices state that the Regional Startup Package is not listed among the projects that cannot be performed simultaneously with the Global Startup Academy.",
+    "error": null,
+    "tokens": 3594
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "region"
+     ],
+     "this_year": [],
+     "want": [
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [
+      "region"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "region",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "region"
+       ],
+       "this_year": [],
+       "want": [
+        "global"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Regional Startup Package earlier, then Global Startup Academy: DEPENDS. It depends. Another clause (p. 20) excludes a project identical to one the ministry already funded.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 76,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly lists the Global Startup Academy as an excluded program for the Pre-Startup Package.",
+    "error": null,
+    "tokens": 2182
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The Pre-Startup Package explicitly lists the Global Startup Academy as an ineligible program in its exclusion list.",
+    "error": null,
+    "tokens": 3306
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "global"
+     ],
+     "this_year": [
+      "pre"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "global"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "global",
+       "then": "pre",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "global"
+       ],
+       "this_year": [
+        "pre"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. The Pre-Startup Package notice shuts out anyone who ever signed Global Startup Academy. None of these is open to you after what you already had.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 77,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly forbid running the Restart Package and the Strong Small Business (Startup Success Package) simultaneously, stating that a company must choose only one of the listed startup support programs.",
+    "error": null,
+    "tokens": 2482
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the \"Restart Package\" and \"Strong Small Business Growth Support\" are among the government support programs that cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 4389
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart"
+     ],
+     "want": [
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "strong",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart"
+       ],
+       "want": [
+        "strong"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Restart Package + Strong Small Business: NO. Not in the same year. Only the Strong Small Business notice names the other one. The exclusions in the Restart Package notice never name Strong Small Business; there is only a general line about other startup funding. One a year, no notice blocks any order.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 78,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that participation in the Strong Small Business Growth Support Program and the Startup University program (listed as \"Startup University\" in the question but corresponding to \"Startup\" in the notice) is mutually exclusive under the \"Simultaneous Performance Restriction\" table.",
+    "error": null,
+    "tokens": 2031
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the '26-year Startup Business Development Support Projects (which include both the Strong Small Business Growth Support Program and the Startup University program) cannot be performed simultaneously.\nDEPENDS = The notices allow it only under a condition where the remaining contract period of a previous project allows for application, but for the 2026 cycle, simultaneous performance is strictly prohibited.\nYES = The notices say it is allowed.\nUNSETTLED = The notices do not settle it.\n\nNO = The notices explicitly state that the '26-year Startup Business Development Support Projects (which include both the Strong Small Business Growth Support Program and the Startup University program) cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 4778
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "strong",
+      "univ"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "strong",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "strong",
+       "b": "univ",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "strong",
+        "univ"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. Strong Small Business and Startup University do not cancel each other. They can be done in the same year.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 79,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Regional Startup Package is not included in the list of projects that cannot be performed simultaneously with other startup projects.\nDEPENDS = The notice allows combining the Regional Startup Package with other programs, but only if those other programs are not on the specific list of \"simultaneous performance prohibited\" projects.",
+    "error": null,
+    "tokens": 2470
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Regional Startup Package cannot be performed simultaneously with investment-linked startup packages, but the Startup University is not listed as an investment-linked package and is explicitly noted as being performable simultaneously with the Regional Startup Package.\nDEPENDS = The notices allow combining the Regional Startup Package and the Startup University because the Regional Startup Package is only restricted from combining with investment-linked packages, and the Startup University is not an investment-linked package.",
+    "error": null,
+    "tokens": 5217
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "region",
+      "univ"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "region",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "region",
+       "b": "univ",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "region",
+        "univ"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Regional Startup Package + Startup University: ASK THEM. Neither notice names the other, but the Startup University notice bars other startup funding in general. Only the agency can say. Question for the agency: Can one company sign Regional Startup Package (지역창업패키지) and Startup University (창업중심대학) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 80,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the Local Business Growth program is subject to a \"no simultaneous participation\" restriction with other government support programs.\nDEPENDS = The notice forbids simultaneous participation with the listed programs, but does not explicitly list the \"Regional Startup Package\" in the exclusion table.",
+    "error": null,
+    "tokens": 2030
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Regional Startup Package is simultaneously executable with other startup support programs, whereas the Local Business Growth program forbids participation if the applicant has been selected for any startup business implementation support project.",
+    "error": null,
+    "tokens": 4375
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "local",
+      "region"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "local",
+      "region"
+     ],
+     "pairs": [
+      {
+       "a": "local",
+       "b": "region",
+       "answer": "silent"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "local",
+        "region"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NOT WRITTEN. Neither ban nor permission is written for Local Business Growth and Regional Startup Package. That is not a yes. Question for the agency: Can one company sign Local Business Growth (로컬기업 육성) and Regional Startup Package (지역창업패키지) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 81,
+   "one": {
+    "answer": "yes",
+    "reply": "YES = The notice explicitly states that individuals who have completed the performance of the Pre-Startup Package (previously known as the Youth Startup Academy) are eligible to apply for the Youth Startup Academy.",
+    "error": null,
+    "tokens": 2215
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Youth Startup Academy explicitly states that companies that have completed the Pre-Startup Package (including the first-time startup and public technology startup commercialization) are eligible to apply, but the notice for the Pre-Startup Package forbids simultaneous execution of the Pre-Startup Package and the 2026 Commercialization Support Projects, and the Youth Startup Academy is listed as a Commercialization Support Project.",
+    "error": null,
+    "tokens": 4271
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "pre"
+     ],
+     "this_year": [],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "pre"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "pre",
+       "then": "youth",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "pre"
+       ],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Pre-Startup Package earlier, then Youth Startup Academy: DEPENDS. It depends. The earlier agreement must have ended. Another clause (p. 23) excludes a project identical to one the ministry already funded.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 82,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that businesses participating in the 'Strong Small Business Growth Support Program' are excluded from applying to the 'Initial Startup Package' due to the prohibition on simultaneous participation in government support programs.",
+    "error": null,
+    "tokens": 2031
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = 강한소상공인 성장지원사업은 초기창업패키지 등 중소벤처기업부 창업사업화 지원사업과 동시수행이 불가하도록 명시하고 있다.",
+    "error": null,
+    "tokens": 4562
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "strong"
+     ],
+     "want": [
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "strong",
+      "early"
+     ],
+     "pairs": [
+      {
+       "a": "strong",
+       "b": "early",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "strong"
+       ],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Strong Small Business + Early-Stage Package: NO. Not in the same year. Only the Strong Small Business notice names the other one. The exclusions in the Early-Stage Package notice never name Strong Small Business; there is only a general line about other startup funding.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 83,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously participate in the 'Startup University' (창업중심대학) and the 'Startup Success Package' (청년창업사관학교), which is listed as an incompatible program in the 2026 simultaneous execution list.",
+    "error": null,
+    "tokens": 2872
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = 창업중심대학과 청년창업사관학교는 동시수행 불가 사업 목록에 포함되어 있어 동시에 수행할 수 없습니다.",
+    "error": null,
+    "tokens": 4960
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "univ",
+      "youth"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "univ",
+      "youth"
+     ],
+     "pairs": [
+      {
+       "a": "univ",
+       "b": "youth",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "univ",
+        "youth"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Startup University와 Youth Startup Academy는 같은 해에 신청할 수 없습니다. 각 공고는 서로를 명시하고 있습니다. 한 해에 하나씩 신청하는 것이 좋습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 84,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies performing the 2026 Central Government/Public Institution Startup Commercialization Support Project are excluded, and the Pre-Startup Package is listed as an excluded business in the Startup Commercialization Support Excluded Business List.\nDEPENDS = The notice allows it only under the condition that the company is not currently performing the 2026 Startup Commercialization Support Project and does not have a history of being selected for the Pre-Startup Package.\nYES = The notices say it is allowed.\nUNSETTLED = The notices do not settle it.\n\nNO = The notice explicitly states that companies performing the 2026 Central Government/Public Institution Startup Commercialization Support Project are excluded, and the Pre-Startup Package is listed as an excluded business in the Startup Commercialization Support Excluded Business List.",
+    "error": null,
+    "tokens": 2180
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES = the notices say it is allowed\nThe notice for the Regional Startup Package explicitly states that the Pre-Startup Package is not included in the list of businesses that cannot be performed simultaneously, and the Pre-Startup Package notice confirms that applications are possible even if the company is currently performing a startup business support project from a different year (such as 2025).",
+    "error": null,
+    "tokens": 4525
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "region"
+     ],
+     "this_year": [
+      "pre"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "region"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "region",
+       "then": "pre",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "region"
+       ],
+       "this_year": [
+        "pre"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "YES. The Pre-Startup Package notice allows it.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 85,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot be selected for two startup support programs simultaneously if their announcement periods overlap.\nDEPENDS = The notices allow it only if the announcement periods do not overlap.\nYES = The notices say it is allowed.\nUNSETTLED = The notices do not settle it.\n\nNO = The notices explicitly state that if the announcement periods of two programs overlap, the applicant must choose only one program.",
+    "error": null,
+    "tokens": 2480
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Restart Package and Early-Stage Package are included in the list of startup support programs that cannot be performed simultaneously.\nDEPENDS = The notices do not allow a company to be selected for both programs at the same time, requiring the selection of only one.",
+    "error": null,
+    "tokens": 5011
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart",
+      "early"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "early"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "early",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart",
+        "early"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package; Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. They are not in the same year. Each notice names the other. One a year, no notice blocks any order. The agency decides.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 86,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly forbids participation if the applicant is subject to a restriction measure for participating in government support programs, which includes the Scale-Up Package.\nDEPENDS = The notice does not specify a time limit for the restriction caused by participating in the Scale-Up Package, implying the ban is indefinite.",
+    "error": null,
+    "tokens": 2029
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies selected for the Scale-Up Package (창업도약패키지) more than once (3 times or more) are excluded, but it does not mention a restriction based on having participated in the program two years ago.",
+    "error": null,
+    "tokens": 5292
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "scaleup"
+     ],
+     "this_year": [],
+     "want": [
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [
+      "scaleup"
+     ],
+     "want": [
+      "strong"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "scaleup",
+       "then": "strong",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "scaleup"
+       ],
+       "this_year": [],
+       "want": [
+        "strong"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NOT WRITTEN. The Strong Small Business notice says nothing about an earlier Scale-Up Package. That is not a yes.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 87,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly forbids participation if the applicant was selected for the '22~'25 Strong Small Business Growth Support Program, but it does not mention the Early-Stage Package as a disqualifying factor.\nDEPENDS = The notice only lists the Strong Small Business Growth Support Program as a restriction, leaving the status of the Early-Stage Package unresolved.",
+    "error": null,
+    "tokens": 2027
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that having received support from the '20~'25 Local Creator (Individual) Growth Program prevents application for the Local Business Growth program, but it does not mention the Early-Stage Package as a disqualifying factor.\nDEPENDS = The notice does not settle it",
+    "error": null,
+    "tokens": 4558
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "early"
+     ],
+     "this_year": [],
+     "want": [
+      "local"
+     ]
+    },
+    "shown": {
+     "held": [
+      "early"
+     ],
+     "want": [
+      "local"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "early",
+       "then": "local",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "early"
+       ],
+       "this_year": [],
+       "want": [
+        "local"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. The Local Business Growth notice says nothing about an earlier Early-Stage Package. That is not a yes.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 88,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that the \"Strong Small Business Growth Support Program\" is excluded from participation if the applicant has been selected for the \"Local Creator (Individual) Cultivation Program\" between 2020-2025, and the \"Global Startup Academy\" is listed as a separate government support program in the \"Simultaneous Performance Restriction\" table, implying they cannot be performed simultaneously.",
+    "error": null,
+    "tokens": 2026
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for Strong Small Business explicitly lists Global Startup Academy as a government support project that cannot be performed simultaneously with the Strong Small Business growth support project.",
+    "error": null,
+    "tokens": 3150
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "strong",
+      "global"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "strong",
+      "global"
+     ],
+     "pairs": [
+      {
+       "a": "strong",
+       "b": "global",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "strong",
+        "global"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Strong Small Business + Global Startup Academy: ASK THEM. Neither notice names the other, but the Global Startup Academy notice bars other startup funding in general. Only the agency can say. Question for the agency: Can one company sign Strong Small Business (강한소상공인 성장지원) and Global Startup Academy (글로벌창업사관학교) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 89,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies receiving support from the Scale-Up Package (including the Productization ALL-In-One Package) are ineligible for the Pre-Startup Package.",
+    "error": null,
+    "tokens": 2182
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly forbid a company that has participated in the Scale-Up Package from applying for the Pre-Startup Package.",
+    "error": null,
+    "tokens": 5445
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "scaleup"
+     ],
+     "this_year": [],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [
+      "scaleup"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "scaleup",
+       "then": "pre",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "scaleup"
+       ],
+       "this_year": [],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. The Pre-Startup Package notice shuts out anyone who ever signed Scale-Up Package. None of these is open to you after what you already had.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 90,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly lists the Youth Startup Academy (as part of the Startup Success Package) as a disqualifying history for the Early-Stage Package.\nDEPENDS = The notice allows it only under a condition",
+    "error": null,
+    "tokens": 2654
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The Early-Stage Package explicitly excludes applicants who have signed a contract with the Youth Startup Academy (listed as \"Startup Success Package\") at any time.",
+    "error": null,
+    "tokens": 4742
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "youth"
+     ],
+     "this_year": [
+      "early"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "youth"
+     ],
+     "want": [
+      "early"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "youth",
+       "then": "early",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "youth"
+       ],
+       "this_year": [
+        "early"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. The Early-Stage Package notice shuts out anyone who ever signed Youth Startup Academy.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 91,
+   "one": {
+    "answer": "no",
+    "reply": "NO = Notice page 19 explicitly lists \"재도전성공패키지\" (Restart Success Package) in the table of startup support programs that cannot be executed simultaneously.\nDEPENDS = The notice forbids it only if the company has already signed a contract with the \"재도전성공패키지\" program.",
+    "error": null,
+    "tokens": 2481
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the 'Startup University' explicitly lists the 'Restart Success Package' as an ineligible business in its attachment, prohibiting companies that have signed a contract with it from participating.",
+    "error": null,
+    "tokens": 5228
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart",
+      "univ"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "univ",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart",
+        "univ"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package; Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Restart Package + Startup University: NO. Not in the same year. Each notice names the other. One a year, no notice blocks any order. These are 2026 rules. The agency decides. Receipts with the Korean sentences are on the page.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 92,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously perform two or more startup support programs if their announcement periods overlap.\nDEPENDS = The notice allows combining programs only if they are not in the same year and do not overlap in announcement periods.",
+    "error": null,
+    "tokens": 3393
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the 'Scale-Up Package' and 'Investment-Linked Package' cannot be performed simultaneously (signed contracts at the same time).\nDEPENDS = The notices allow it only under a condition where the company has not yet signed a contract for one of them.\nYES = the notices say it is allowed\nUNSETTLED = the notices do not settle it",
+    "error": null,
+    "tokens": 5742
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "scaleup",
+      "invest"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "scaleup",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "scaleup",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "scaleup",
+        "invest"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Scale-Up Package + Investment-Linked Package: NO. Not in the same year. Each notice names the other. One a year, no notice blocks any order. These are 2026 rules. The agency decides.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 93,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously perform support programs from the Ministry of SMEs and Startups or other government agencies in the same year.",
+    "error": null,
+    "tokens": 3343
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Pre-Startup Package explicitly states that it is impossible to simultaneously perform the 2026 Pre-Startup Package and the 2026 K-Small Business Export (Global K-Small Business) Support Program.",
+    "error": null,
+    "tokens": 5399
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "pre"
+     ],
+     "this_year": [],
+     "want": [
+      "kexport"
+     ]
+    },
+    "shown": {
+     "held": [
+      "pre"
+     ],
+     "want": [
+      "kexport"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "pre",
+       "then": "kexport",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "pre"
+       ],
+       "this_year": [],
+       "want": [
+        "kexport"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NOT WRITTEN. The K-Small Business Export notice says nothing about an earlier Pre-Startup Package. That is not a yes.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 94,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously perform two startup business development support projects (including the Scale-Up Package and Restart Package) in the same year.\nDEPENDS = The notice allows combining them only if the company has already completed the previous project and the remaining contract period allows for a new application, but not for simultaneous execution.\nYES = The notices say it is allowed.\nUNSETTLED = The notices do not settle it.\n\nNO = The notice explicitly states that a company cannot simultaneously perform two startup business development support projects (including the Scale-Up Package and Restart Package) in the same year.\nDEPENDS = The notice allows combining them only if the company has already completed the previous project and the remaining contract period allows for a new application, but not for simultaneous execution.\nYES = The notices say it is allowed.\nUNSETTLED = The notices do not settle it.\n\nNO = The notice explicitly states that a company cannot simultaneously perform two startup",
+    "error": null,
+    "tokens": 3387
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot simultaneously perform two startup support programs selected in the same year.\nDEPENDS = The notices allow combining programs only if they are not from the same year, but forbid combining the Scale-Up Package and Restart Package if both are selected in 2026.",
+    "error": null,
+    "tokens": 5742
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "scaleup",
+      "restart"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "scaleup",
+      "restart"
+     ],
+     "pairs": [
+      {
+       "a": "scaleup",
+       "b": "restart",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "scaleup",
+        "restart"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package; Restart Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. They are not in the same year. Each notice names the other. One a year, no notice blocks any order. The agency decides.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 95,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies that started operations after the agreement ended are ineligible for partner company selection and cannot use business development funds.",
+    "error": null,
+    "tokens": 2027
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Youth Startup Academy explicitly states that individuals who have completed the performance of the Pre-Startup Package (a type of startup support program) are eligible to apply for the Local Business Growth program.",
+    "error": null,
+    "tokens": 4115
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "youth"
+     ],
+     "this_year": [
+      "local"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "youth"
+     ],
+     "want": [
+      "local"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "youth",
+       "then": "local",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "youth"
+       ],
+       "this_year": [
+        "local"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Youth Startup Academy earlier, then Local Business Growth: NOT WRITTEN. The Local Business Growth notice says nothing about an earlier Youth Startup Academy. That is not a yes.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 96,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies which have received support from the Ministry of SMEs and Startups' startup commercialization support program are ineligible to apply for the Youth Startup Academy.",
+    "error": null,
+    "tokens": 2213
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\nThe notice states that companies that have completed the performance of a startup business support program from another central ministry (including the Youth Startup Academy) are eligible to apply for the Youth Startup Academy, provided the other program's contract has ended.",
+    "error": null,
+    "tokens": 5424
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "kexport"
+     ],
+     "this_year": [],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "kexport"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "kexport",
+       "then": "youth",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "kexport"
+       ],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "K-Small Business Export earlier, then Youth Startup Academy: DEPENDS. It depends. Another clause (p. 23) excludes a project identical to one the ministry already funded.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 97,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that individuals who have completed the Early-Stage Package (previously known as the Youth Startup Academy) are eligible to apply, but those currently participating in the Early-Stage Package are not.\nDEPENDS = The notice allows the application only if the Early-Stage Package was completed in the past and the applicant is no longer participating in it.\nYES = The notice says it is allowed if the Early-Stage Package was completed.\nUNSETLED = The notices do not settle it.\n\nNO = The notice explicitly states that individuals who have completed the Early-Stage Package (previously known as the Youth Startup Academy) are eligible to apply, but those currently participating in the Early-Stage Package are not.\nDEPENDS = The notice allows the application only if the Early-Stage Package was completed in the past and the applicant is no longer participating in it.\nYES = The notice says it is allowed if the Early-Stage Package was completed.\n",
+    "error": null,
+    "tokens": 2217
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that companies that have completed the Early-Stage Package (초기창업패키지) are ineligible to apply for the Youth Startup Academy.",
+    "error": null,
+    "tokens": 4748
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "early"
+     ],
+     "this_year": [],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "early"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "early",
+       "then": "youth",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "early"
+       ],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NO. The Youth Startup Academy notice shuts out anyone who ever signed Early-Stage Package. None of these is open to you after what you already had.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 98,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly lists \"Startup University\" (창업중심대학) as an excluded industry in the conditions for the Early-Stage Package.",
+    "error": null,
+    "tokens": 2656
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notice for the Early-Stage Package explicitly lists Startup University as a program that, if a company has signed an agreement with it 3 or more times, disqualifies them from applying.",
+    "error": null,
+    "tokens": 5403
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "univ"
+     ],
+     "this_year": [
+      "early"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "univ"
+     ],
+     "want": [
+      "early"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "univ",
+       "then": "early",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "univ"
+       ],
+       "this_year": [
+        "early"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "DEPENDS. It depends. Blocked if you were in its early, growth, Legend50+, lab or deep-tech track. The pre-founder track is not on the list.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 99,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that a company cannot simultaneously perform support programs from the Ministry of SMEs and Startups or other government agencies during the same year.",
+    "error": null,
+    "tokens": 3342
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that a company cannot simultaneously perform the K-Small Business Export program and the Early-Stage Package in the same year.",
+    "error": null,
+    "tokens": 5873
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "kexport",
+      "early"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "kexport",
+      "early"
+     ],
+     "pairs": [
+      {
+       "a": "kexport",
+       "b": "early",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "kexport",
+        "early"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "K-Small Business Export and Early-Stage Package: ASK THEM. Neither notice names the other, but the K-Small Business Export and Early-Stage Package notices bar other startup funding in general. Only the agency can say. Question for the agency: Can one company sign K-Small Business Export (글로벌 소상공인(K-소상공인) 육성) and Early-Stage Package (초기창업패키지) in the same programme year?",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 100,
+   "one": {
+    "answer": "no",
+    "reply": "NO = The notice explicitly states that businesses participating in the Strong Small Business Growth Support Program are subject to participation restrictions and cannot simultaneously perform other government support programs listed in the \"Simultaneous Performance Restriction\" table.",
+    "error": null,
+    "tokens": 2035
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO = The notices explicitly state that the Strong Small Business Growth Support Program and the Scale-Up Package are mutually exclusive, meaning a company cannot participate in both simultaneously.",
+    "error": null,
+    "tokens": 5298
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "strong"
+     ],
+     "want": [
+      "scaleup"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "strong",
+      "scaleup"
+     ],
+     "pairs": [
+      {
+       "a": "strong",
+       "b": "scaleup",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "strong"
+       ],
+       "want": [
+        "scaleup"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Strong Small Business + Scale-Up Package: NO. Not in the same year. Only the Strong Small Business notice names the other one. The exclusions in the Scale-Up Package notice never name Strong Small Business; there is only a general line about other startup funding. One a year, no notice blocks any order.",
+    "said_label": true,
+    "error": null
+   }
+  }
+ ]
+}
