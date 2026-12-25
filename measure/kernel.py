@@ -1,9 +1,9 @@
-"""Builds one Kaggle script from this folder. Usage: python3 measure/kernel.py <questions per model> <output file>"""
+"""Builds one Kaggle script from this folder. Usage: python3 measure/kernel.py dev|final <questions per model> <output file>"""
 import base64, io, os, sys, tarfile
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 buf = io.BytesIO()
 with tarfile.open(fileobj=buf, mode="w:gz") as tar:
-    for src, dst in [("measure/run.py", "run.py"), ("measure/page.mjs", "page.mjs"), ("measure/front.json", "front.json"), ("measure/pages.json", "pages.json"), ("measure/questions.json", "questions.json"),
+    for src, dst in [("measure/run.py", "run.py"), ("measure/page.mjs", "page.mjs"), ("measure/front.json", "front.json"), ("measure/pages.json", "pages.json"), (f"measure/questions-{sys.argv[1]}.json", "questions.json"),
                      ("data/notices.mjs", "data/notices.mjs"), *[(f"src/{f}.mjs", f"src/{f}.mjs") for f in ("answers", "verdict", "words")]]:
         tar.add(os.path.join(root, src), dst)
 body = '''import base64, io, json, os, subprocess, sys, tarfile, threading, time, urllib.request
@@ -32,6 +32,6 @@ def go(name, url, off, gpu):
 threads = [threading.Thread(target=go, args=m) for m in MODELS]
 [t.start() for t in threads]; [t.join() for t in threads]
 print("DONE", os.listdir(W))
-''' % (int(sys.argv[1]), base64.b64encode(buf.getvalue()).decode())
-open(sys.argv[2], "w").write(body)
+''' % (int(sys.argv[2]), base64.b64encode(buf.getvalue()).decode())
+open(sys.argv[3], "w").write(body)
 print(len(body), "bytes")

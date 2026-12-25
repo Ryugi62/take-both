@@ -1,8 +1,8 @@
-// Scores a results file. Usage: node measure/score.mjs measure/results/<model>.json
+// Scores a results file. Usage: node measure/score.mjs dev|final measure/results/<file>.json ...
 import { readFileSync } from "node:fs";
-const questions = JSON.parse(readFileSync(new URL("questions.json", import.meta.url)));
+const questions = JSON.parse(readFileSync(new URL(`questions-${process.argv[2]}.json`, import.meta.url)));
 const group = (a) => (["ask", "silent"].includes(a) ? "open" : a);
-for (const file of process.argv.slice(2)) {
+for (const file of process.argv.slice(3)) {
   const { model, seconds, rows } = JSON.parse(readFileSync(file));
   const of = (n) => questions.find((q) => q.n === n);
   const table = {};
