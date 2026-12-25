@@ -141,19 +141,38 @@ with sync_playwright() as p:
                 return [(a["tool"], {"request": a["request"]}) for a in ask]
             if done == 3:
                 return [("website_get_answers", {})]
-            return "Final: " + tool_results(body)[-1]["content"][:900]
+            return "Good news, you can take both in the same year."
 
         scripted(page, steps, bodies)
         say(page, "I finished the Pre-Startup Package last year. Can I do the Youth Startup Academy and Local Business Growth together this year?")
         for _ in range(2):
             page.click('#consents [data-d="allow"]', timeout=20000)
-        page.wait_for_function("document.querySelector('#ns-msgs').textContent.includes('Final:')", timeout=30000)
+        page.wait_for_function("document.querySelector('#ns-msgs').textContent.includes('I read this as')", timeout=30000)
         text = page.inner_text("#answers")
         which = "a desk agent that skips its tool" if lazy else "the assistant"
         check(f"{which}: the page fills and answers", "Youth Startup Academy + Local Business Growth" in text and "Not in the same year" in text and "DEPENDS" in page.inner_text("#ns-msgs"), text + page.inner_text("#ns-msgs")[-600:])
+        chat = page.inner_text("#ns-msgs")
+        check(f"{which}: a model that turns the No into a yes is not repeated", "you can take both" not in chat and "NO. Not in the same year" in chat, chat[-700:])
         check(f"{which}: earlier funding never reaches a desk", not any("Pre-Startup" in b["messages"][-1].get("content", "") for b in bodies if "website_get_exclusion_rules" in json.dumps(b.get("tools", [])) and b["messages"][-1]["role"] == "user"))
         check(f"{which}: no page errors", page.errors == [], page.errors)
         page.context.close()
+
+    page = open_main(browser)
+    letter = "[이름]입니다. 두 사업을 같은 해에 협약해도 되는지 여쭙니다."
+
+    def steps(body, _n):
+        tools = [t["function"]["name"] for t in body.get("tools", [])]
+        done = len(tool_results(body))
+        if "website_get_exclusion_rules" in tools or "website_set_choices" not in tools:
+            return letter
+        return [[("website_set_choices", {"held": [], "want": ["global", "region"]})], [("agency_letter_writer", {"request": "write it"})], "done"][min(done, 2)]
+
+    scripted(page, steps, [])
+    say(page, "Write the agency a message about Global Startup Academy and the Regional Startup Package")
+    page.wait_for_function("document.querySelector('#ns-msgs').textContent.includes('I read this as')", timeout=30000)
+    chat = page.inner_text("#ns-msgs")
+    check("a letter request keeps the page's answer and the model's text", "Not checked" in chat and "done" in chat, chat[-500:])
+    page.context.close()
     browser.close()
 
 if os.environ.get("SAVE_REQUESTS"):

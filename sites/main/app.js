@@ -1,5 +1,5 @@
 // The page: two lists of choices, the desks to ask, and the answers. Works without an AI key.
-import { answers, answerLines, desksFor, requestText } from "./answers.mjs";
+import { answers, answerLines, desksFor, replyText, requestText } from "./answers.mjs";
 import { CATALOGUE, DESKS } from "./catalogue.js";
 import { Collector } from "./collector.js";
 import { render } from "./view.js";
@@ -46,12 +46,34 @@ export class App {
   static setChoices(args) {
     const set = App.choose(args);
     if (!set.ok) return set;
+    App.chosenThisTurn = true;
     if (!App.want.length) return { ok: false, reason: "No wanted programme was recognised. Ask the visitor which programmes they want." };
     const names = (ids) => ids.map((id) => CATALOGUE.find((c) => c.id === id).en);
     return {
       ok: true, alreadyHad: names(App.held), wants: names(App.want),
       askNow: Object.entries(App.needed()).map(([desk, ids]) => ({ tool: DESKS[desk].network, request: requestText(ids, CATALOGUE) })),
       then: "Call every tool in askNow with exactly that request, then call website_get_answers.",
+    };
+  }
+
+  /**
+   * Run one message, then put the page's own answer in place of the model's wording whenever the choices were filled in.
+   * A model that stops early, or retells a No as a yes, cannot change what the visitor reads.
+   */
+  static answerFirst(engine) {
+    const run = engine.runTurn.bind(engine);
+    let letter = false;
+    engine.trace.addEventListener("event", ({ detail }) => { if (detail.kind === "agent" && detail.agent === "agency_letter_writer") letter = true; });
+    engine.runTurn = async (...args) => {
+      App.chosenThisTurn = letter = false;
+      const result = await run(...args);
+      if (!App.chosenThisTurn || !App.want.length) return result;
+      await App.collector.finishAllowed(App.needed());
+      const said = replyText(App, App.result(), CATALOGUE, DESKS);
+      result.text = letter ? `${said}\n\n${result.text}` : said;
+      const last = engine.history.at(-1);
+      if (last?.role === "assistant") last.content = result.text;
+      return result;
     };
   }
 

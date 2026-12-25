@@ -77,3 +77,18 @@ export function answerLines(result, catalogue) {
     order: result.order.text,
   };
 }
+
+/**
+ * The assistant's reply, written here and not by the model: small models read a No and still say "you can take both".
+ * It starts with what was understood, so a misread choice is easy to spot.
+ */
+export function replyText({ held, want }, result, catalogue, desks) {
+  const names = (ids) => ids.map((id) => catalogue.find((c) => c.id === id).en).join(", ");
+  const lines = answerLines(result, catalogue);
+  return [
+    `I read this as: ${held.length ? `you had ${names(held)}; ` : ""}you want ${names(want)}.`,
+    ...lines.sameYear, ...lines.afterEarlier, lines.order,
+    result.notChecked.length ? `Not checked: ${result.notChecked.map((id) => desks[id].name).join(", ")}. That is not a yes.` : "",
+    "This answer is worked out from the notices, not written by the AI. The receipts are on the page. The agency decides.",
+  ].filter(Boolean).join("\n\n");
+}

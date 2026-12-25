@@ -7,6 +7,7 @@ await mount({
   prepare(engine) {
     engine.onConsent = consentCard;
     App.collector.attach(engine);
+    App.answerFirst(engine);
     App.draw();
   },
 });
