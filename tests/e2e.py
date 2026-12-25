@@ -1,0 +1,160 @@
+"""Clicks through the running local sites (scripts/serve.mjs) in headless Chrome.
+
+The model is a script answered at api.otari.ai, so no key and no money are used. Usage: python3 tests/e2e.py [chrome path]
+"""
+import json
+import os
+import sys
+from playwright.sync_api import sync_playwright
+
+MAIN = os.environ.get("MAIN_URL", "http://localhost:8090/")
+CHROME = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("CHROME")
+checks = []
+
+
+def check(name, ok, detail=""):
+    checks.append(ok)
+    print(("ok   " if ok else "FAIL ") + name + ("" if ok else f"  <- {detail}"))
+
+
+def open_main(browser, contacted=None, block=None):
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    page.errors = []
+    page.on("pageerror", lambda e: page.errors.append(str(e)))
+    if contacted is not None:
+        page.on("request", lambda r: contacted.append(r.url) if not r.url.startswith(MAIN) else None)
+    if block:
+        page.route(block, lambda route: route.abort())
+    page.goto(MAIN)
+    page.wait_for_function("window.__nsweb")
+    page.wait_for_function("!document.querySelector('#assistant-status').textContent.startsWith('Connecting')")
+    return page
+
+
+def pick(page, held=(), want=()):
+    for kind, ids in (("held", held), ("want", want)):
+        for i in ids:
+            page.check(f'input[data-list="{kind}"][data-id="{i}"]')
+
+
+def answer(page, decisions):
+    page.click("#ask-desks")
+    for d in decisions:
+        page.click(f'#consents [data-d="{d}"]')
+    page.wait_for_function("document.querySelector('#ask-desks').textContent !== 'Asking…'", timeout=30000)
+
+
+def scripted(page, steps, seen):
+    """Each step is a tool call (name, args) or a final text. Agents are told apart by their first tool."""
+    def reply(route):
+        if route.request.method == "OPTIONS":
+            return route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*"})
+        if not route.request.url.endswith("/chat/completions"):
+            return route.fulfill(status=404, headers={"access-control-allow-origin": "*"}, body="{}")
+        body = json.loads(route.request.post_data)
+        seen.append(body)
+        step = steps(body, len(seen))
+        message = {"role": "assistant", "content": step if isinstance(step, str) else None}
+        if not isinstance(step, str):
+            message["tool_calls"] = [{"index": i, "id": f"c{len(seen)}_{i}", "type": "function", "function": {"name": n, "arguments": json.dumps(a)}} for i, (n, a) in enumerate(step)]
+        chunk = {"id": "x", "object": "chat.completion.chunk", "model": body["model"], "choices": [{"index": 0, "delta": message, "finish_reason": "stop" if isinstance(step, str) else "tool_calls"}]}
+        route.fulfill(status=200, headers={"access-control-allow-origin": "*", "content-type": "text/event-stream"}, body=f"data: {json.dumps(chunk)}\n\ndata: [DONE]\n\n")
+    page.route("https://api.otari.ai/**", reply)
+
+
+def say(page, text):
+    if page.locator("#ns-key").is_visible():
+        page.fill("#ns-key", "test-key-not-real")
+        page.click("#ns-apply")
+        page.wait_for_function("window.__nsweb && document.querySelector('#assistant-status').textContent.includes('connected')", timeout=15000)
+    page.fill("#ns-input", text)
+    page.press("#ns-input", "Enter")
+
+
+def tool_results(body):
+    return [m for m in body["messages"] if m["role"] == "tool"]
+
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=CHROME, headless=True)
+
+    seen = []
+    page = open_main(browser, contacted=seen)
+    pick(page, want=["pre", "local"])
+    check("nothing is contacted before Allow", seen == [], seen[:3])
+    page.click("#ask-desks")
+    card = page.inner_text("#consents")
+    check("the card shows who and the exact text", "localhost:809" in card and "Exclusion rules for: Pre-Startup Package" in card, card)
+    check("still nothing contacted while the card waits", seen == [], seen[:3])
+    page.click('#consents [data-d="allow"]')
+    page.click('#consents [data-d="allow"]')
+    page.wait_for_selector('[data-answer="no"]')
+    text = page.inner_text("#answers")
+    check("picking gives the one-sided No with its source", "Only the Local Business Growth notice names" in text, text)
+    check("receipt points at page 32", "list on page 32" in page.inner_text(".receipt summary"))
+    check("no model was called", not any("otari" in u for u in seen), seen)
+    check("no page errors", page.errors == [], page.errors)
+    page.uncheck('input[data-list="want"][data-id="local"]')
+    pick(page, held=["restart"], want=["youth"])
+    check("a new programme needs its own desk", "Ask 1 desk" in page.inner_text("#ask-desks"), page.inner_text("#ask-desks"))
+    page.context.close()
+
+    page = open_main(browser)
+    pick(page, want=["pre", "local"])
+    answer(page, ["decline", "decline"])
+    text = page.inner_text("#answers")
+    check("declining both never becomes a yes", page.locator('[data-answer="unchecked"]').count() == 1 and "That is not a yes" in text, text)
+    page.context.close()
+
+    page = open_main(browser, block="http://localhost:8093/**" if "localhost" in MAIN else "**/small_business_desk*")
+    pick(page, want=["pre", "local"])
+    answer(page, ["allow", "allow"])
+    check("a desk that is down is shown as not checked", "Did not answer" in page.inner_text("#desks") and page.locator('[data-answer="unchecked"]').count() == 1, page.inner_text("#desks"))
+    page.context.close()
+
+    page = open_main(browser)
+    pick(page, want=["pre", "youth", "restart"])
+    answer(page, ["allow", "allow"])
+    check("the only working order is found", "1 of 6 orders works" in page.inner_text(".order"), page.inner_text("#answers"))
+    pick(page, want=["early", "scaleup", "univ"])
+    page.click('input[data-list="want"][data-id="local"]')
+    check("a seventh wish is refused with a reason", "at most 6" in page.inner_text("#pick-note") and not page.is_checked('input[data-list="want"][data-id="local"]'))
+    page.context.close()
+
+    for lazy in (False, True):
+        page = open_main(browser)
+        bodies = []
+
+        def steps(body, _n):
+            tools = [t["function"]["name"] for t in body.get("tools", [])]
+            done = len(tool_results(body))
+            if "website_get_exclusion_rules" in tools:
+                ids = ["youth"] if "Youth" in json.dumps(body["messages"][-1]) else ["local"]
+                return "Sure, ask me anything." if lazy or done else [("website_get_exclusion_rules", {"programmes": ids})]
+            if done == 0:
+                return [("website_set_choices", {"held": ["pre"], "want": ["youth", "local"]})]
+            if done == 1:
+                todo = json.loads(tool_results(body)[0]["content"])
+                todo = todo.get("result", todo) if "askNow" not in json.dumps(todo.get("askNow", "")) else todo
+                ask = json.loads(json.dumps(todo)).get("askNow") or todo["receipts"][0]["result"]["askNow"]
+                return [(a["tool"], {"request": a["request"]}) for a in ask]
+            if done == 3:
+                return [("website_get_answers", {})]
+            return "Final: " + tool_results(body)[-1]["content"][:900]
+
+        scripted(page, steps, bodies)
+        say(page, "I finished the Pre-Startup Package last year. Can I do the Youth Startup Academy and Local Business Growth together this year?")
+        for _ in range(2):
+            page.click('#consents [data-d="allow"]', timeout=20000)
+        page.wait_for_function("document.querySelector('#ns-msgs').textContent.includes('Final:')", timeout=30000)
+        text = page.inner_text("#answers")
+        which = "a desk agent that skips its tool" if lazy else "the assistant"
+        check(f"{which}: the page fills and answers", "Youth Startup Academy + Local Business Growth" in text and "Not in the same year" in text and "DEPENDS" in page.inner_text("#ns-msgs"), text + page.inner_text("#ns-msgs")[-600:])
+        check(f"{which}: earlier funding never reaches a desk", not any("Pre-Startup" in b["messages"][-1].get("content", "") for b in bodies if "website_get_exclusion_rules" in json.dumps(b.get("tools", [])) and b["messages"][-1]["role"] == "user"))
+        check(f"{which}: no page errors", page.errors == [], page.errors)
+        page.context.close()
+    browser.close()
+
+print(f"{sum(checks)}/{len(checks)} passed")
+sys.exit(0 if all(checks) else 1)

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take Both? Find out which startup grants cancel each other</title>
+  <meta name="description" content="Two Korean startup grants can each look fine and still cancel each other. Ask every agency's desk and see which pairs clash, with the sentence that says so.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Take Both?</h1>
+    <p>Two grants can each look fine and still cancel each other. Ask every agency's desk before you sign.</p>
+  </header>
+  <main>
+    <section aria-labelledby="pick-title">
+      <h2 id="pick-title">Pick programmes</h2>
+      <p id="pick-note" role="status"></p>
+      <ul id="picker"></ul>
+    </section>
+    <section aria-labelledby="desks-title">
+      <h2 id="desks-title">Desks to ask</h2>
+      <ul id="desks"></ul>
+      <button id="ask-desks" type="button" disabled>Ask</button>
+      <div id="consents" aria-live="polite"></div>
+    </section>
+    <section aria-labelledby="answers-title">
+      <h2 id="answers-title">Can you take both?</h2>
+      <div id="answers"></div>
+      <p>These are 2026 rules. Next year's notices can change. The agency decides.</p>
+    </section>
+    <section id="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Or say it in your own words</h2>
+      <p>For example: I finished the Pre-Startup Package last year. Can I do the Youth Startup Academy and Local Business Growth together this year?</p>
+      <p>Your words go to the AI provider you choose below. The desks get programme names only.</p>
+      <p id="assistant-status" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

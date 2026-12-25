@@ -1,0 +1,16 @@
+{
+  "local": {
+    "main": "http://localhost:8090",
+    "kised": "http://localhost:8091",
+    "kosme": "http://localhost:8092",
+    "semas": "http://localhost:8093",
+    "city": "http://localhost:8094"
+  },
+  "live": {
+    "main": "https://take-both.vercel.app",
+    "kised": "https://take-both-startup-agency.vercel.app",
+    "kosme": "https://take-both-sme-corp.vercel.app",
+    "semas": "https://take-both-small-business.vercel.app",
+    "city": "https://take-both-startup-city.vercel.app"
+  }
+}

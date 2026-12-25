@@ -1,0 +1,58 @@
+// The English a visitor reads for each answer. Built from the answer objects in verdict.mjs, never by a model.
+
+export const LABEL = {
+  no: "No", depends: "Depends", yes: "Yes", ask: "Ask them", silent: "Not written", unchecked: "Not checked",
+};
+
+const list = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
+
+/** One or two sentences for a same-year pair. `book` gives name(id), desk(id) and rules[id]. */
+export function sameYearText(a, b, result, book) {
+  const both = `${book.name(a)} and ${book.name(b)}`;
+  if (result.answer === "no") {
+    const says = result.receipts.map((r) => r.from);
+    if (says.length === 2) return `Not in the same year. Each notice names the other.`;
+    const [me] = says;
+    const other = me === a ? b : a;
+    if (result.missing.includes(other)) return `Not in the same year. The ${book.name(me)} notice names ${book.name(other)}. The other notice was not checked.`;
+    const broad = (book.rules[other]?.rules || []).some((r) => r.kind === "year_all");
+    return `Not in the same year. Only the ${book.name(me)} notice names the other one. The ${book.name(other)} notice never mentions ${book.name(me)}${broad ? "; it only has a general line about other startup funding" : ""}.`;
+  }
+  if (result.answer === "yes") return "Both notices allow same-year funding.";
+  if (result.answer === "ask") {
+    const from = result.receipts.filter((r) => r.kind === "year_all").map((r) => book.name(r.from));
+    return `Neither notice names the other, but the ${list(from)} notice${from.length > 1 ? "s bar" : " bars"} other startup funding in general. Only the agency can say.`;
+  }
+  if (result.answer === "silent") return `Neither ban nor permission is written for ${both}. That is not a yes.`;
+  return `Not checked: ${list(result.missing.map((id) => book.desk(id)))} did not answer. That is not a yes.`;
+}
+
+/** The question to send the agency when the notices do not settle it. */
+export function askLine(a, b, result, book) {
+  if (result.answer !== "ask" && result.answer !== "silent") return "";
+  return `Can one company sign ${book.name(a)} (${book.ko(a)}) and ${book.name(b)} (${book.ko(b)}) in the same programme year?`;
+}
+
+/** One or two sentences for `then` after an earlier `first`. */
+export function inOrderText(first, then, result, book) {
+  const before = book.name(first), now = book.name(then);
+  if (result.answer === "no") return first === then
+    ? `No. The ${now} notice does not take people it already funded.`
+    : `No. The ${now} notice shuts out anyone who ever signed ${before}.`;
+  if (result.answer === "depends") return `It depends. ${result.cond}`;
+  if (result.answer === "yes") return `Yes. The ${now} notice allows it.${result.helps ? ` ${result.helps}` : ""}`;
+  if (result.answer === "silent") return `The ${now} notice says nothing about an earlier ${before}. That is not a yes.`;
+  return `Not checked: ${book.desk(then)} did not answer. That is not a yes.`;
+}
+
+/** What the order search found, or "" when nothing can be said yet. */
+export function planText(held, want, result, book) {
+  if (!want.length || want.some((id) => !book.rules[id])) return "";
+  const names = (ids) => ids.map(book.name).join(", then ");
+  const orders = `${result.workable} of ${result.tried} orders ${result.workable === 1 ? "works" : "work"}`;
+  if (!result.best) return held.length ? "None of these is open to you after what you already had." : "None of these works.";
+  if (result.dropped.length) return `No order covers all of them. The most you can take, one a year: ${names(result.best.order)}. Left out: ${list(result.dropped.map(book.name))}.`;
+  if (want.length === 1) return "";
+  if (result.workable === result.tried) return `One a year, any order works. No notice blocks any of the ${result.tried}.`;
+  return `One a year, ${orders}: ${names(result.best.order)}${result.workable > 1 ? " is the clearest" : ""}.`;
+}
