@@ -8,3 +8,4 @@
 - In `site` the desks' own agents are left out: a desk replies that its clauses are on the page, as when a small model skips the desk's tool.
 - `dev` questions were used while writing the prompt. Round 1 is before the prompt was fixed, round 2 after. `dev-questions-as-asked.json` has the answers as they stood then: four bans were found later on a second reading.
 - `final` questions use other wordings and other pairs and were asked once, after the prompt was fixed.
+- `final-with-reminder` repeats the final questions after one more change (the page points out programme names the model dropped). They are no longer new questions, so the reported numbers stay those of `final`.

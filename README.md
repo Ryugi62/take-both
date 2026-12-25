@@ -21,6 +21,10 @@ Picking works without an AI key. Saying it in your own words needs a key from a 
 
 `tests/quotes.test.mjs` looks up every Korean sentence on the page it cites. It needs the notices as text (`NOTICE_TEXT_DIR`), which are not in this repository.
 
+## Measured
+
+100 new questions, asked once. On the 72 that the notices settle, a 3B model reading both notices got 25 right. The same model asking the desks got 60. A 4B model went from 53 to 72. How it was measured, and what it does not prove: `measure/README.md`.
+
 ## Limits
 
 These are 2026 rules from 11 public notices, turned into data by hand. Next year's notices can change. The agency decides. The desks are demos and are not run by the agencies.

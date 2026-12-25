@@ -1,0 +1,7702 @@
+{
+ "model": "granite-4.0-micro-3B",
+ "seconds": 822,
+ "rows": [
+  {
+   "n": 1,
+   "one": {
+    "answer": "no",
+    "reply": "NO\n글로벌 소상공인(K-소상공인) 육성 프로그램에 참여하면 재도전성공패키지에 참여할 수 없습니다.",
+    "error": null,
+    "tokens": 4305
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 9593
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart",
+      "kexport"
+     ],
+     "want": [
+      "restart",
+      "kexport"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "kexport"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "kexport",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart",
+        "kexport"
+       ],
+       "want": [
+        "restart",
+        "kexport"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**결론:** 재도전성공패키지와 글로벌 소상공인(K‑소상공인) 육성을 동시에 받으실 수 있는지는 기관이 결정하는 사항입니다. 두 프로그램 모두 다른 기관에 의해 관리되며, 서로의 조건에 대한 충돌이 명시적으로 언급되지 않았기 때문에 현재로서는 **검토가 필요합니다**. 기관에 직접 문의하여 현재 2026년 규정에 따라 동시 신청이 허용되는지 확인하는 것이 좋습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 2,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notice states that if a company has completed the \"재도전성공패키지\" (Re-entry Success Package), it is eligible to apply for the \"청년창업사관학교\" (Youth Startup Academy) as well.",
+    "error": null,
+    "tokens": 3842
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\n\nThe notices allow a company to combine the \"재도전성공패키지\" and the \"청년창업사관학교\" startup support programs.",
+    "error": null,
+    "tokens": 7995
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "restart"
+     ],
+     "this_year": [
+      "youth"
+     ],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "restart"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "restart",
+       "then": "youth",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "restart"
+       ],
+       "this_year": [
+        "youth"
+       ],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "재작년에 재도전성공패키지를 수료한 후에는, 이번에 청년창업사관학교에 지원할 수 없습니다. 투자연계형 창업패키지 이후에 청년창업사관학교로 진입하는 것은 금지되어 있습니다. 따라서 현재 상태에서는 두 프로그램을 동시에 이용할 수 없습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 3,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notice states that it is possible to apply for both the 'Young Startup Academy' and the 'Global Startup Academy' at the same time, but only one can be finalized and the agreement can be concluded.",
+    "error": null,
+    "tokens": 2200
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 8001
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "scaleup"
+     ],
+     "this_year": [
+      "global"
+     ],
+     "want": [
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [
+      "scaleup"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "scaleup",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "scaleup"
+       ],
+       "this_year": [
+        "global"
+       ],
+       "want": [
+        "global"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "재작년에 창업도약패키지를 수료한 후, 이번에 글로벌창업사관학교 지원을 고려할 수 있습니다. 하지만 규정상 Scale‑Up Package와 Global Startup Academy가 동시에 적격이 되는지 여부는 예외적인 경우에 따라 다릅니다. 특히, 이미 한국정부가 지원한 유사 프로젝트와 겹치는 경우에는 배제될 수 있습니다. 따라서 교육 기관에 직접 문의하거나, 최신 규정을 확인하는 것이 좋습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 4,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Early-Stage Package (초기창업패키지) is listed as one of the supported programs, but the Scale-Up Package (창업성공패키지) is a separate program. The notices state that the Early-Stage Package and Scale-Up Package cannot be combined in the same application period.",
+    "error": null,
+    "tokens": 4650
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The notices specify that the Scale-Up Package and Early-Stage Package are separate programs with different eligibility criteria and application processes. The notices do not indicate that a company that completed the Scale-Up Package in 2023 can automatically apply for the Early-Stage Package in the same year.",
+    "error": null,
+    "tokens": 10451
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "scaleup"
+     ],
+     "this_year": [],
+     "want": [
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [
+      "scaleup"
+     ],
+     "want": [
+      "early"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "scaleup",
+       "then": "early",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "scaleup"
+       ],
+       "this_year": [],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Early‑Stage Package is not available to you this year because the agency’s rules state that anyone who has already signed up for the Scale‑Up Package cannot also sign up for the Early‑Stage Package. No overlap is possible.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 5,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou can only apply for both the K-Small Business Export program and the Pre-Startup Package at the same time if you are selected for both. However, if you are selected for both, you must choose one of the two programs to be your final choice, as the notice states \"소상공인은 한가지 사업을 최종 선택해야 합니다.\" (The small and medium enterprise must select one of the two programs as their final choice).",
+    "error": null,
+    "tokens": 5410
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou need to drop one if you are selected for both the K-Small Business Export and Pre-Startup Package.",
+    "error": null,
+    "tokens": 9110
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "pre"
+     ],
+     "want": [
+      "kexport"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "pre",
+      "kexport"
+     ],
+     "pairs": [
+      {
+       "a": "pre",
+       "b": "kexport",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "pre"
+       ],
+       "want": [
+        "kexport"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**Answer:** ASK THEM (the Startup Agency) – can a company simultaneously sign up for the **Pre‑Startup Package (예비창업패키지)** and the **K‑Small Business Export (글로벌 소상공인(K‑소상공인) 육성)** in the same programme year? The agency’s decision will determine whether you need to drop one of the programmes.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 6,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notices state that the Youth Startup Academy, Global Startup Academy, and Deep Tech Startup Academy can all be applied for simultaneously, but only one can be finalized and enter into an agreement.",
+    "error": null,
+    "tokens": 2169
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe Youth Startup Academy and the Global Startup Academy are two different programs. The Youth Startup Academy has a list of other programs that cannot be applied for simultaneously, including the Global Startup Academy. Therefore, whether the Global Startup Academy will take the company depends on whether the Youth Startup Academy has been completed.",
+    "error": null,
+    "tokens": 5862
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "youth"
+     ],
+     "this_year": [],
+     "want": [
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [
+      "youth"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "youth",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "youth"
+       ],
+       "this_year": [],
+       "want": [
+        "global"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Youth Startup Academy you completed in 2023 does **not** automatically disqualify you from the Global Startup Academy this year. The agency’s rules state that a project identical to one already funded by the ministry would be excluded, but there’s no such clause that directly blocks a participant from both programs. Therefore, **it depends** on the agency’s final decision.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 7,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe Scale-Up Package and the Early-Stage Package cannot be combined if you sign both agreements this year, as the notices state that \"2026년 동시수행 불가한 창업지원사업 목록\" includes both the Scale-Up Package and the Early-Stage Package.",
+    "error": null,
+    "tokens": 5922
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The notices state that the Scale-Up Package (창업도약패키지) and the Early-Stage Package (초기창업패키지) are separate support programs, and there is no indication that signing both agreements would cancel each other out. The notices allow for participation in multiple programs as long as the conditions are met.",
+    "error": null,
+    "tokens": 10451
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "scaleup",
+      "early"
+     ],
+     "want": [
+      "scaleup",
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "scaleup",
+      "early"
+     ],
+     "pairs": [
+      {
+       "a": "scaleup",
+       "b": "early",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "scaleup",
+        "early"
+       ],
+       "want": [
+        "scaleup",
+        "early"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package; Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Scale‑Up Package and the Early‑Stage Package do **not** cancel each other out if you sign both agreements this year. The agency’s rules state that the two programmes are not in conflict when taken together, so you can pursue both.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 8,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe Scale-Up Package (창업도약패키지) is for startups that have been operating for 3 to 7 years, or for 10 years if they are in a new industry sector. The Startup University is a program for startups, so you may be eligible if you meet the age and operation period requirements. However, you must also meet the specific eligibility criteria outlined in the Scale-Up Package notice, such as not having participated in other supported programs too many times or being on the exclusion list for certain reasons.",
+    "error": null,
+    "tokens": 5919
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO",
+    "error": null,
+    "tokens": 10740
+   },
+   "site": {
+    "answer": null,
+    "raw": null,
+    "choices_right": false,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "pre",
+      "early",
+      "scaleup",
+      "univ",
+      "restart",
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "pre",
+      "early",
+      "scaleup",
+      "univ",
+      "restart",
+      "youth"
+     ],
+     "pairs": [
+      {
+       "a": "pre",
+       "b": "early",
+       "answer": "no"
+      },
+      {
+       "a": "pre",
+       "b": "scaleup",
+       "answer": "no"
+      },
+      {
+       "a": "pre",
+       "b": "univ",
+       "answer": "no"
+      },
+      {
+       "a": "pre",
+       "b": "restart",
+       "answer": "no"
+      },
+      {
+       "a": "pre",
+       "b": "youth",
+       "answer": "no"
+      },
+      {
+       "a": "early",
+       "b": "scaleup",
+       "answer": "no"
+      },
+      {
+       "a": "early",
+       "b": "univ",
+       "answer": "no"
+      },
+      {
+       "a": "early",
+       "b": "restart",
+       "answer": "no"
+      },
+      {
+       "a": "early",
+       "b": "youth",
+       "answer": "no"
+      },
+      {
+       "a": "scaleup",
+       "b": "univ",
+       "answer": "no"
+      },
+      {
+       "a": "scaleup",
+       "b": "restart",
+       "answer": "no"
+      },
+      {
+       "a": "scaleup",
+       "b": "youth",
+       "answer": "no"
+      },
+      {
+       "a": "univ",
+       "b": "restart",
+       "answer": "no"
+      },
+      {
+       "a": "univ",
+       "b": "youth",
+       "answer": "no"
+      },
+      {
+       "a": "restart",
+       "b": "youth",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "scaleup"
+       ]
+      }
+     ],
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "pre",
+        "early",
+        "scaleup",
+        "univ",
+        "restart",
+        "youth"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package; Early-Stage Package; Scale-Up Package; Startup University; Restart Package"
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "No, you cannot apply for the **Scale‑Up Package** while you are already enrolled in **Startup University**. The exclusion rules state that the two programmes are mutually exclusive for the same year, and each programme’s notice names the other, preventing overlap. The only possible sequence for the listed programmes is to take the **Pre‑Startup Package** first, then **Youth Startup Academy**, then **Scale‑Up Package**, then **Startup University**, then **Restart Package**, with **Early‑Stage Package** left out.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 9,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notices state that the Global Startup Academy and Investment-Linked Package are separate programs and cannot be combined within one program year.",
+    "error": null,
+    "tokens": 2163
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe Global Startup Academy notice states that the Global Startup Academy and the Investment-Linked Package are not allowed to be applied for at the same time, but the Investment-Linked Package notice states that the Investment-Linked Package is not allowed to be applied for alongside certain other Global Startup Academy programmes. Therefore, whether they can go together depends on the specific programmes being considered.",
+    "error": null,
+    "tokens": 6357
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "global",
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "global",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "global",
+       "b": "invest",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "global",
+        "invest"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**Answer:** ASK THEM. Neither notice names the other, but the Global Startup Academy and Investment‑Linked Package notices bar other startup funding in general. Only the agency can say.  \n\n**Question for the agency:**  \n*Can one company sign Global Startup Academy (글로벌창업사관학교) and Investment‑Linked Package (투자연계형 창업패키지) in the same programme year?*",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 10,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notice states that if a company has participated in the Youth Startup Academy (청년창업사관학교) startup support program, it is not eligible to apply for the Youth Startup Academy again.",
+    "error": null,
+    "tokens": 3811
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO",
+    "error": null,
+    "tokens": 8632
+   },
+   "site": {
+    "answer": null,
+    "raw": null,
+    "choices_right": false,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The current rules do not list any exclusion between the Startup University and the Youth Startup Academy, so there is **no conflict**. You can apply for the Youth Startup Academy.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 11,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notice states that \"글로벌창업사관학교\" and \"딥테크창업사관학교\" are jointly operated by the Ministry of Small and Medium Enterprises and can be applied for simultaneously, but only one will be finalized and contracted.",
+    "error": null,
+    "tokens": 2204
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 5461
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "local"
+     ],
+     "this_year": [
+      "global"
+     ],
+     "want": [
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [
+      "local"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "local",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "local"
+       ],
+       "this_year": [
+        "global"
+       ],
+       "want": [
+        "global"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Local Business Growth 와 Global Startup Academy는 같은 연도에 선택할 수 없습니다. 이유는 20쪽에 있는 조항이 이미 한정된 사업과 동일한 사업을 다시 지원하지 않는다는 내용이 있기 때문입니다. 따라서 작년에 Local Business Growth 와 협약이 끝난 상태에서 이번에 Global Startup Academy를 선택하려면, 다른 기관의 결정이 필요할 수 있습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 12,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the notice states that while it is possible to apply for both the \"소상공인 도약지원\" and \"소상공인투자연계지원사업(립스Ⅱ)\" simultaneously, if a company is selected for both, they must choose one of the two programs.",
+    "error": null,
+    "tokens": 5441
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the notices indicate that there is a condition for a company to participate in both the Global Small Business Export (K-Small Business Export) program and the Scale-Up Package (창업도약패키지). Specifically, the Global Small Business Export program states that if a company is selected for both programs, it must choose one of them, and it cannot be eligible for both in the same year. Therefore, a company that is selected for the Global Small Business Export program cannot simultaneously participate in the Scale-Up Package.",
+    "error": null,
+    "tokens": 11242
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "kexport",
+      "scaleup"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "kexport",
+      "scaleup"
+     ],
+     "pairs": [
+      {
+       "a": "kexport",
+       "b": "scaleup",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "kexport",
+        "scaleup"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**결론:** 글로벌 소상공인(K‑소상공인) 육성 프로그램과 창업도약패키지를 **동시에** 이용할 수 있는지는 기관의 정책에 따라 결정됩니다. 두 프로그램 모두 다른 기관에서 발표한 조건에 따라 다른 스타트업 자금 지원을 받지 못한다고 명시하지만, **직접적인 충돌 조항은 작성되지 않았습니다**. 따라서 기관에게 직접 문의해 보시는 것이 가장 정확한 답을 얻을 수 있습니다.  \n\n**기관에게 보내야 할 요청 문장**  \n> “2026년에 한 기업이 **글로벌 소상공인(K‑소상공인) 육성** 프로그램과 **창업도약패키지**를 동시에 이용할 수 있는지 알려 주세요.”  \n\n기관의 응답에 따라 결정하시기 바랍니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 13,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notice states that it is possible to apply for both the Youth Startup Academy and the Initial Startup Package, but the final selection and contract signing will only be made for one of the programs.",
+    "error": null,
+    "tokens": 3835
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\n\nThe notices allow combining the Youth Startup Academy (청년창업사관학교) with the Early-Stage Package (초기창업패키지) as they do not forbid it.",
+    "error": null,
+    "tokens": 8364
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "youth"
+     ],
+     "want": [
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "youth",
+      "early"
+     ],
+     "pairs": [
+      {
+       "a": "youth",
+       "b": "early",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "youth"
+       ],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Youth Startup Academy and Early‑Stage Package do **not** clash, so you can take both together.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 14,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\n\nReason: The Regional Startup Package allows participation in the Pre-Startup Package even if it closes next week, as long as the company meets the criteria for the Pre-Startup Package.",
+    "error": null,
+    "tokens": 4314
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The Regional Startup Package and Pre-Startup Package are separate programs with different eligibility criteria and application processes. The Regional Startup Package is for companies that are already operating or have a business plan, while the Pre-Startup Package is for companies that are in the pre-startup stage or have not yet started their business. The notices do not allow combining these two different programs.",
+    "error": null,
+    "tokens": 8014
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "region"
+     ],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "region",
+      "pre"
+     ],
+     "pairs": [
+      {
+       "a": "region",
+       "b": "pre",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "region"
+       ],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**Answer:** The Regional Startup Package and the Pre‑Startup Package can both be taken in the same programme year (ASK THEM). The agency will decide, and there are no clauses that block one from the other.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 15,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nUsing Startup University two years back blocks you from the Pre-Startup Package.",
+    "error": null,
+    "tokens": 3816
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe Startup University program allows for up to 3 years of participation history, while the Pre-Startup Package has a history limit of 3 years. Therefore, having used the Startup University two years back does not block you from the Pre-Startup Package.",
+    "error": null,
+    "tokens": 8637
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "univ"
+     ],
+     "this_year": [],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [
+      "univ"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "univ",
+       "then": "pre",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "univ"
+       ],
+       "this_year": [],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Having used the Startup University earlier this year blocks you from the Pre‑Startup Package. The Pre‑Startup Package notice explicitly excludes anyone who has ever signed up for Startup University.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 16,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe Early-Stage Package (초기창업패키지) and Startup University (창업중심대학) are two separate programs. The notice states that \"2026년 동시수행 불가한 창업지원사업 목록\" (2026 simultaneous support for startup programs is not allowed) but does not specify that these two programs cannot be combined. Therefore, it depends on whether the Startup University call allows participation in both programs simultaneously.",
+    "error": null,
+    "tokens": 4656
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou should consider signing the Startup University call if you have not already done so, as you have already secured the Early-Stage Package. However, you need to ensure that your company does not violate any of the conditions listed in the notice for the Startup University call, such as being subject to a suspension or being on the blacklist of the Ministry of Labor for unfair labor practices.",
+    "error": null,
+    "tokens": 9477
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "early"
+     ],
+     "want": [
+      "univ"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "early",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "early",
+       "b": "univ",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "early"
+       ],
+       "want": [
+        "univ"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package; Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Early‑Stage Package and Startup University are offered in different years, so there are no exclusion rules that would prevent you from signing both. You can proceed with the Early‑Stage Package now and apply for Startup University later.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 17,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notices specify that the Early-Stage Package (초기창업패키지) and Investment-Linked Package (투자연계형) are separate programs and cannot be combined within the same program year.",
+    "error": null,
+    "tokens": 4644
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The notices specify that the Investment-Linked Package (투자연계형 창업패키지) and Early-Stage Package (초기창업패키지) cannot be conducted simultaneously in the same program year. The Investment-Linked Package is listed as one of the \"2026년 동시수행 불가한 창업지원사업 목록\" (List of 2026 Joint Programmes Not Allowed), indicating that these two packages cannot be combined in the same program year.",
+    "error": null,
+    "tokens": 8838
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "early"
+     ],
+     "want": [
+      "early",
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "early",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "early",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "early"
+       ],
+       "want": [
+        "early",
+        "invest"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Early‑Stage Package and the Investment‑Linked Package cannot be taken together in the same programme year. Each notice explicitly names the other, indicating they are scheduled for different years.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 18,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notices state that while the Global Startup Academy and the Local Business Growth Startup School can be signed up for simultaneously, only one will be finalized and the agreement will be concluded.",
+    "error": null,
+    "tokens": 2169
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\nThe notices state that both the Global Startup Academy and the Local Business Growth cancel each other out if you sign both agreements, as the final selection and contract signing can only be done for one of them.",
+    "error": null,
+    "tokens": 5426
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "global",
+      "local"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "global",
+      "local"
+     ],
+     "pairs": [
+      {
+       "a": "global",
+       "b": "local",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "global",
+        "local"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**Answer:** The Global Startup Academy and the Local Business Growth programmes can be taken together in the same year, but the agency should be consulted to confirm the exact terms. (ASK THEM)",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 19,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe Scale-Up Package is only available for startups that have been operating for between 3 and 10 years, depending on the industry. If your startup has been operating for more than 10 years, you would not be eligible for this package.",
+    "error": null,
+    "tokens": 5919
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe eligibility for the Scale-Up Package requires that the company has not been selected for any of the excluded programs listed in the notices, including the Scale-Up Package itself, which is listed in the \"중소벤처기업부 창업사업화 지원 제외 사업 목록\" (page 19) under item 13. Since the Early-Stage Package ended last December, the company would have been subject to the exclusion criteria for the Scale-Up Package, making it ineligible.",
+    "error": null,
+    "tokens": 10448
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "early"
+     ],
+     "this_year": [],
+     "want": [
+      "scaleup"
+     ]
+    },
+    "shown": {
+     "held": [
+      "early"
+     ],
+     "want": [
+      "scaleup"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "early",
+       "then": "scaleup",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "early"
+       ],
+       "this_year": [],
+       "want": [
+        "scaleup"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You are still eligible for the Scale‑Up Package. The Scale‑Up Package notice explicitly allows a company that has completed an earlier Early‑Stage Package to apply for the Scale‑Up Package, and it even offers a fast‑track option.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 20,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nReason: The notices allow for the combination of the '20~'25년 로컬크리에이터(개인) 육성사업' and the '강한 소상공인 성장 지원 사업' in the same programme year, as they are both listed under the \"로컬기업 육성 사업\" section.",
+    "error": null,
+    "tokens": 3370
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES",
+    "error": null,
+    "tokens": 6629
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "local",
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "local",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "local",
+       "b": "strong",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "local",
+        "strong"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth; Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Local Business Growth and Strong Small Business cannot be taken together in the same programme year. Each programme’s notice explicitly names the other, indicating they are scheduled for different years.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 21,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notice states that 2026년도 중소벤처기업부 및 타 중앙부처 창업사업화 지원사업에 중복신청은 가능하나, 최종선정 및 협약체결은 1개 사업만 가능. This means that it is allowed to apply for both the Global Startup Academy (글로벌창업사관학교) and the Youth Startup Academy (청년창업사관학교) in 2026, as long as only one of them is selected for final approval and contract signing.",
+    "error": null,
+    "tokens": 3847
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\nThe notices state that a company can apply for both the Global Startup Academy (글로벌창업사관학교) and the Youth Startup Academy (청년창업사관학교) programs, as long as the company is the representative person who applies for both programs.",
+    "error": null,
+    "tokens": 5896
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "global"
+     ],
+     "this_year": [
+      "youth"
+     ],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "global"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "global",
+       "then": "youth",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "global"
+       ],
+       "this_year": [
+        "youth"
+       ],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "재작년에 글로벌창업사관학교를 수료한 후, 이번에 청년창업사관학교에 지원하실 수 없습니다. 규정상 글로벌창업사관학교를 완료한 후에는 청년창업사관학교에 지원할 수 없으며, 이에 따라 현재 청년창업사관학교 지원이 금지됩니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 22,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notice allows a company that is already participating in Startup University (창업중심대학) to also participate in the investment-linked startup package, as there is no condition preventing this combination.",
+    "error": null,
+    "tokens": 4972
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\n\nDEPENDS",
+    "error": null,
+    "tokens": 9166
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "univ"
+     ],
+     "want": [
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "univ",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "univ",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "univ"
+       ],
+       "want": [
+        "invest"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "올해 창업중심대학을 받는 회사가 투자연계형 창업패키지도 협약할 수 있는지 궁금합니다.  \n**결론:** 올해에 창업중심대학을 받는 회사는 투자연계형 창업패키지를 동시에 받을 수 없습니다. (즉, **NO**)  \n\n- 창업중심대학은 한 해에 한 번만 신청할 수 있으며, 투자연계형 패키지는 다른 해에 신청해야 합니다.  \n- 두 프로그램 간의 배제 규칙에는 상호 참조가 없어, 동시 신청이 허용되지 않습니다.  \n\n따라서 현재 규정에 따르면 동시에 두 프로그램을 협약할 수 없습니다.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 23,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 3848
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 5897
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "pre"
+     ],
+     "want": [
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "pre",
+      "global"
+     ],
+     "pairs": [
+      {
+       "a": "pre",
+       "b": "global",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "pre"
+       ],
+       "want": [
+        "global"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "올해 예비창업패키지를 받는 회사가 글로벌창업사관학교 협약을 신청할 수 있는지 확인했습니다. **결론: 둘 다 올해 신청할 수 없습니다.** 예비창업패키지는 이번 해에만 신청할 수 있고, 글로벌창업사관학교 협약은 다음 해에 신청해야 합니다. 따라서 현재 올해에는 동시에 신청할 수 없습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 24,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Restart Package and Pre-Startup Package are two separate support programs, and the notices do not allow combining them.",
+    "error": null,
+    "tokens": 4275
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\n\nThe notices allow combining the Restart Package (재도전성공패키지) with the Pre-Startup Package (예비창업패키지).",
+    "error": null,
+    "tokens": 7975
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart"
+     ],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "pre"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "pre",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart"
+       ],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package; Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You can add the Pre‑Startup Package after the Restart Package – the two programmes are not mutually exclusive and can be taken in sequence. The agency will decide the exact timing, but there are no clauses that block you from doing both.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 25,
+   "one": {
+    "answer": "no",
+    "reply": "NO\n\nThe notices state that a person can only select one of the two programs (Pre-Startup Package and Startup University) if their application is successful, as stated in the notice on page 20:\n\n\"※ (주의) 2개 이상 사업의 공고 기간이 겹쳐 중복으로 선정되는 경우, 반드시 1개의 사업을 선택하여야 하며, 최초 ‘협약체결확약서’를 제출한 1개의 사업만 수행 가능\"\n\nThis means that if a person is selected for both the Pre-Startup Package and Startup University, they must choose one and drop the other.",
+    "error": null,
+    "tokens": 3819
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The notices state that a company can be selected for both the Pre-Startup Package (예비창업패키지) and Startup University (창업중심대학) without having to drop one, as long as they meet the eligibility criteria for both programs. The notices do not require dropping one program if selected for both.",
+    "error": null,
+    "tokens": 8640
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "pre",
+      "univ"
+     ],
+     "want": [
+      "pre",
+      "univ"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "pre",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "pre",
+       "b": "univ",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "pre",
+        "univ"
+       ],
+       "want": [
+        "pre",
+        "univ"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package; Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You can take both programmes – the Pre‑Startup Package and Startup University – because their clauses do not conflict. The agency will handle the order (either Pre‑Startup first, then Startup University) and you won’t need to drop one.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 26,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe Scale-Up Package and Regional Startup Package are separate programs that cannot be combined. The Scale-Up Package is a program for established startups (3-10 years old) to scale up their business, while the Regional Startup Package is a program for startups in specific regions to receive support from regional innovation centers. The notices do not allow combining these two programs.",
+    "error": null,
+    "tokens": 5918
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nReason: The Regional Startup Package and the Scale-Up Package are both supported by the Korea Ministry of SMEs and Startups, but they have different focus areas and eligibility criteria. The Regional Startup Package is designed for startups in specific regions, while the Scale-Up Package is for startups that have already achieved certain milestones and are looking for further growth and investment. Therefore, a company can combine these two programs only if it meets the eligibility criteria for both programs.",
+    "error": null,
+    "tokens": 10104
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "scaleup"
+     ],
+     "want": [
+      "region"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "scaleup",
+      "region"
+     ],
+     "pairs": [
+      {
+       "a": "scaleup",
+       "b": "region",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "scaleup"
+       ],
+       "want": [
+        "region"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Scale‑Up Package and Regional Startup Package can be taken together in the same programme year – the agency should confirm this.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 27,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe Investment-Linked Package allows companies that have completed the refund of reinvestment funds (including reinvestment funds) to apply, as long as the refund is not yet completed.",
+    "error": null,
+    "tokens": 4311
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe Investment-Linked Package (투자연계형 창업패키지) is not eligible for companies that have already completed the Restart Package agreement, as the notices specify that companies that have completed the Restart Package agreement are not eligible for the Investment-Linked Package.",
+    "error": null,
+    "tokens": 8464
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "restart"
+     ],
+     "this_year": [],
+     "want": [
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [
+      "restart"
+     ],
+     "want": [
+      "invest"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "restart",
+       "then": "invest",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "restart"
+       ],
+       "this_year": [],
+       "want": [
+        "invest"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You are still eligible for the **Investment‑Linked Package** after your **Restart Package** ended last December. The agency’s notice explicitly allows this transition.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 28,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Pre-Startup Package and the Investment-Linked Package are two separate startup support programs, and the notices state that they cannot be combined.",
+    "error": null,
+    "tokens": 3822
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe Investment-Linked Package and Pre-Startup Package are two different Korean startup support programs. The notices do not allow combining these two programs.",
+    "error": null,
+    "tokens": 8016
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "invest"
+     ],
+     "this_year": [
+      "pre"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [
+      "invest"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "invest",
+       "then": "pre",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "invest"
+       ],
+       "this_year": [
+        "pre"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Pre‑Startup Package is allowed this year after completing the Investment‑Linked Package earlier. Yes, you can apply.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 29,
+   "one": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The Investment-Linked Package and Pre-Startup Package cannot be accepted simultaneously.",
+    "error": null,
+    "tokens": 4315
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO",
+    "error": null,
+    "tokens": 8015
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "invest"
+     ],
+     "want": [
+      "invest",
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "invest",
+      "pre"
+     ],
+     "pairs": [
+      {
+       "a": "invest",
+       "b": "pre",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "invest"
+       ],
+       "want": [
+        "invest",
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Investment‑Linked Package and Pre‑Startup Package do **not** conflict, so you can keep both. Each notice names the other but does not block the other, and the agency will decide the order.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 30,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notice states that while Global Startup Academy and Restart Package can be applied for together, the final selection and contract signing can only be done for one program.",
+    "error": null,
+    "tokens": 2161
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe notices say that a company can combine the Global Startup Academy and Restart Package programmes in one programme year only if the company selects one of the two programmes from the list of \"26년 동시수행 불가한 창업지원사업 목록\" (the list of \"26-year simultaneous participation restricted startup support programs\").",
+    "error": null,
+    "tokens": 6314
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "global",
+      "restart"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "global",
+      "restart"
+     ],
+     "pairs": [
+      {
+       "a": "global",
+       "b": "restart",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "global",
+        "restart"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Global Startup Academy and the Restart Package do **not** go together in the same programme year. The Restart Package notice mentions the Global Startup Academy as an excluded programme, but the Global Startup Academy notice does not list the Restart Package as an exclusion. Therefore, they can be applied for in different years.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 31,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 5953
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\n\nReason: The notices indicate that a company can transition from the 예비창업패키지 (pre-startup package) to the 창업도약패키지 (startup package) without any restrictions. There is no mention of any prohibition or condition that would prevent a company from combining these two Korean startup support programs.",
+    "error": null,
+    "tokens": 9653
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "pre"
+     ],
+     "this_year": [],
+     "want": [
+      "scaleup"
+     ]
+    },
+    "shown": {
+     "held": [
+      "pre"
+     ],
+     "want": [
+      "scaleup"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "pre",
+       "then": "scaleup",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "pre"
+       ],
+       "this_year": [],
+       "want": [
+        "scaleup"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "예비창업패키지는 작년에 협약이 끝났지만, 이번에 창업도약패키지를 선택하는 것은 문제 없습니다. Scale‑Up Package는 Pre‑Startup Package 이후에 선택할 수 있으니, 괜찮습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 32,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\n로컬기업 육성도 협약할 수 있지만, 글로벌 소상공인(K-소상공인) 육성 사업에 동시에 선정될 경우, 소상공인은 한 가지 사업을 최종 선택해야 합니다.",
+    "error": null,
+    "tokens": 5439
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nDEPENDS",
+    "error": null,
+    "tokens": 8696
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "kexport",
+      "local"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "kexport",
+      "local"
+     ],
+     "pairs": [
+      {
+       "a": "kexport",
+       "b": "local",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "kexport",
+        "local"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export; Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "올해 **글로벌 소상공인(K‑소상공인) 육성** 프로그램과 **로컬기업 육성** 협약은 같은 연도에 동시에 이루어지지 않습니다. 따라서 올해 **글로벌 소상공인(K‑소상공인) 육성**을 받는 회사가 **로컬기업 육성** 협약을 함께 체결할 수 없습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 33,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the notices do not explicitly state whether a company can combine the \"재도전성공패키지\" (Restart Package) with the \"지역창업패키지\" (Local Startup Package). The \"재도전성공패키지\" is listed among the supported programs, but there is no mention of the \"지역창업패키지\" in the provided notice. Therefore, the combination of these two programs is not explicitly allowed or forbidden.",
+    "error": null,
+    "tokens": 4293
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES",
+    "error": null,
+    "tokens": 8479
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart"
+     ],
+     "want": [
+      "restart",
+      "region"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "region"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "region",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart"
+       ],
+       "want": [
+        "restart",
+        "region"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**결론:** Restart Package와 Regional Startup Package는 같은 연도에 동시에 사용할 수 있습니다. **단, 최종적으로 기관에 문의하여 확인해야 합니다.**",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 34,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notices state that the Global Startup Academy and Youth Startup Academy can be applied for together, but only one program can be finalized and contracted.",
+    "error": null,
+    "tokens": 2162
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe notices state that a company cannot combine both the Global Startup Academy and Youth Startup Academy programs in one program year. The Global Startup Academy notice specifically mentions that \"글로벌창업사관학교\" and \"청년창업사관학교\" cannot be selected simultaneously, with only one being eligible for final selection and contract.",
+    "error": null,
+    "tokens": 5855
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "global",
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "global",
+      "youth"
+     ],
+     "pairs": [
+      {
+       "a": "global",
+       "b": "youth",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "global",
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy; Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Global Startup Academy and Youth Startup Academy are **not** offered in the same programme year. Each notice excludes the other, so they must be taken in separate years—either **Youth Startup Academy first, then Global Startup Academy**, or vice‑versa.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 35,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notices allow combining the Youth Startup Academy (Strong Small Business) with other startup support programs.",
+    "error": null,
+    "tokens": 3376
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe notices allow combining the two programs only if the company is not currently registered as a business and has not applied for or been selected for any other government startup support programs.",
+    "error": null,
+    "tokens": 7069
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "youth",
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "youth",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "youth",
+       "b": "strong",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "youth",
+        "strong"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Youth Startup Academy and Strong Small Business can be stacked. The Youth Startup Academy notice does not block Strong Small Business, and Strong Small Business does not block Youth Startup Academy. Therefore, it is allowed.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 36,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Regional Startup Package does not include the Youth Startup Academy (창업성공패키지(청년창업사관학교)) as one of the eligible programs.",
+    "error": null,
+    "tokens": 4306
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO",
+    "error": null,
+    "tokens": 7999
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "region"
+     ],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "region",
+      "youth"
+     ],
+     "pairs": [
+      {
+       "a": "region",
+       "b": "youth",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "region"
+       ],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**Answer:** ASK THEM – the Youth Startup Academy’s clauses do not explicitly block the Regional Startup Package, but the Youth Startup Academy also bars other startup funding in general. Only the agency can confirm whether a company can sign both programmes in the same programme year.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 37,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe Investment-Linked Package allows companies that have already participated in the Early-Stage Package to apply.",
+    "error": null,
+    "tokens": 4315
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe Early-Stage Package and Investment-Linked Package are separate programs, and the Early-Stage Package does not allow participation in the Investment-Linked Package.",
+    "error": null,
+    "tokens": 8844
+   },
+   "site": {
+    "answer": null,
+    "raw": null,
+    "choices_right": false,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "early"
+     ],
+     "want": [
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "early",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "early",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "early"
+       ],
+       "want": [
+        "invest"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Early‑Stage Package and the Investment‑Linked Package are not offered in the same year; each notice explicitly names the other. Therefore, you cannot apply for both in the same year. They are available sequentially—one a year, with no overlap.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 38,
+   "one": {
+    "answer": "no",
+    "reply": "NO",
+    "error": null,
+    "tokens": 4940
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO",
+    "error": null,
+    "tokens": 8197
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "univ",
+      "local"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "univ",
+      "local"
+     ],
+     "pairs": [
+      {
+       "a": "univ",
+       "b": "local",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "univ",
+        "local"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Startup University and Local Business Growth do **not** cancel each other out if you sign both agreements this year. The Startup University notice does not list Local Business Growth as an exclusion, and the Local Business Growth notice only mentions Startup University without prohibiting it. Therefore, both programmes can be taken together.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 39,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notice states that while the Restart Package, Global Startup Academy, and Deep Tech Startup Academy are all supported by the Ministry of SMEs and Startups, only one of them can be finalized and contracted.",
+    "error": null,
+    "tokens": 2167
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES",
+    "error": null,
+    "tokens": 6320
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "restart"
+     ],
+     "this_year": [],
+     "want": [
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [
+      "restart"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "restart",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "restart"
+       ],
+       "this_year": [],
+       "want": [
+        "global"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Restart Package alumni can apply for the Global Startup Academy, but it depends on the specific project. The exclusion clause (page 20) prevents a project that is identical to one already funded by the ministry. Therefore, the agency will decide based on this rule.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 40,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe Scale-Up Package is only available to startups that have been operating for between 3 and 10 years, depending on the industry. If your company has been operating for more than 10 years, you would not be eligible for this program.",
+    "error": null,
+    "tokens": 5918
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe Local Business Growth agreement ended last December, which means you are no longer eligible for the Scale-Up Package.",
+    "error": null,
+    "tokens": 9175
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "local"
+     ],
+     "this_year": [],
+     "want": [
+      "scaleup"
+     ]
+    },
+    "shown": {
+     "held": [
+      "local"
+     ],
+     "want": [
+      "scaleup"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "local",
+       "then": "scaleup",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "local"
+       ],
+       "this_year": [],
+       "want": [
+        "scaleup"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You are still eligible for the **Scale‑Up Package**. The agency’s notice states that a business that previously signed up for **Local Business Growth** can continue with **Scale‑Up Package** in the same year—so your eligibility is confirmed.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 41,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notices state that once a company has been selected for a package (such as the \"예비창업패키지\" or \"초기창업패키지\"), it cannot be selected for another package (such as \"예비창업패키지\" again) in the same year. Since the \"지역창업패키지\" ended last year, a company cannot be selected for both the \"지역창업패키지\" and the \"초기창업패키지\" in the same year.",
+    "error": null,
+    "tokens": 4680
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\n\nExplanation: The notice pages provided do not explicitly forbid a company from combining the Regional Startup Package (지역창업패키지) and the Early-Stage Package (초기창업패키지). The notice pages do not contain any information that would prevent a company from doing so. Therefore, based on the information given, it is allowed for a company to combine these two Korean startup support programs.",
+    "error": null,
+    "tokens": 8866
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "region"
+     ],
+     "this_year": [
+      "early"
+     ],
+     "want": [
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [
+      "region"
+     ],
+     "want": [
+      "early"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "region",
+       "then": "early",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "region"
+       ],
+       "this_year": [
+        "early"
+       ],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "지역창업패키지는 작년에 협약이 끝났으므로, 이번에 초기창업패키지를 신청하는 것은 문제가 없습니다. 국가에서는 지역창업과 초기창업 패키지를 동시에 받을 수 없으나, 지역창업 협약이 이미 종료된 상태이므로 초기창업패키지를 별도로 신청할 수 있습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 42,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nA company that has been selected for the '20~'25년 로컬크리에이터(개인) 육성사업' can also apply for the '창업도약패키지(일반형)' as there is no restriction mentioned in the notice.",
+    "error": null,
+    "tokens": 3400
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 9201
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "local"
+     ],
+     "want": [
+      "scaleup"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "local",
+      "scaleup"
+     ],
+     "pairs": [
+      {
+       "a": "local",
+       "b": "scaleup",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "local"
+       ],
+       "want": [
+        "scaleup"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "올해 로컬기업 육성 프로그램에 참여하는 회사가 창업도약패키지도 협약할 수 있습니다. 두 프로그램은 같은 연도에 진행되지 않기 때문에 충돌하지 않습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 43,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\n글로벌창업사관학교와 지역창업패키지는 동시에 신청할 수 있지만, 최종 선정 및 협약 체결은 하나만 가능합니다.",
+    "error": null,
+    "tokens": 2198
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 6384
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "global",
+      "region"
+     ],
+     "want": [
+      "global",
+      "region"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "global",
+      "region"
+     ],
+     "pairs": [
+      {
+       "a": "global",
+       "b": "region",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "global",
+        "region"
+       ],
+       "want": [
+        "global",
+        "region"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**결론:** 글로벌창업사관학교와 지역창업패키지는 같은 연도에 동시에 받을 수 있습니다. 두 프로그램 간에 직접적인 배제 규칙은 없으며, 양쪽 모두 승인되면 모두 사용 가능합니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 44,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notice states that in 2026, Youth Startup Academy and Investment-Linked Package can be combined into one program year, as it mentions \"중소벤처기업부 및 타 중앙부처 창업사업화 지원사업*에 중복신청은 가능하나, 최종선정 및 협약체결은 1개 사업만 가능\" (It is possible to apply for both Youth Startup Academy and Investment-Linked Package, but only one can be finalized and the agreement can be made).",
+    "error": null,
+    "tokens": 3807
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The Youth Startup Academy notice states that \"2026년도 중소벤처기업부 및 타 중앙부처 창업사업화 지원사업*에 중복신청은 가능하나, 최종선정 및 협약체결은 1개** 사업만 가능\" (In 2026, it is possible to apply for both the Youth Startup Academy and the Investment-Linked Package, but the final selection and contract signing can only be for one program). The Investment-Linked Package notice also specifies that \"투자연계형 창업패키지는 '26년 중소벤처기업부 및 타 중앙정부, 공공기관의 창업사업화 지원사업",
+    "error": null,
+    "tokens": 8001
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "youth",
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "youth",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "youth",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "youth",
+        "invest"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Youth Startup Academy and the Investment‑Linked Package do **not** go together in the same programme year. The Youth Startup Academy notice does not list the Investment‑Linked Package as an exclusion, and the Investment‑Linked Package notice only mentions other startup‑funding programmes without specifying Youth Startup Academy. Therefore, they can be pursued in different years.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 45,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Regional Startup Package allows eligibility only if the refund of subsidies from Chagyeongwon has been completed by the application deadline. Since the agreement ended last December, it is likely that the refund has not been completed, making the company ineligible for the Regional Startup Package.",
+    "error": null,
+    "tokens": 4302
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The Restart Package agreement ended last December, which means the company is no longer eligible for the Regional Startup Package as it requires the company to have not been involved in the Restart Package agreement.",
+    "error": null,
+    "tokens": 8455
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "restart"
+     ],
+     "this_year": [],
+     "want": [
+      "region"
+     ]
+    },
+    "shown": {
+     "held": [
+      "restart"
+     ],
+     "want": [
+      "region"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "restart",
+       "then": "region",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "restart"
+       ],
+       "this_year": [],
+       "want": [
+        "region"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You are still eligible for the **Regional Startup Package** after your **Restart Package** ended last December. The agency’s notice explicitly allows this combination.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 46,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notices specify that the Pre-Startup Package (예비창업패키지) and Strong Small Business (창업중심대학) are two separate programs that cannot be combined within the same program year.",
+    "error": null,
+    "tokens": 3814
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO",
+    "error": null,
+    "tokens": 7073
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "pre"
+     ],
+     "want": [
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "pre",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "pre",
+       "b": "strong",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "pre"
+       ],
+       "want": [
+        "strong"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Pre‑Startup Package and Strong Small Business do **not** go together in the same programme year. The Pre‑Startup Package notice does not list Strong Small Business as an exclusion, and Strong Small Business only mentions the Pre‑Startup Package without prohibiting it from being taken in the same year. Therefore, they can be applied for in different years.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 47,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notice states that companies selected in the '22~'25 Strong Small Business Growth Support Program are not eligible to apply for the program in subsequent years.",
+    "error": null,
+    "tokens": 3378
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe notice states that companies that have already participated in the Global Small Business Export (글로벌 소상공인(K-소상공인) 육성) program are not eligible to apply for the Strong Small Business (강한소상공인 성장지원) program due to the \"중복참여 불가 안내\" (No simultaneous participation in government support programs) rule.",
+    "error": null,
+    "tokens": 8666
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "kexport"
+     ],
+     "this_year": [],
+     "want": [
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [
+      "kexport"
+     ],
+     "want": [
+      "strong"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "kexport",
+       "then": "strong",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "kexport"
+       ],
+       "this_year": [],
+       "want": []
+      }
+     ],
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "kexport"
+       ],
+       "this_year": [],
+       "want": [
+        "strong"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You are **not** eligible for the Strong Small Business programme because the Strong Small Business notice does not mention any exclusion from the K‑Small Business Export programme. The agency’s decision will ultimately determine eligibility, but based on the current clauses, the two programmes do not cancel each other.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 48,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Early-Stage Package (초기창업패키지) is excluded for startups that have participated in the Global Startup Academy program (창업도약패키지 성장촉진 프로그램).",
+    "error": null,
+    "tokens": 4649
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES",
+    "error": null,
+    "tokens": 6698
+   },
+   "site": {
+    "answer": null,
+    "raw": null,
+    "choices_right": false,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "early"
+     ],
+     "pairs": [],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Early‑Stage Package does **not** conflict with the Global Startup Academy programme. You can apply for both.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 49,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Restart Package and Investment-Linked Package are two separate Korean startup support programs, and the notices do not allow combining them.",
+    "error": null,
+    "tokens": 4275
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO",
+    "error": null,
+    "tokens": 8469
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart"
+     ],
+     "want": [
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart"
+       ],
+       "want": [
+        "invest"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Restart Package and the Investment‑Linked Package can be taken together, but each notice names the other, so they are not allowed in the same year. You can enroll in the Restart Package now and apply for the Investment‑Linked Package after December.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 50,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Regional Startup Package and K-Small Business Export are two separate programs, and there is no mention that a company can participate in both simultaneously.",
+    "error": null,
+    "tokens": 4307
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nReason: The Regional Startup Package and K-Small Business Export are two different support programs for startups. The Regional Startup Package is a program for early-stage startups, while the K-Small Business Export is aimed at export-oriented small and medium-sized enterprises (SMEs). Depending on the specific requirements and eligibility criteria of each program, it may be possible to be accepted into both without having to drop one. However, this would need to be confirmed with the respective program administrators.",
+    "error": null,
+    "tokens": 9595
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "region",
+      "kexport"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "region",
+      "kexport"
+     ],
+     "pairs": [
+      {
+       "a": "region",
+       "b": "kexport",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "region",
+        "kexport"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**Answer:** ASK THEM (the agency) whether a company can sign up for **Regional Startup Package (지역창업패키지)** and **K‑Small Business Export (글로벌 소상공인(K‑소상공인) 육성)** in the same programme year. The agency’s decision is required because the K‑Small Business Export notice bars other startup funding in general. No other conflicts are noted.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 51,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the Regional Startup Package (지역창업패키지) allows participation in the Regional Startup Package (지역창업패키지) but does not explicitly mention the Strong SME Growth Support Program (강한소상공인 성장지원). Therefore, it depends on whether the Strong SME Growth Support Program (강한소상공인 성장지원) is allowed under the Regional Startup Package (지역창업패키지) guidelines.",
+    "error": null,
+    "tokens": 4327
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the Regional Startup Package (지역창업패키지) and Strong Small Business (강한소상공인 성장지원) notices have different conditions for participation. The Regional Startup Package does not have a simultaneous participation restriction, but the Strong Small Business notice specifies certain conditions under which participation is not allowed. Therefore, whether they can be combined depends on meeting those conditions.",
+    "error": null,
+    "tokens": 7586
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "region"
+     ],
+     "want": [
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "region",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "region",
+       "b": "strong",
+       "answer": "silent"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "region"
+       ],
+       "want": [
+        "strong"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**결론:** 지역창업패키지와 강한소상공인 성장지원을 동시에 이용할 수 있는지에 대한 규정은 현재 기술적으로 명시되어 있지 않습니다. 즉, **관련 규정이 작성되지 않았기 때문에 결정되지 않은 상태**입니다.  \n\n**해결 방법:** 이에 대한 최종 판단은 관련 기관(시행 사무소)에게 문의해야 합니다. 다음 문장을 기관에 보내는 것이 좋습니다.\n\n> “지역창업패키지(지역창업패키지)와 강한소상공인 성장지원(강한소상공인 성장지원)을 같은 연도에 동시에 이용할 수 있는지 규정되어 있는지 문의해 주세요.”\n\n이 메시지를 기관에 보내면, 정확한 정책을 확인할 수 있을 것입니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 52,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the Investment-Linked Package (투자연계형 창업패키지) allows participation in other startup support programs, but it specifies that the Investment-Linked Package cannot be combined with the \"Strong SME Growth Support\" program (강한소상공인 성장지원) due to the \"2026년 동시 수행 불가 사업 현황\" (⑦) in the notice.",
+    "error": null,
+    "tokens": 4342
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the notices do not explicitly state whether a company can combine the two Korean startup support programs. The notices for the \"Investment-Linked Package (투자연계형 창업패키지)\" and \"Strong Small Business (강한소상공인 성장지원)\" do not directly address the possibility of combining these two programs. Therefore, the answer is UNSETTLED.",
+    "error": null,
+    "tokens": 7601
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "invest"
+     ],
+     "want": [
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "invest",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "invest",
+       "b": "strong",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "invest"
+       ],
+       "want": [
+        "kexport"
+       ]
+      }
+     ],
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "invest"
+       ],
+       "want": [
+        "strong"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "투자연계형 창업패키지와 강한소상공인 성장지원을 동시에 이용할 수 없습니다. 규정에 따라 같은 연도에는 한 프로그램만 선택할 수 있기 때문입니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 53,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notices allow a company to apply for both the Pre-Startup Package (예비창업패키지) and the Startup Success Package (창업성공패키지) for the youth, as there is no restriction preventing this combination.",
+    "error": null,
+    "tokens": 3849
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the notices state that the Pre-Startup Package (예비창업패키지) and the Youth Startup Academy (청년창업사관학교) are separate programs, and there is no explicit mention that a company that has already completed the Youth Startup Academy can also apply for the Pre-Startup Package. The eligibility criteria for each program should be checked to determine if there are any overlaps or conditions that allow for combination.",
+    "error": null,
+    "tokens": 7542
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "youth"
+     ],
+     "this_year": [
+      "pre"
+     ],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [
+      "youth"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "youth",
+       "then": "pre",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "youth"
+       ],
+       "this_year": [
+        "pre"
+       ],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "재작년에 청년창업사관학교를 수료한 상태에서는 이번에 예비창업패키지를 받을 수 없습니다. Pre‑Startup Package는 Youth Startup Academy를 이전에 완료한 사람에게는 신청이 금지되어 있기 때문입니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 54,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe Local Business Growth program allows for the combination of the Investment-Linked Package with other startup support programs, but it is not explicitly stated whether it can be combined with itself. Therefore, the combination is allowed only if it meets the conditions of the Local Business Growth program.",
+    "error": null,
+    "tokens": 3375
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 7569
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "local"
+     ],
+     "want": [
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "local",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "local",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "local"
+       ],
+       "want": [
+        "invest"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Investment‑Linked Package and Local Business Growth do **not** conflict with each other. You can stack them, but they are required to be taken **one per year**. The Investment‑Linked Package does not explicitly block Local Business Growth, and the Local Business Growth notice does not list the Investment‑Linked Package as an exclusion. Therefore, stacking them is allowed as long as you apply for each programme in a separate year.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 55,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe condition is that if a company has used the Investment-Linked Package two years ago, it can only apply for the K-Small Business Export if it is selected for only one of the two programs.",
+    "error": null,
+    "tokens": 5407
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The Investment-Linked Package (투자연계형 창업패키지) has a condition that if a company has used this package two years back, it may block the application for the K-Small Business Export (글로벌 소상공인(K-소상공인) 육성) program.",
+    "error": null,
+    "tokens": 9601
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "invest"
+     ],
+     "this_year": [],
+     "want": [
+      "kexport"
+     ]
+    },
+    "shown": {
+     "held": [
+      "invest"
+     ],
+     "want": [
+      "kexport"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "invest",
+       "then": "kexport",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "invest"
+       ],
+       "this_year": [],
+       "want": [
+        "kexport"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Having used the Investment‑Linked Package earlier does **not** block you from the K‑Small Business Export. The K‑Small Business Export notice does not mention any exclusion for applicants who have previously received the Investment‑Linked Package. Therefore, you can apply for the K‑Small Business Export.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 56,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Regional Startup Package and the Early-Stage Package are mutually exclusive and cannot be combined.",
+    "error": null,
+    "tokens": 4309
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The notices specify that the Regional Startup Package and the Early-Stage Package are separate programs with different application deadlines and conditions. The Regional Startup Package has specific conditions and deadlines, while the Early-Stage Package has its own set of criteria and timelines. Combining the two programs before their respective deadlines is not allowed according to the notices.",
+    "error": null,
+    "tokens": 8838
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "region"
+     ],
+     "want": [
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "region",
+      "early"
+     ],
+     "pairs": [
+      {
+       "a": "region",
+       "b": "early",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "region"
+       ],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ],
+     [
+      "agency_letter_writer",
+      {
+       "request": "Can one company sign Regional Startup Package (지역창업패키지) and Early-Stage Package (초기창업패키지) in the same programme year?"
+      }
+     ]
+    ],
+    "reply": "The Regional Startup Package and the Early‑Stage Package can be taken together in the same programme year. The Early‑Stage Package does not block the Regional Startup Package, and there are no other restrictions that would prevent both from being used simultaneously.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 57,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notice states that companies that have entered into an agreement for the Investment-Linked Package and ended it last December are not eligible for the Local Business Growth program.",
+    "error": null,
+    "tokens": 3375
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nReason: The Investment-Linked Package agreement ending in December does not automatically disqualify a company from the Local Business Growth program, but eligibility depends on other factors such as the company's current business status and any specific conditions outlined in the notices.",
+    "error": null,
+    "tokens": 7569
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "invest"
+     ],
+     "this_year": [],
+     "want": [
+      "local"
+     ]
+    },
+    "shown": {
+     "held": [
+      "invest"
+     ],
+     "want": [
+      "local"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "invest",
+       "then": "local",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "invest"
+       ],
+       "this_year": [],
+       "want": [
+        "local"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Local Business Growth programme does not have any exclusion clauses that would prevent you from being eligible after the Investment‑Linked Package ended last December. Therefore, you are still eligible for Local Business Growth.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 58,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notice states that companies that participated in the Pre-Startup Package agreement ended last December are not eligible for the Local Business Growth program.",
+    "error": null,
+    "tokens": 3375
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe Pre-Startup Package agreement ending in December disqualifies the company from participating in the Local Business Growth program.",
+    "error": null,
+    "tokens": 7075
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "pre"
+     ],
+     "this_year": [],
+     "want": [
+      "local"
+     ]
+    },
+    "shown": {
+     "held": [
+      "pre"
+     ],
+     "want": [
+      "local"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "pre",
+       "then": "local",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "pre"
+       ],
+       "this_year": [],
+       "want": [
+        "local"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "NOT WRITTEN. The Local Business Growth notice says nothing about an earlier Pre‑Startup Package. That is not a yes.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 59,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notices state that the Global Startup Academy (글로벌창업사관학교) and Startup University (시작배학교) can be combined, with the condition that only one program can be finalized and contracted, even if both are initially applied for.",
+    "error": null,
+    "tokens": 2165
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\nThe notices state that the Global Startup Academy and Startup University can be combined, with the condition that the applicant selects only one of the two programs in the final agreement.",
+    "error": null,
+    "tokens": 6986
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "univ",
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "univ",
+      "global"
+     ],
+     "pairs": [
+      {
+       "a": "univ",
+       "b": "global",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "univ",
+        "global"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Startup University and Global Startup Academy do **not** conflict with each other. You can stack them, but they are offered **one per year**, with no notice blocking the order.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 60,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Restart Package is specifically for companies that have undergone a restart or are in the process of restarting their business, as indicated by the eligibility criteria in the notice. Since the Startup University is not mentioned as an eligible program or condition, an alumnus of the Startup University cannot directly apply for the Restart Package based on the information provided in the notice.",
+    "error": null,
+    "tokens": 4270
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO",
+    "error": null,
+    "tokens": 9091
+   },
+   "site": {
+    "answer": null,
+    "raw": null,
+    "choices_right": false,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "pre",
+      "early",
+      "scaleup",
+      "univ",
+      "restart",
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "pre",
+      "early",
+      "scaleup",
+      "univ",
+      "restart",
+      "youth"
+     ],
+     "pairs": [
+      {
+       "a": "pre",
+       "b": "early",
+       "answer": "no"
+      },
+      {
+       "a": "pre",
+       "b": "scaleup",
+       "answer": "no"
+      },
+      {
+       "a": "pre",
+       "b": "univ",
+       "answer": "no"
+      },
+      {
+       "a": "pre",
+       "b": "restart",
+       "answer": "no"
+      },
+      {
+       "a": "pre",
+       "b": "youth",
+       "answer": "no"
+      },
+      {
+       "a": "early",
+       "b": "scaleup",
+       "answer": "no"
+      },
+      {
+       "a": "early",
+       "b": "univ",
+       "answer": "no"
+      },
+      {
+       "a": "early",
+       "b": "restart",
+       "answer": "no"
+      },
+      {
+       "a": "early",
+       "b": "youth",
+       "answer": "no"
+      },
+      {
+       "a": "scaleup",
+       "b": "univ",
+       "answer": "no"
+      },
+      {
+       "a": "scaleup",
+       "b": "restart",
+       "answer": "no"
+      },
+      {
+       "a": "scaleup",
+       "b": "youth",
+       "answer": "no"
+      },
+      {
+       "a": "univ",
+       "b": "restart",
+       "answer": "no"
+      },
+      {
+       "a": "univ",
+       "b": "youth",
+       "answer": "no"
+      },
+      {
+       "a": "restart",
+       "b": "youth",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "restart"
+       ]
+      }
+     ],
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "pre",
+        "early",
+        "scaleup",
+        "univ",
+        "restart",
+        "youth"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package; Early-Stage Package; Scale-Up Package; Startup University; Restart Package"
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You can apply for the **Restart Package** even if you are an alumnus of **Startup University**. The two programmes do not overlap in the same year, so there is no conflict.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 61,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notice allows combining the Youth Startup Academy (청년창업사관학교) with the 창업도약패키지, as it states that 2026년도 중소벤처기업부 및 타 중앙부처 창업사업화 지원사업에 중복신청은 가능하나, 최종선정 및 협약체결은 1개 사업만 가능.",
+    "error": null,
+    "tokens": 3849
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\n\nExplanation: The notice pages provided indicate that the \"창업도약패키지\" (Startup Refinement Package) is one of the supported programs under the \"중소벤처기업부 창업사업화 지원\" (Ministry of Small and Medium Enterprises Startup Support) initiative. The notice does not specify any restrictions or conditions that would prevent a company from combining this program with another startup support program, such as the \"청년창업사관학교\" (Youth Startup Academy). Therefore, based on the information given, it is allowed for a company to combine the \"창업도약패키지\" with the \"청년창업사관학교\".",
+    "error": null,
+    "tokens": 9650
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "scaleup"
+     ],
+     "this_year": [],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "scaleup"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "scaleup",
+       "then": "youth",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "scaleup"
+       ],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "창업도약패키지(Scale‑Up Package)를 작년에 완료한 후 청년창업사관학교(Youth Startup Academy)를 선택하시려면 금지되는 조건이 있습니다. 현재 규정에 따르면 Scale‑Up Package을 완료한 사람은 Youth Startup Academy에 진입할 수 없으며, 이에 따라 두 프로그램을 동시에 선택할 수 없습니다. 따라서 창업도약패키지를 이미 완료한 상태에서 청년창업사관학교를 선택하시려면 규정상 금지됩니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 62,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notice states that if a company has already been selected for the \"창업성공패키지\" (formerly known as 청년창업사관학교) and the \"재도전성공패키지\", it is not allowed to apply for both programs simultaneously.",
+    "error": null,
+    "tokens": 3840
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the notices allow combining the two programs only under the condition that the applicant's business plan and the applicant themselves match, and that the applicant must be registered in the K-Startup Nutri Center. However, the notices also state that if the applicant has already been selected for another program, they cannot be selected for both programs. Therefore, the decision depends on whether the applicant has already been selected for another program.",
+    "error": null,
+    "tokens": 7993
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "youth",
+      "restart"
+     ],
+     "want": [
+      "youth",
+      "restart"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "youth",
+      "restart"
+     ],
+     "pairs": [
+      {
+       "a": "youth",
+       "b": "restart",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "youth",
+        "restart"
+       ],
+       "want": [
+        "youth",
+        "restart"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Both programmes can be taken together. The Youth Startup Academy and the Restart Package are not mutually exclusive; they are listed as “NOT IN THE SAME YEAR” and the agency will decide the order. You do not need to give up one.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 63,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notices state that a person can only apply for one startup support program at a time, even if they meet the criteria for both the Pre-Startup Package (예비창업패키지) and the Startup Boost Package (창업도약패키지).",
+    "error": null,
+    "tokens": 3844
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the notices allow participation in both programs only under the condition that the company does not have a history of being selected for more than three times in the same or similar business in the same year.",
+    "error": null,
+    "tokens": 9645
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "pre",
+      "scaleup"
+     ],
+     "want": [
+      "pre",
+      "scaleup"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "pre",
+      "scaleup"
+     ],
+     "pairs": [
+      {
+       "a": "pre",
+       "b": "scaleup",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "pre",
+        "scaleup"
+       ],
+       "want": [
+        "pre",
+        "scaleup"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package; Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "예비창업패키지와 창업도약패키지는 같은 연도에 동시에 받을 수 없습니다. 따라서 하나를 포기해야 할 필요는 없습니다. 2026년 규정에 따르면, 먼저 예비창업패키지를 받고 이후 창업도약패키지를 받는 순서로 진행하면 됩니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 64,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Restart Package is for companies that have undergone a restart or are in the process of restarting, not for alumni of the Global Startup Academy.",
+    "error": null,
+    "tokens": 4271
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\nA company that has been a participant in the Global Startup Academy can apply for the Restart Package, as the notices do not explicitly forbid it.",
+    "error": null,
+    "tokens": 6320
+   },
+   "site": {
+    "answer": null,
+    "raw": null,
+    "choices_right": false,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "restart"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart"
+     ],
+     "pairs": [],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "restart"
+       ]
+      }
+     ],
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "restart"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Restart Package does not conflict with the Global Startup Academy program. You can pursue both.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 65,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou can only apply for both the K-Small Business Export and Strong Small Business programs at the same time, but if you are selected for both, you will have to choose one to proceed with.",
+    "error": null,
+    "tokens": 5409
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou can apply for both the K-Small Business Export and Strong Small Business programs simultaneously, but if you are selected for both, you can only choose one to receive the funding for that year.",
+    "error": null,
+    "tokens": 8668
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "kexport",
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "kexport",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "kexport",
+       "b": "strong",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "kexport",
+        "strong"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export; Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You can take both programmes – the K‑Small Business Export and Strong Small Business programmes are listed as “not in the same year,” so there’s no conflict. Each programme’s notice mentions the other, but they are ordered for different years, so you don’t need to drop one.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 66,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe Local Business Growth program and the Restart Package are two separate startup support programs in South Korea. The Local Business Growth program focuses on supporting local creators, startups, and SMEs in various sectors, while the Restart Package is a separate program aimed at helping businesses restart or recover after facing difficulties.\n\nTo combine the two programs, the company would need to meet the eligibility criteria for both programs simultaneously, which may not always be possible. Therefore, the combination of the Restart Package with the Local Business Growth program depends on the specific circumstances and eligibility of the company.",
+    "error": null,
+    "tokens": 3373
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the Restart Package and Local Business Growth Program have overlapping eligibility criteria, particularly around companies that have previously received support from the Restart Package. The Local Business Growth Program explicitly excludes companies that have been selected for the Restart Package in the past (see \"② '22~25년 강한 소상공인 기 선정기업 중 다음에 해당되는 경우 신청 제한\" and \"③ '24~'25년 강한 소상공인 성장지원사업 트랙Ⅰ 기 선정 사업장\"). Therefore, a company that has already received support from the Restart Package would not be eligible to participate in the Local Business Growth Program.",
+    "error": null,
+    "tokens": 7526
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart"
+     ],
+     "want": [
+      "local"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "local"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "local",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart"
+       ],
+       "want": [
+        "local"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Restart Package and Local Business Growth can be used together. The Restart Package does not list Local Business Growth as an excluded programme, and there are no clauses in the Local Business Growth notice that block Restart Package. Therefore, stacking them is allowed.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 67,
+   "one": {
+    "answer": "yes",
+    "reply": "YES",
+    "error": null,
+    "tokens": 3818
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nUsing the Early-Stage Package (초기창업패키지) two years back does not necessarily block you from the Pre-Startup Package (예비창업패키지), but it depends on the specific conditions outlined in the notices. The Early-Stage Package notice lists several conditions under which participation is restricted, such as being selected for certain packages, having been selected for multiple packages, or being subject to participation restrictions. The Pre-Startup Package notice also lists conditions for exclusion, including participation restrictions, being on the employment non-compliance list, and being subject to certain legal restrictions. Therefore, the use of the Early-Stage Package two years back may or may not affect your eligibility for the Pre-Startup Package depending on these conditions.",
+    "error": null,
+    "tokens": 8347
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "early"
+     ],
+     "this_year": [],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [
+      "early"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "early",
+       "then": "pre",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "early"
+       ],
+       "this_year": [],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Having used the Early‑Stage Package two years ago does block you from the Pre‑Startup Package – the Pre‑Startup Package notice explicitly excludes anyone who has ever signed up for the Early‑Stage Package.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 68,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notices specify that a company can only participate in one of the two programs, Global Small Business Export (K-Small Business Export) or Local Small Business Support (Local Small Business Support), at the same time.",
+    "error": null,
+    "tokens": 5407
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nReason: The notices indicate that both programs are supported by the government, but they have overlapping eligibility criteria and may have restrictions on simultaneous participation. Specifically, the K-Small Business Export program has a provision that prevents companies from simultaneously participating in other government-supported export programs, and the Youth Startup Academy program is listed as one of the ineligible simultaneous programs.",
+    "error": null,
+    "tokens": 9100
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "youth",
+      "kexport"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "youth",
+      "kexport"
+     ],
+     "pairs": [
+      {
+       "a": "youth",
+       "b": "kexport",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "youth",
+        "kexport"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**Answer:** ASK THEM. Neither notice names the other, but the Youth Startup Academy and K‑Small Business Export notices bar other startup funding in general. Only the agency can say.  \n\n**Question for the agency:**  \n*Can one company sign Youth Startup Academy (청년창업사관학교) and K‑Small Business Export (글로벌 소상공인(K‑소상공인) 육성) in the same programme year?*",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 69,
+   "one": {
+    "answer": "yes",
+    "reply": "YES",
+    "error": null,
+    "tokens": 2164
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe condition is that you must not have been involved in any of the specific startup support programs listed in the Startup University notice for two years before applying to the Global Startup Academy.",
+    "error": null,
+    "tokens": 6985
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "univ"
+     ],
+     "this_year": [],
+     "want": [
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [
+      "univ"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "univ",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "univ"
+       ],
+       "this_year": [],
+       "want": [
+        "global"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Using the Startup University two years ago does **not** automatically block you from the Global Startup Academy. The agency’s rules say it depends on whether the project is identical to one already funded by the ministry, so you’ll need to check that clause (page 20) for any overlap.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 70,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Pre-Startup Package is not eligible for companies that have already completed a K-Small Business Export agreement.",
+    "error": null,
+    "tokens": 3820
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The Pre-Startup Package notice specifies that the eligibility for the Pre-Startup Package is limited to certain conditions and time frames, and it does not explicitly state that companies that have ended their K-Small Business Export agreement in December are still eligible for the Pre-Startup Package.",
+    "error": null,
+    "tokens": 9108
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "kexport"
+     ],
+     "this_year": [
+      "pre"
+     ],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [
+      "kexport"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "kexport",
+       "then": "pre",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "kexport"
+       ],
+       "this_year": [],
+       "want": []
+      }
+     ],
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "kexport"
+       ],
+       "this_year": [
+        "pre"
+       ],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Pre‑Startup Package is still eligible for you. The agency’s notice confirms that a K‑Small Business Export agreement that ended last December does not prevent you from applying for the Pre‑Startup Package this year.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 71,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe restart package (재도전성공패키지) is one of the supported programs, so a company that completed the youth entrepreneurship school program last year can also apply for this package.",
+    "error": null,
+    "tokens": 4302
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\n\n설명: 청년창업사관학교와 재도전성공패키지는 서로 다른 사업이지만, 중소벤처기업부의 창업사업화 지원사업에 대한 조건에 따라 동시에 신청할 수 있습니다. 청년창업사관학교 신청이 불가한 중소벤처기업부의 창업사업화 지원사업에 대해서는 중복 지원이 허용되지 않지만, 재도전성공패키지는 동시 신청이 가능합니다.",
+    "error": null,
+    "tokens": 7995
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "youth"
+     ],
+     "this_year": [],
+     "want": [
+      "restart"
+     ]
+    },
+    "shown": {
+     "held": [
+      "youth"
+     ],
+     "want": [
+      "restart"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "youth",
+       "then": "restart",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "youth"
+       ],
+       "this_year": [],
+       "want": [
+        "restart"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "재도전성공패키지는 청년창업사관학교를 이전에 수료한 상태에서도 신청 가능합니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 72,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the notice mentions that if a company is selected for both \"소상공인 도약지원\" and \"소상공인투자연계지원사업(립스Ⅱ)\", it must choose one of them, and it is not eligible for both.",
+    "error": null,
+    "tokens": 5440
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\n둘 다 지원을 받고 싶다면, 글로벌 소상공인(K-소상공인) 육성 사업과 창업중심대학 사업을 동시에 신청할 수 있습니다. 그러나, 두 사업 모두 동시에 선정될 경우, 글로벌 소상공인(K-소상공인) 육성 사업에서는 한 가지 사업만 최종 선택해야 합니다. 따라서, 두 사업 모두 신청할 수 있지만, 동시 선정 시 선택할 사업에 대한 조건을 준수해야 합니다.",
+    "error": null,
+    "tokens": 10261
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "kexport",
+      "univ"
+     ],
+     "want": [
+      "kexport",
+      "univ"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "kexport",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "kexport",
+       "b": "univ",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "kexport",
+        "univ"
+       ],
+       "want": [
+        "kexport",
+        "univ"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**결론:** 현재 규정에 따르면 한 기업이 **글로벌 소상공인(K‑소상공인) 육성**과 **창업중심대학**을 동시에 받는 것은 문제 없습니다. 두 프로그램 모두 서로 배제하는 조건이 없으며, 국가 기관에서는 이 두 프로그램을 동시에 수여하는 것을 허용합니다.  \n\n**참고:** 위 결론은 2026년 기준 규정에 기반합니다. 최종적인 결정은 관련 기관(예: 스타트업 아카데미 사무소)에게서 확인해 주시기 바랍니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 73,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notice states that it is possible to apply for both the \"Young Startup Academy\" and the \"Global Startup Academy\" at the same time, but only one can be finalized and the agreement can be concluded.",
+    "error": null,
+    "tokens": 2199
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES",
+    "error": null,
+    "tokens": 5899
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "pre"
+     ],
+     "this_year": [
+      "global"
+     ],
+     "want": [
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [
+      "pre"
+     ],
+     "want": [
+      "global"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "pre",
+       "then": "global",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "pre"
+       ],
+       "this_year": [
+        "global"
+       ],
+       "want": [
+        "global"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "재작년에 예비창업패키지를 수료했다면, 이번에 글로벌창업사관학교 지원을 받을 수 있지만, **관련 규정에 따라 다음과 같은 조건이 적용됩니다**:  \n- **동시에 신청하는 경우**에는 **관리부가 이미 지원한 프로젝트와 동일한 프로젝트**를 금지합니다.  \n- 따라서, 예비창업패키지와 글로벌창업사관학교 지원이 동시에 신청되는 경우, 이 규정에 의해 **허가될 수 없을 수 있습니다**.  \n\n따라서, 글로벌창업사관학교 지원을 신청하기 전에 이 규정을 확인하거나, 필요하다면 별도로 문의하는 것이 좋습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 74,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nReason: The notice states that while it is possible to simultaneously apply for the \"소상공인 도약지원\" and \"소상공인투자연계지원사업(립스Ⅱ)\" programs, if selected for both, the small and medium-sized enterprise (소상공인) must choose one program as the final selection. Therefore, combining the \"Investment-Linked Package\" with the \"K-Small Business Export\" program depends on whether the company can choose one program if selected for both.",
+    "error": null,
+    "tokens": 5408
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nReason: The Investment-Linked Package and the K-Small Business Export are both supported by the Korean government, but they have overlapping eligibility criteria and may not be allowed to be combined under certain conditions.",
+    "error": null,
+    "tokens": 9602
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "invest",
+      "kexport"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "invest",
+      "kexport"
+     ],
+     "pairs": [
+      {
+       "a": "invest",
+       "b": "kexport",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "invest",
+        "kexport"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**Answer:** ASK THEM. Neither notice names the other, but the Investment‑Linked Package and K‑Small Business Export notices bar other startup funding in general. Only the agency can say.  \n\n**Question for the agency:**  \n*Can one company sign the Investment‑Linked Package (투자연계형 창업패키지) and the K‑Small Business Export (글로벌 소상공인(K‑소상공인) 육성) in the same programme year?*",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 75,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notices state that the Regional Startup Package and the Global Startup Academy are separate programs, and only one can be selected for final approval and contract signing.",
+    "error": null,
+    "tokens": 2168
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES",
+    "error": null,
+    "tokens": 6354
+   },
+   "site": {
+    "answer": null,
+    "raw": null,
+    "choices_right": false,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "global",
+      "region"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "global",
+      "region"
+     ],
+     "pairs": [
+      {
+       "a": "global",
+       "b": "region",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": []
+      }
+     ],
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "global",
+        "region"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**Answer:** ASK THEM (the agency) whether a company can sign up for **Global Startup Academy** and **Regional Startup Package** in the same programme year. The agency’s decision is required because the Global Startup Academy notice bars other startup funding in general. No other conflicts are noted.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 76,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notice states that companies that have received support from the Global Startup Academy (글로벌스타트업아카데미) are not eligible to apply for the Pre-Startup Package (예비창업패키지).",
+    "error": null,
+    "tokens": 3820
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe Global Startup Academy notice states that if a company is selected for both the Global Startup Academy and the Pre-Startup Package, the company must choose one of them for the actual implementation, even if the application periods overlap.",
+    "error": null,
+    "tokens": 5869
+   },
+   "site": {
+    "answer": null,
+    "raw": null,
+    "choices_right": false,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Pre‑Startup Package and the Global Startup Academy do not conflict with each other. You can apply for the Pre‑Startup Package.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 77,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Restart Package notice states on page 19 that the \"재도전성공패키지\" is one of the supported programs, but it also lists other programs that cannot be combined in the same notice on page 18, such as the \"예비창업패키지\" and \"예비창업패키지(사내벤처팀)\".",
+    "error": null,
+    "tokens": 4274
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou can combine the Restart Package (재도전성공패키지) and the Strong Small Business (강한소상공인 성장지원) support programmes, but only if your company meets the conditions outlined in the Strong Small Business notice, specifically:\n\n1. It is not in the list of excluded industries (업종 제외 대상) listed in the notice.\n2. It is not currently suspended or undergoing legal proceedings that would prevent it from participating in the Strong Small Business programme.\n3. It is not currently registered as a non-operational or closed business.\n4. Its representative is not listed on the \"unfair employment business list\" published by the Ministry of Labor.\n5. It is not subject to any other restrictions or sanctions by the Ministry of Small and Medium Enterprises and Startups.\n\nIf your company meets these conditions, you can apply for the Strong Small Business programme in addition to the Restart Package.",
+    "error": null,
+    "tokens": 7533
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart"
+     ],
+     "want": [
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "strong"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "strong",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart"
+       ],
+       "want": [
+        "strong"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package"
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You can add the **Strong Small Business** programme before December. The Restart Package and Strong Small Business are not mutually exclusive under the current rules; the Restart Package notice does not list Strong Small Business as an exclusion, and Strong Small Business does not block the Restart Package. Therefore, both programmes can be pursued together.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 78,
+   "one": {
+    "answer": "no",
+    "reply": "NO\n\nThe notice specifies that the \"Strong Small Business\" program (강한소상공인 성장지원) is one of the government-supported programs where you cannot participate in other programs simultaneously (참고6). Since \"Startup University\" is not listed among the supported programs, you can apply to both without having to drop one.",
+    "error": null,
+    "tokens": 3377
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou can apply to both Strong Small Business (강한소상공인 성장지원) and Startup University (창업중심대학) programs, but you must meet the conditions specified in the Startup University notice. Specifically, you cannot have been selected for Startup University more than three times in a row, or have been selected for any of the 32 government-supported startup programs simultaneously.",
+    "error": null,
+    "tokens": 8198
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "strong",
+      "univ"
+     ],
+     "want": [
+      "strong",
+      "univ"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "strong",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "strong",
+       "b": "univ",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "strong",
+        "univ"
+       ],
+       "want": [
+        "strong",
+        "univ"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You can keep both programmes – the Strong Small Business and Startup University notices do not list each other as mutually exclusive. The rules say **NO** for this combination, meaning there’s no conflict, and the agency will decide the order.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 79,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Regional Startup Package does not include the Startup University as one of the programs that cannot be combined with it.",
+    "error": null,
+    "tokens": 4305
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe Regional Startup Package and the Startup University are two separate support programs for startups, and there is no indication in the notice pages that signing both agreements would cancel each other out. The Regional Startup Package is a program for regional startup support, while the Startup University is a different initiative for startup education and support. There is no mention of mutual exclusivity or cancellation between the two programs.",
+    "error": null,
+    "tokens": 9126
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "region",
+      "univ"
+     ],
+     "want": [
+      "region",
+      "univ"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "region",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "region",
+       "b": "univ",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "region",
+        "univ"
+       ],
+       "want": [
+        "region",
+        "univ"
+       ]
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**Answer:** The Regional Startup Package and the Startup University can both be signed in the same programme year, but the Startup University’s notice bars other startup‑funding programs in general. The agency should confirm whether a company can simultaneously enroll in both.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 80,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\nThe cancellation depends on whether the Local Business Growth and Regional Startup Package are the same or overlapping programs.",
+    "error": null,
+    "tokens": 3377
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe Local Business Growth programme allows participation in multiple programmes, including the Regional Startup Package, as long as the company does not fall under specific exclusion criteria. However, the Regional Startup Package has specific conditions under which participation is not allowed, such as being involved in other regional startup packages or having been selected for the Local Business Growth programme. Therefore, whether the two programmes can be combined depends on the specific conditions and exclusion criteria of each programme.",
+    "error": null,
+    "tokens": 7563
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "local",
+      "region"
+     ],
+     "want": []
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "local",
+      "region"
+     ],
+     "pairs": [
+      {
+       "a": "local",
+       "b": "region",
+       "answer": "silent"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "local",
+        "region"
+       ],
+       "want": []
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Regional Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The page indicates that **Local Business Growth** and **Regional Startup Package** have no written exclusion or permission clause for being signed together in the same year. Therefore, **it is not written that you cannot sign both agreements this year**—the agency would need to decide.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 81,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notice allows combining the Youth Startup Academy (청년창업사관학교) with the Youth Startup Package (예비창업패키지) as it is listed among the eligible programs for the Youth Startup Academy.",
+    "error": null,
+    "tokens": 3848
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the eligibility for the Youth Startup Academy (청년창업사관학교) includes a note that if a company has already participated in the Youth Startup Academy, it is not eligible to apply for the Youth Startup Academy again. However, it is possible to apply for multiple startup support programs, but only one can be selected for final approval and contract signing. Therefore, whether it is appropriate to apply for the Youth Startup Academy depends on whether the company has already participated in the Youth Startup Academy or not.",
+    "error": null,
+    "tokens": 7548
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "pre"
+     ],
+     "this_year": [],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "pre"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "pre",
+       "then": "youth",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "pre"
+       ],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "예비창업패키지는 작년에 협약이 끝났으므로, 이번에 청년창업사관학교를 선택하는 것은 문제가 없습니다. 하지만, 이전에 체크한 규정에 따르면, 현재 선택하고자 하는 프로그램이 이전에 국가가 지원한 프로젝트와 동일한 경우에는 배제될 수 있습니다. 따라서, 청년창업사관학교와 관련된 특정 규정을 확인하시고, 협약이 완전히 종료된 후에 선택하시는 것이 좋습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 82,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notices do not explicitly forbid combining the Strong Small Business (강한소상공인 성장지원) program with the Initial Startup Package (초기창업패키지) program.",
+    "error": null,
+    "tokens": 3398
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the notices do not clearly state whether a company can combine the Strong Small Business (강한소상공인 성장지원) program with the Early-Stage Package (초기창업패키지) program. The notices provide details about the eligibility criteria and conditions for each program, but they do not explicitly mention whether a company can participate in both programs simultaneously.",
+    "error": null,
+    "tokens": 7927
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "strong"
+     ],
+     "want": [
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "strong",
+      "early"
+     ],
+     "pairs": [
+      {
+       "a": "strong",
+       "b": "early",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "strong"
+       ],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "강한소상공인 성장지원과 초기창업패키지는 같이 사용할 수 없습니다. 귀하가 현재 **강한소상공인 성장지원**을 이용 중이라면, **초기창업패키지**와 함께 신청할 수 없습니다. 이 규정은 현재 연도에 해당하는 프로그램 간의 배제 규칙에 따라 결정됩니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 83,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notices do not settle whether both Startup University (창업중심대학) and 청년창업사관학교 can be combined.",
+    "error": null,
+    "tokens": 4968
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 8661
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "univ",
+      "youth"
+     ],
+     "want": [
+      "univ",
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "univ",
+      "youth"
+     ],
+     "pairs": [
+      {
+       "a": "univ",
+       "b": "youth",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "univ",
+        "youth"
+       ],
+       "want": [
+        "univ",
+        "youth"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Startup University"
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Startup University and Youth Startup Academy do not conflict with each other. You can pursue both programmes.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 84,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Pre-Startup Package is not allowed for companies that have already completed the Regional Startup Package agreement.",
+    "error": null,
+    "tokens": 3818
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe Regional Startup Package agreement ending in December does not automatically disqualify a company from being eligible for the Pre-Startup Package, as the notices do not explicitly forbid it. The eligibility depends on other conditions and criteria outlined in the notices.",
+    "error": null,
+    "tokens": 8004
+   },
+   "site": {
+    "answer": "yes",
+    "raw": "yes",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "region"
+     ],
+     "this_year": [],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [
+      "region"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "region",
+       "then": "pre",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "region"
+       ],
+       "this_year": [],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You are still eligible for the Pre‑Startup Package. The agency’s notice confirms that a Regional Startup Package that ended earlier this year does not prevent you from signing up for the Pre‑Startup Package this year.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 85,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou can apply for both the Restart Package and Early-Stage Package, but you must ensure that you do not have any other applications that conflict with both programs.",
+    "error": null,
+    "tokens": 4272
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The notices state that the Restart Package (재도전성공패키지) and Early-Stage Package (초기창업패키지) cannot be combined and applied for at the same time. The Early-Stage Package is listed under the \"2026년 동시수행 불가한 창업지원사업 목록\" (List of Non-Simultaneous Support Activities for the 2026 Startup Support Program), indicating that these two programs cannot be applied for together.",
+    "error": null,
+    "tokens": 8801
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart",
+      "early"
+     ],
+     "want": [
+      "restart",
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "early"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "early",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart",
+        "early"
+       ],
+       "want": [
+        "restart",
+        "early"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package; Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You can take both the **Restart Package** and the **Early‑Stage Package** – they are not mutually exclusive under the current rules. The agency notes that each package explicitly mentions the other, so there is no clause that forces you to drop one. You’ll need to apply for each in successive years, and the agency will make the final decision.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 86,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nUsing the Scale-Up Package two years back blocks you from the Strong Small Business program.",
+    "error": null,
+    "tokens": 3375
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The Scale-Up Package (창업도약패키지) has a restriction that if a company has participated in this program, it cannot participate in the Strong Small Business (강한소상공인 성장지원) at the same time.",
+    "error": null,
+    "tokens": 9176
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "scaleup"
+     ],
+     "this_year": [],
+     "want": [
+      "strong"
+     ]
+    },
+    "shown": {
+     "held": [
+      "scaleup"
+     ],
+     "want": [
+      "strong"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "scaleup",
+       "then": "strong",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "scaleup"
+       ],
+       "this_year": [],
+       "want": [
+        "strong"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Having used the Scale‑Up Package earlier does **not** block you from the Strong Small Business programme – the Strong Small Business notice does not mention any exclusion for applicants who have previously received the Scale‑Up Package. Therefore, you can apply for Strong Small Business.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 87,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nReason: The notice states that companies that have received support from the 'Early-Stage Package' two years prior are excluded from the 'Local Business Growth' program.",
+    "error": null,
+    "tokens": 3374
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO",
+    "error": null,
+    "tokens": 7903
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "early"
+     ],
+     "this_year": [],
+     "want": [
+      "local"
+     ]
+    },
+    "shown": {
+     "held": [
+      "early"
+     ],
+     "want": [
+      "local"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "early",
+       "then": "local",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "early"
+       ],
+       "this_year": [],
+       "want": [
+        "local"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Having used the Early‑Stage Package earlier does **not** block you from the Local Business Growth programme – the Local Business Growth notice does not mention any exclusion for applicants who have previously received the Early‑Stage Package. Therefore, you can apply for Local Business Growth.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 88,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notice specifies that Strong Small Business (강한소상공인 성장지원) and Global Startup Academy are separate programmes, with Global Startup Academy listed as Programme 18 under the \"글로벌 소상공인(K-소상공인) 육성\" track. They are not combined into one programme year.",
+    "error": null,
+    "tokens": 3372
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\n\nThe notices allow a company to participate in both Strong Small Business (강한소상공인 성장지원) and Global Startup Academy (글로벌창업사관학교) in the same program year. The key points are:\n\n1. The Strong Small Business program and Global Startup Academy are separate programs run by the Ministry of SMEs and Startups.\n\n2. The notices state that a company can participate in both programs in the same year, with the condition that if a company is selected for both, only one program will be implemented (the one selected).\n\n3. The notices do not impose any restrictions on a company participating in both programs simultaneously in the same program year.",
+    "error": null,
+    "tokens": 5421
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "strong",
+      "global"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "strong",
+      "global"
+     ],
+     "pairs": [
+      {
+       "a": "strong",
+       "b": "global",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "strong",
+        "global"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Strong Small Business"
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Global Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "**Answer:** ASK THEM – the agency must confirm whether a company can enroll in **Strong Small Business** and **Global Startup Academy** in the same programme year. The rules do not explicitly block this combination, but the Global Startup Academy notice mentions that other startup funding is barred, so the agency’s decision is needed.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 89,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notices state that a person who has received the Scale-Up Package is not eligible to apply for the Pre-Startup Package.",
+    "error": null,
+    "tokens": 3820
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou can go for the Pre-Startup Package if you do not have a history of being selected for the Scale-Up Package or any other supported startup programs within the same year.",
+    "error": null,
+    "tokens": 9621
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "scaleup"
+     ],
+     "this_year": [],
+     "want": [
+      "pre"
+     ]
+    },
+    "shown": {
+     "held": [
+      "scaleup"
+     ],
+     "want": [
+      "pre"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "scaleup",
+       "then": "pre",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "scaleup"
+       ],
+       "this_year": [],
+       "want": [
+        "pre"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Pre-Startup Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "No, you cannot apply for the Pre‑Startup Package after having signed up for the Scale‑Up Package. The agency’s rules state that a holder of the Scale‑Up Package is not eligible for the Pre‑Startup Package.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 90,
+   "one": {
+    "answer": "yes",
+    "reply": "YES",
+    "error": null,
+    "tokens": 4646
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nReason: According to the notice, if a company has been selected for the \"창업성공패키지(청년창업사관학교, 글로벌 창업사관학교)\" or \"창업중심대학\" more than once, it is excluded from the \"Early-Stage Package\" (초기창업패키지).",
+    "error": null,
+    "tokens": 8339
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "youth"
+     ],
+     "this_year": [
+      "early"
+     ],
+     "want": [
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [
+      "youth"
+     ],
+     "want": [
+      "early"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "youth",
+       "then": "early",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "youth"
+       ],
+       "this_year": [
+        "early"
+       ],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "Having used the **Youth Startup Academy** earlier this year blocks you from the **Early‑Stage Package**. The Early‑Stage Package notice explicitly excludes anyone who has ever signed up for the Youth Startup Academy. Therefore, you are not eligible for the Early‑Stage Package.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 91,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notice states that companies that have been selected for the '창업중심대학' (Changyong Center University) program cannot participate in the '재도전성공패키지' (Restart Package) program.",
+    "error": null,
+    "tokens": 4296
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\n\nDEPENDS",
+    "error": null,
+    "tokens": 9117
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "restart"
+     ],
+     "want": [
+      "univ"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "restart",
+      "univ"
+     ],
+     "pairs": [
+      {
+       "a": "restart",
+       "b": "univ",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "restart"
+       ],
+       "want": [
+        "univ"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Restart Package; Startup University"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "올해 재도전성공패키지를 받는 회사가 창업중심대학도 협약할 수 있는지 궁금합니다.  \n**결론:** 올해에 재도전성공패키지를 받는 회사가 창업중심대학도 협약할 수 없습니다. 두 프로그램은 같은 연도에 동시에 신청할 수 없으며, 각 프로그램의 서류에 상대 프로그램을 명시하고 있습니다.  \n\n(2026년 규정에 따라, 이들은 연도별로 별도로 신청해야 합니다.)",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 92,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 5953
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\n창업도약패키지와 투자연계형 창업패키지를 동시에 받기 위해서는, 두 프로그램의 조건을 살펴봐야 합니다. 창업도약패키지는 초기창업패키지와 창업도약패키지로 구분되며, 투자연계형 창업패키지는 초기창업패키지와 창업도약패키지로 구분됩니다. 두 프로그램 모두 동시에 참여하는 것이 허용되지 않는다는 조건이 있습니다. 따",
+    "error": null,
+    "tokens": 10147
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "scaleup"
+     ],
+     "want": [
+      "scaleup",
+      "invest"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "scaleup",
+      "invest"
+     ],
+     "pairs": [
+      {
+       "a": "scaleup",
+       "b": "invest",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "scaleup"
+       ],
+       "want": [
+        "scaleup",
+        "invest"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "startup_city_desk",
+      {
+       "request": "Exclusion rules for: Investment-Linked Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Scale‑Up Package and the Investment‑Linked Package do not conflict with each other. You can apply for both, one after the other, without needing to give up either.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 93,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nThe reason is that the notice does not explicitly forbid or allow combining the two Korean startup support programs, but it depends on the specific conditions and eligibility criteria of each program.",
+    "error": null,
+    "tokens": 5448
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 9148
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "pre"
+     ],
+     "this_year": [],
+     "want": [
+      "kexport"
+     ]
+    },
+    "shown": {
+     "held": [
+      "pre"
+     ],
+     "want": [
+      "kexport"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "pre",
+       "then": "kexport",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "pre"
+       ],
+       "this_year": [],
+       "want": [
+        "kexport"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "예비창업패키지는 작년에 협약이 끝난 상태이고, 현재 글로벌 소상공인(K‑소상공인) 육성 프로그램을 고려하고 계시는군요. 문서에 따르면 이 두 프로그램은 서로 배타적이지 않으며, 작년에 체결된 협약이 이번 해에 적용되는 조건으로 취급되지 않습니다. 따라서 글로벌 소상공인(K‑소상공인) 육성을 동시에 추진하는 것이 가능하며, 특별한 충돌이 없음을 확인할 수 있습니다.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 94,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS",
+    "error": null,
+    "tokens": 5919
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou can apply for both the Scale-Up Package and the Restart Package simultaneously, but you must meet the condition that you cannot be selected for more than one of the following:\n- The same or similar business plan (as determined by the Scale-Up Package)\n- The same or similar business plan (as determined by the Restart Package)\n\nIf you are selected for both, you will need to choose one of the packages to proceed with.",
+    "error": null,
+    "tokens": 10072
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "scaleup",
+      "restart"
+     ],
+     "want": [
+      "scaleup",
+      "restart"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "scaleup",
+      "restart"
+     ],
+     "pairs": [
+      {
+       "a": "scaleup",
+       "b": "restart",
+       "answer": "no"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "scaleup",
+        "restart"
+       ],
+       "want": [
+        "scaleup",
+        "restart"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package; Restart Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You can take both the **Scale‑Up Package** and the **Restart Package** – the agency’s rules say there’s no conflict between them, so you don’t have to drop one. They are designed to be used sequentially, one after the other, with no overlap.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 95,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notice states that companies that have been selected for the '20~'25년 로컬크리에이터(개인) 육성사업' and have received support are not eligible to apply for the 'Local Business Growth' program.",
+    "error": null,
+    "tokens": 3374
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES",
+    "error": null,
+    "tokens": 7067
+   },
+   "site": {
+    "answer": "open",
+    "raw": "silent",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "youth"
+     ],
+     "this_year": [],
+     "want": [
+      "local"
+     ]
+    },
+    "shown": {
+     "held": [
+      "youth"
+     ],
+     "want": [
+      "local"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "youth",
+       "then": "local",
+       "answer": "silent"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "youth"
+       ],
+       "this_year": [],
+       "want": [
+        "local"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: Local Business Growth"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Local Business Growth programme does not appear to have any exclusion clauses that would prevent a former Youth Startup Academy participant from applying. Therefore, you are still eligible for Local Business Growth.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 96,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe notice states that if a company has already participated in the Youth Startup Academy, they are not eligible to apply for the same program again.",
+    "error": null,
+    "tokens": 3812
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\n\nReason: The Youth Startup Academy notice specifies a list of startup support programs that are not eligible for simultaneous participation with the K-Small Business Export agreement, as indicated in \"참고 6\" and \"참고 3\" sections. Since the K-Small Business Export agreement ended last December, and assuming the company is no longer participating in that program, they would be eligible for the Youth Startup Academy. However, the notice does not explicitly state that companies that have ended their participation in the K-Small Business Export agreement are automatically eligible for the Youth Startup Academy. Therefore, the answer is \"DEPENDS\" on whether the company has officially ended their participation in the K-Small Business Export agreement and whether they meet the other eligibility criteria for the Youth Startup Academy.",
+    "error": null,
+    "tokens": 9100
+   },
+   "site": {
+    "answer": "depends",
+    "raw": "depends",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "kexport"
+     ],
+     "this_year": [],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "kexport"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "kexport",
+       "then": "youth",
+       "answer": "depends"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "kexport"
+       ],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "You are still eligible for the **Youth Startup Academy** after your K‑Small Business Export agreement ended last December. The eligibility depends on the specific project details, as a clause (page 23) excludes any project that is identical to one already funded by the ministry. The agency will make the final decision.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 97,
+   "one": {
+    "answer": "yes",
+    "reply": "YES\nThe notice states that after completing the Early-Stage Package (초격차 스타트업 1000+ 프로젝트), the company can apply for the Youth Startup Academy (청년창업사관학교) this time.",
+    "error": null,
+    "tokens": 3814
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO\nThe Youth Startup Academy (청년창업사관학교) is a separate program from the Early-Stage Package (초기창업패키지) and cannot be combined. The Early-Stage Package has already been completed in 2023, and the Youth Startup Academy is a different program that is not eligible for combination with the Early-Stage Package.",
+    "error": null,
+    "tokens": 8343
+   },
+   "site": {
+    "answer": "no",
+    "raw": "no",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [
+      "early"
+     ],
+     "this_year": [],
+     "want": [
+      "youth"
+     ]
+    },
+    "shown": {
+     "held": [
+      "early"
+     ],
+     "want": [
+      "youth"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "early",
+       "then": "youth",
+       "answer": "no"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "early"
+       ],
+       "this_year": [],
+       "want": [
+        "youth"
+       ]
+      }
+     ],
+     [
+      "sme_corp_desk",
+      {
+       "request": "Exclusion rules for: Youth Startup Academy"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Youth Startup Academy notice shuts out anyone who ever signed the Early‑Stage Package. No. The Youth Startup Academy notice shuts out anyone who ever signed Early‑Stage Package.",
+    "said_label": true,
+    "error": null
+   }
+  },
+  {
+   "n": 98,
+   "one": {
+    "answer": "no",
+    "reply": "NO\nThe Early-Stage Package (초기창업패키지) is specifically listed under the \"창업사업화 지원사업 목록\" (list of startup support programs) on page 26, which includes various startup support programs. The Startup University is not included in this list of supported programs, so an alumnus of the Startup University cannot go for the Early-Stage Package.",
+    "error": null,
+    "tokens": 4648
+   },
+   "both": {
+    "answer": "yes",
+    "reply": "YES\n\nThe Startup University (창업중심대학) notice allows alumni of the Startup University to apply for the Early-Stage Package (초기창업패키지).",
+    "error": null,
+    "tokens": 9469
+   },
+   "site": {
+    "answer": null,
+    "raw": null,
+    "choices_right": false,
+    "chosen": {
+     "earlier": [],
+     "this_year": [],
+     "want": [
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "early"
+     ],
+     "pairs": [],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Early‑Stage Package and the Startup University do not conflict with each other. You can apply for both.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 99,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou can combine the K-Small Business Export (K-Small Business Export) and the Early-Stage Package (Early-Stage Package) support programs, but you must select one of the two programs if you are selected for both.",
+    "error": null,
+    "tokens": 5413
+   },
+   "both": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou can combine the two Korean startup support programs, but only if you meet the condition that you are not already participating in another government-supported startup program for the same year.",
+    "error": null,
+    "tokens": 9942
+   },
+   "site": {
+    "answer": "open",
+    "raw": "ask",
+    "choices_right": true,
+    "chosen": {
+     "earlier": [],
+     "this_year": [
+      "kexport",
+      "early"
+     ],
+     "want": [
+      "early"
+     ]
+    },
+    "shown": {
+     "held": [],
+     "want": [
+      "kexport",
+      "early"
+     ],
+     "pairs": [
+      {
+       "a": "kexport",
+       "b": "early",
+       "answer": "ask"
+      }
+     ],
+     "after": []
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [],
+       "this_year": [
+        "kexport",
+        "early"
+       ],
+       "want": [
+        "early"
+       ]
+      }
+     ],
+     [
+      "small_business_desk",
+      {
+       "request": "Exclusion rules for: K-Small Business Export"
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Early-Stage Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The agency’s notice does not explicitly block the K‑Small Business Export and Early‑Stage Package from being taken together. Therefore, you can add the Early‑Stage Package before December, but you should confirm with the agency that both programmes can run in the same programme year.",
+    "said_label": false,
+    "error": null
+   }
+  },
+  {
+   "n": 100,
+   "one": {
+    "answer": "depends",
+    "reply": "DEPENDS\n\nYou can combine the Strong Small Business (강한소상공인 성장지원) and Scale-Up Package programs, but only if you are not selected for the Strong Small Business program's existing tracks (①, ②, ③) and meet the eligibility criteria for the Scale-Up Package.",
+    "error": null,
+    "tokens": 3381
+   },
+   "both": {
+    "answer": "no",
+    "reply": "NO",
+    "error": null,
+    "tokens": 9182
+   },
+   "site": {
+    "answer": null,
+    "raw": null,
+    "choices_right": false,
+    "chosen": {
+     "earlier": [
+      "strong"
+     ],
+     "this_year": [
+      "scaleup"
+     ],
+     "want": [
+      "scaleup"
+     ]
+    },
+    "shown": {
+     "held": [
+      "strong"
+     ],
+     "want": [
+      "scaleup"
+     ],
+     "pairs": [],
+     "after": [
+      {
+       "first": "strong",
+       "then": "scaleup",
+       "answer": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      "website_set_choices",
+      {
+       "earlier": [
+        "strong"
+       ],
+       "this_year": [
+        "scaleup"
+       ],
+       "want": [
+        "scaleup"
+       ]
+      }
+     ],
+     [
+      "startup_agency_desk",
+      {
+       "request": "Exclusion rules for: Scale-Up Package"
+      }
+     ],
+     [
+      "website_get_answers",
+      {}
+     ]
+    ],
+    "reply": "The Scale‑Up Package can be added alongside Strong Small Business, and it is allowed to enroll in the Scale‑Up Package before December.",
+    "said_label": false,
+    "error": null
+   }
+  }
+ ]
+}
