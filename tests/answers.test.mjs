@@ -12,7 +12,7 @@ test("a ban written on one side only says which notice, and that the other never
   assert.equal(p.answer, "no");
   assert.equal(p.oneSided, true);
   assert.match(p.text, /Only the Local Business Growth notice names/);
-  assert.match(p.text, /Pre-Startup Package notice never mentions Local Business Growth/);
+  assert.match(p.text, /exclusions in the Pre-Startup Package notice never name Local Business Growth/);
   assert.equal(p.receipts[0].notice.sn, "176939");
   assert.equal(p.receipts[0].listPage, 32);
 });
@@ -28,7 +28,7 @@ test("one desk is enough for a no, and the unchecked side is still named", () =>
   const [p] = go([], ["pre", "local"], only("local")).pairs;
   assert.equal(p.answer, "no");
   assert.match(p.text, /was not checked/);
-  assert.doesNotMatch(p.text, /never mentions/);
+  assert.doesNotMatch(p.text, /never name/);
 });
 
 test("order search text", () => {

@@ -24,6 +24,10 @@ const year = (page, listPage, on, ko = KISED_YEAR) => [
   { kind: "year_all", page, ko, en: KISED_YEAR_EN },
 ];
 
+const ONE_LETTER_EN = "If you have already sent the commitment letter for another Startup Agency programme or for the Youth or Global Startup Academy, only the first one can be signed.";
+const oneLetter = (page, ko) => ({ kind: "year_no", page, ko, en: ONE_LETTER_EN, on: { global: "창업성공패키지(청년창업사관학교, 글로벌창업사관학교)" } });
+const ONE_LETTER_TABLE = "에 이미 ‘협약체결확약서’를 제출하여 협약체결 예정인 사업이 있는 경우, 최초 ‘협약체결확약서’를 제출한 1개의 사업만 협약체결(수행)이 가능합니다.";
+
 export const SITES = {
   kised: { name: "Startup Agency desk", agency: "Korea Institute of Startup & Entrepreneurship Development", agencyKo: "창업진흥원", network: "startup_agency_desk" },
   kosme: { name: "SME Corp desk", agency: "Korea SMEs and Startups Agency", agencyKo: "중소벤처기업진흥공단", network: "sme_corp_desk" },
@@ -54,6 +58,7 @@ export const PROGRAMMES = [
       { kind: "past_if", page: 6, listPage: 25, ko: "사업연도를 불문하고, [붙임4-2]에 명시된 사업에 선정되어 협약을 체결했던 이력이 있는 자(기업)", en: EVER_EN, on: { univ: "창업중심대학 (초기 창업기업, 도약기 창업기업, 레전드50+, 실험실특화형, 딥테크특화)" }, cond: "Blocked if you were in its early, growth, Legend50+, lab or deep-tech track. The pre-founder track is not on the list." },
       { kind: "cap", max: 2, page: 6, listPage: 25, ko: "중소벤처기업부 창업사업화 지원사업[붙임4-1]에 총 3회 이상 선정되어 협약을 체결했던 이력이 있는 자(기업)", en: "Anyone with three or more earlier agreements from the listed programmes is excluded.", on: { pre: "예비창업패키지", early: "초기창업패키지", scaleup: "창업도약패키지", univ: "창업중심대학" } },
       ...year(6, 26, { pre: "예비창업패키지", scaleup: "창업도약패키지(일반형)", univ: "창업중심대학", restart: "재도전성공패키지", youth: "창업성공패키지(청년창업사관학교)", invest: "초기창업패키지(투자연계형)" }),
+      oneLetter(12, ONE_LETTER_TABLE),
       { kind: "other_year", page: 14, ko: KISED_OTHER, en: KISED_OTHER_EN },
     ],
   },
@@ -66,6 +71,7 @@ export const PROGRAMMES = [
       { kind: "past_yes", page: 2, ko: "업력 미충족 기업 중 ’23~’25년 초기창업패키지, ’23~’25년 재도전성공패키지,", en: "Companies too young for this programme can still apply on a fast track if they took part in one of these in 2023 to 2025 and meet the annex 5 conditions.", on: { early: "’23~’25년 초기창업패키지", restart: "’23~’25년 재도전성공패키지" }, helps: "It can even open a fast track." },
       { kind: "cap", max: 2, page: 6, listPage: 19, ko: "중소벤처기업부 창업사업화 지원사업[붙임 2-1]에 총 3회 이상 선정되어 협약을 체결했던 이력이 있는 자(기업)", en: "Anyone with three or more earlier agreements from the listed programmes is excluded.", on: { pre: "예비창업패키지", early: "초기창업패키지", scaleup: "창업도약패키지", univ: "창업중심대학" } },
       ...year(6, 20, { pre: "예비창업패키지", early: "초기창업패키지(일반형)", univ: "창업중심대학", restart: "재도전성공패키지", youth: "창업성공패키지(청년창업사관학교)", invest: "창업도약패키지(투자연계형)" }),
+      oneLetter(11, ONE_LETTER_TABLE),
       { kind: "other_year", page: 13, ko: KISED_OTHER, en: KISED_OTHER_EN },
     ],
   },
@@ -75,6 +81,7 @@ export const PROGRAMMES = [
     rules: [
       { kind: "cap", max: 2, page: 6, listPage: 18, ko: "사업연도를 불문하고, [붙임2]에 명시된 중소벤처기업부 창업사업화 지원사업에 총 3회 이상 선정되어 협약을 체결했던 이력이 있는 자(기업)", en: "Anyone with three or more earlier agreements from the listed programmes, in any year, is excluded.", on: { pre: "예비창업패키지", early: "초기창업패키지(실험실 특화형 포함)", scaleup: "창업도약패키지", univ: "창업중심대학" } },
       ...year(6, 19, { pre: "예비창업패키지", early: "초기창업패키지", scaleup: "창업도약패키지(일반형)", restart: "재도전성공패키지", youth: "창업성공패키지(청년창업사관학교)" }),
+      oneLetter(10, ONE_LETTER_TABLE),
       { kind: "other_year", page: 13, ko: KISED_OTHER, en: KISED_OTHER_EN },
     ],
   },
@@ -84,6 +91,7 @@ export const PROGRAMMES = [
     rules: [
       { kind: "past_no", page: 5, listPage: 18, ko: "사업연도를 불문하고, [붙임2]에 명시된 사업에 선정되어 협약을 체결했던 이력이 있는 자(기업)", en: EVER_EN, on: { restart: "재도전성공패키지" } },
       ...year(5, 19, { pre: "예비창업패키지", early: "초기창업패키지(일반형)", scaleup: "창업도약패키지(일반형)", univ: "창업중심대학", youth: "창업성공패키지(청년창업사관학교)", invest: "초기창업패키지(투자연계형)" }),
+      oneLetter(9, ONE_LETTER_TABLE),
       { kind: "other_year", page: 13, ko: KISED_OTHER, en: KISED_OTHER_EN },
     ],
   },

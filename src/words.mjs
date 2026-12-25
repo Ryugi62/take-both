@@ -16,7 +16,7 @@ export function sameYearText(a, b, result, book) {
     const other = me === a ? b : a;
     if (result.missing.includes(other)) return `Not in the same year. The ${book.name(me)} notice names ${book.name(other)}. The other notice was not checked.`;
     const broad = (book.rules[other]?.rules || []).some((r) => r.kind === "year_all");
-    return `Not in the same year. Only the ${book.name(me)} notice names the other one. The ${book.name(other)} notice never mentions ${book.name(me)}${broad ? "; it only has a general line about other startup funding" : ""}.`;
+    return `Not in the same year. Only the ${book.name(me)} notice names the other one. The exclusions in the ${book.name(other)} notice never name ${book.name(me)}${broad ? "; there is only a general line about other startup funding" : ""}.`;
   }
   if (result.answer === "yes") return "Both notices allow same-year funding.";
   if (result.answer === "ask") {
