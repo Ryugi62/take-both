@@ -39,8 +39,10 @@ export class Collector {
       const desk = this.deskAt(info.peerOrigin);
       if (desk) this.set(desk, "waiting");
       const decision = await show(info);
-      if (desk) this.set(desk, decision === "decline" ? "declined" : "asking");
-      return decision;
+      // "cancel" is the page taking its own question back, after the visitor unticked what it was for.
+      if (desk) this.set(desk, decision === "decline" ? "declined" : decision === "cancel" ? "idle" : "asking");
+      // The runtime reads anything but "decline" as a go-ahead, so a cancelled question leaves as one.
+      return decision === "cancel" ? "decline" : decision;
     };
     const execute = engine.actions.execute.bind(engine.actions);
     engine.actions.execute = async (plan, ...rest) => {
@@ -59,7 +61,10 @@ export class Collector {
   async ask(desk, ids) {
     const { url, name } = this.desks[desk];
     const decision = await this.engine.requestConsent({ kind: "network", peerLabel: name, peerOrigin: new URL(url).host, requestText: requestText(ids, this.catalogue) });
-    if (decision !== "allow") return;
+    if (decision !== "allow") {
+      if (decision !== "decline") this.set(desk, "idle");
+      return;
+    }
     await this.read(desk, ids);
   }
 

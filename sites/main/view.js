@@ -31,7 +31,9 @@ let app = null;
 let engine = null;
 // Saving an AI key reloads the page, so what the visitor typed is kept for that one hop.
 const KEPT = "take-both-words";
-const view = { tab: sessionStorage.getItem(KEPT) ? "say" : "pick", words: sessionStorage.getItem(KEPT) || "", busy: false, letters: {}, writing: "", note: "" };
+// `trouble` is what went wrong in the visitor's own words, and `said` is a reply that came
+// back without filling the choices. Both belong on the page: the transcript is folded away.
+const view = { tab: sessionStorage.getItem(KEPT) ? "say" : "pick", words: sessionStorage.getItem(KEPT) || "", busy: false, letters: {}, writing: "", note: "", trouble: "", said: "" };
 
 /** The assistant's own chat is folded away, so this page's text box pushes the same engine. */
 function sendToChat(text) {
@@ -67,7 +69,10 @@ function drawPicker() {
 
 function drawLeft() {
   for (const input of document.querySelectorAll("#picker [data-list]")) input.checked = app[input.dataset.list].includes(input.dataset.id);
-  $("#note").innerHTML = view.note ? `<p class="note">${esc(view.note)}</p>` : "";
+  // Both tabs show a failed turn: the Korean letter is asked for from the answers, which the
+  // visitor can be reading with the list tab open.
+  $("#note").innerHTML = (view.note ? `<p class="note">${esc(view.note)}</p>` : "")
+    + (view.trouble ? `<p class="note"><b>That did not go through.</b> ${esc(view.trouble)}</p>` : "");
   for (const tab of document.querySelectorAll("[role=tab]")) {
     const on = tab.dataset.tab === view.tab;
     tab.setAttribute("aria-selected", on);
@@ -85,13 +90,14 @@ function drawSay() {
   $("#say").innerHTML = `<label for="words">What did you have, and what do you want?</label>
     <textarea id="words" placeholder="${esc(EXAMPLE)}">${esc(view.words)}</textarea>
     <div class="acts" style="margin:0"><button class="btn main" type="button" id="send" ${key !== "ok" || view.busy ? "disabled" : ""}>${view.busy ? "Reading…" : "Read it and ask the desks"}</button><button class="btn" type="button" id="useex">Use the example</button></div>
+    ${view.said ? `<div class="readas" role="status"><b>The assistant answered without filling the choices</b><span class="small">${esc(view.said)}</span><span class="small soft">Answer it in the box above, or pick from the list.</span></div>` : ""}
     ${app.read ? `<div class="readas" role="status"><b>I read this as</b>${app.held.length ? `<span class="small soft">Had it in an earlier year</span><div class="chips">${chips("held")}</div>` : ""}<span class="small soft">Want it, or got it this year</span><div class="chips">${chips("want")}</div><span class="small">This answer is worked out from the notices, not written by the AI.</span></div>` : ""}
     ${key === "ok"
     ? `<p class="small soft">Your words go to the AI provider you chose. The desks get programme names only. <button class="link small" type="button" id="chkey" style="padding:0">Change the model or key</button></p>`
     : `<div class="key"><b>${key === "loading" ? "The assistant is still loading" : "This needs your own AI key"}</b>
       <p class="small">Your words go to the AI provider you choose. The desks get programme names only. Picking from the list needs no key.</p>
       <div class="acts" style="margin:0"><button class="btn" type="button" id="savekey" ${key === "loading" ? "disabled" : ""}>Open AI model settings</button></div>
-      <p class="small soft">The settings panel is the assistant's own, so the key never passes through this page.</p></div>`}`;
+      <p class="small soft">The settings panel is the assistant's own. The key is kept by this browser and goes straight to the provider you choose; this page never sends it anywhere else.</p></div>`}`;
   if (keep && document.getElementById(keep)) document.getElementById(keep).focus();
 }
 
@@ -117,7 +123,9 @@ function drawBar(count, label) {
   drawBar.again = () => drawBar(count, label);
   const bar = $("#bar");
   const result = app.want.length ? app.result() : null;
-  bar.hidden = !app.want.length || Boolean(pending) || app.asking || onScreen(count ? "#askbar" : "#ah") || (view.tab === "say" && !app.read);
+  bar.hidden = !app.want.length || Boolean(pending) || app.asking
+    || onScreen(count ? "#askbar" : "#ah") || (!count && onScreen("#answers .pair"))
+    || (view.tab === "say" && !app.read);
   const nos = result ? [...result.pairs, ...result.after].filter((x) => x.answer === "no").length : 0;
   bar.innerHTML = count
     ? `<span>${app.want.length} wanted${app.held.length ? `, ${app.held.length} had` : ""}</span><button class="btn main" type="button" data-ask ${app.asking ? "disabled" : ""}>${label}</button>`
@@ -131,7 +139,7 @@ function sheet(id, other, receipts) {
   const head = `<header><b>${esc(name(id))} notice</b>${esc(deskName(by[id].site))}</header>`;
   if (!known) return `<article class="sheet blank">${head}<div class="body"><p>Not checked</p></div></article>`;
   if (!r) return `<article class="sheet blank">${head}<div class="body"><p>Its exclusions never name ${esc(name(other))}</p></div><footer>${source(known.notice)}</footer></article>`;
-  return `<article class="sheet">${head}<div class="body"><blockquote lang="ko">${r.line ? esc(r.ko) : `<mark>${esc(r.ko)}</mark>`}</blockquote>${r.line && r.line !== r.ko ? `<blockquote lang="ko"><mark>${esc(r.line)}</mark></blockquote>` : ""}<p class="en">${r.line ? `<b>Names ${esc(name(other))}.</b> ` : ""}${esc(r.en)}</p></div><footer><strong>Page ${r.page}${r.listPage ? `, list on page ${r.listPage}` : ""}</strong><br>${source(r.notice)}</footer></article>`;
+  return `<article class="sheet">${head}<div class="body"><blockquote lang="ko">${r.line ? esc(r.ko) : `<mark>${esc(r.ko)}</mark>`}</blockquote>${r.line && r.line !== r.ko ? `<blockquote lang="ko"><mark>${esc(r.line)}</mark></blockquote>` : ""}<p class="en">${r.line ? `<b>Names ${esc(name(other))}.</b> ` : ""}${esc(r.en)}</p></div><footer><strong>Page ${r.paper || r.page}${r.listPage ? `, list on page ${r.paperList || r.listPage}` : ""}</strong><br>${source(r.notice)}</footer></article>`;
 }
 
 // The big word already says No, Yes or It depends, so the sentence drops its opening word on screen only.
@@ -191,6 +199,11 @@ function drawAnswers() {
   let opened = false;
   const cards = (list) => worst(list).map((x) => { const open = !opened && x.answer === "no"; if (open) opened = true; return card(x, single, open); }).join("");
   const heading = app.want.length > 2 ? "Can you take them together?" : app.want.length === 1 ? "Can you take it?" : "Can you take both?";
+  const key = `${app.held.join()}|${app.want.join()}|${Object.values(app.collector.status).join()}`;
+  const arrived = asked && all.length && view.landed !== key;
+  view.landed = asked && all.length ? key : view.landed;
+  // Replacing the answers drops the focus, and a later render would otherwise never put it back.
+  const hadFocus = document.activeElement?.id === "ah";
   out.innerHTML = `<div class="answers"><h2 id="ah" tabindex="-1">${heading}</h2>`
     + (asked && !single && all.length ? `<p class="tally">${RANK.filter((a) => tally[a]).map((a) => `<span>${glyph(a)}${tally[a]} ${LABEL[a]}</span>`).join("")}</p>` : "")
     + (all.length ? "" : `<p style="margin-top:12px">Pick one more you want, or tick what you already had.</p>`)
@@ -198,6 +211,19 @@ function drawAnswers() {
     + (result.after.length ? `<section class="sec"><h3>After what you already had</h3><ul>${cards(result.after)}</ul></section>` : "")
     + (asked && (app.want.length > 1 || app.held.length) && orderHtml(result) ? `<section class="sec"><h3>One a year, in what order</h3>${orderHtml(result)}</section>` : "")
     + `</div>`;
+  // The answers are the point of the page, so the keyboard and the screen reader land on them
+  // instead of starting again from the top.
+  if (arrived || hadFocus) {
+    const head = $("#ah");
+    head?.focus({ preventScroll: true });
+    if (head) bringIntoView(head);
+  }
+}
+
+/** Puts an element just below the top of the window, which scrollIntoView does not do on a sticky column. */
+function bringIntoView(el, pad = 16) {
+  const top = el.getBoundingClientRect().top + scrollY - pad;
+  scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 }
 
 /** The card shown before any contact with a desk. Resolves allow, always or decline. */
@@ -226,6 +252,12 @@ function choose(list, id, on) {
   next[list] = on ? [...next[list], id] : next[list].filter((x) => x !== id);
   const set = app.choose(next);
   view.note = set.ok ? "" : set.reason;
+  // The card asks about a desk the visitor wanted. Once nothing on the page needs that desk,
+  // the question is stale, and allowing it would contact a site for choices that are gone.
+  if (pending) {
+    const desk = app.collector.deskAt(pending.info.peerOrigin);
+    if (desk && !app.needed()[desk]) pending.answer("cancel");
+  }
   render(app);
 }
 
@@ -265,7 +297,7 @@ async function onClick(e) {
   if (d.tab) { view.tab = d.tab; render(app); }
   else if ("ask" in d) app.askDesks();
   else if (d.decision) pending?.answer(d.decision);
-  else if ("see" in d) $("#ah")?.scrollIntoView({ behavior: "smooth" });
+  else if ("see" in d) { const head = $("#ah"); if (head) bringIntoView(head); }
   else if (d.try) {
     const [held, want] = d.try.split("|");
     app.choose({ held: held ? held.split(",") : [], want: want.split(",") });
@@ -283,14 +315,35 @@ async function onClick(e) {
     view.writing = d.letter;
     render(app);
     const sent = sendToChat(`Write a short, polite Korean letter to the agency asking whether one company may sign ${name(x)} (${by[x].ko}) and ${name(y)} (${by[y].ko}) in the same programme year. Reply with the Korean letter only.`);
-    if (!sent) { view.writing = ""; render(app); openSettings(); }
+    if (!sent) {
+      view.writing = "";
+      view.trouble = "The assistant is not ready yet, so the Korean letter was not written. Open the AI model settings below and save a key.";
+      render(app);
+      openSettings();
+    }
   } else if (b.id === "useex") { view.words = EXAMPLE; sessionStorage.setItem(KEPT, view.words); drawSay(); $("#words")?.focus(); }
   else if (b.id === "savekey" || b.id === "chkey") openSettings();
   else if (b.id === "send") {
     const text = view.words.trim();
     if (!text) { $("#words")?.focus(); return; }
-    if (!sendToChat(text)) openSettings();
+    if (!sendToChat(text)) {
+      view.trouble = "The assistant is not ready yet. Open the AI model settings below and save a key, or pick from the list instead.";
+      render(app);
+      openSettings();
+    }
   }
+}
+
+/**
+ * One readable line for a failed turn. The runtime's own errors already say what happened
+ * and what to do (a refused key, a provider that is down, a limit), so they are shown as they
+ * are; anything else gets a line that does not pretend to know more.
+ */
+function troubleText(error) {
+  const said = String(error?.message || "").trim();
+  if (!said) return "The assistant stopped without saying why. The full transcript is at the bottom of this page.";
+  const key = /\b(401|403|api key|unauthorized|invalid[_ ]api)/i.test(said);
+  return `${said}${key ? " Open the AI model settings below and put the key in again." : ""}`;
 }
 
 /** Watches the assistant: busy while a turn runs, and the Korean letter it wrote. */
@@ -299,17 +352,28 @@ export function watch(live) {
   const run = live.runTurn.bind(live);
   live.runTurn = async (...args) => {
     view.busy = true;
+    view.trouble = "";
+    view.said = "";
+    const letter = view.writing;
     render(app);
     try {
       const result = await run(...args);
-      if (view.writing) {
+      if (letter) {
         // A turn that refilled the choices answers with the page's own words, which is not a letter.
         const written = app?.chosenThisTurn ? "" : String(result?.text || "").trim();
-        if (written) view.letters[view.writing] = written;
+        if (written) view.letters[letter] = written;
         view.writing = "";
+      } else if (!app?.chosenThisTurn) {
+        // The model stopped, asked something back, or never called the tool. The page would
+        // otherwise go quiet, because its only sign of life is the choices being filled.
+        view.said = String(result?.text || "").trim() || "It replied with nothing.";
       }
       return result;
-    } catch (error) { view.writing = ""; throw error; } finally { view.busy = false; render(app); }
+    } catch (error) {
+      view.writing = "";
+      view.trouble = troubleText(error);
+      throw error;
+    } finally { view.busy = false; render(app); }
   };
 }
 

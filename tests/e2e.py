@@ -223,6 +223,104 @@ with sync_playwright() as p:
     check("the Korean letter lands on the card it was asked from", letter in page.inner_text("#answers .letter") and "Copy the Korean" in page.inner_text("#answers"), page.inner_text("#answers .askline"))
     check("no page errors in the page's own box and letter", page.errors == [], page.errors)
     page.context.close()
+
+    # A notice whose same-year exclusion reaches only its own list must not be retold as a
+    # general bar, and the panel a visitor switched away from must leave the page.
+    page = open_main(browser)
+    pick(page, want=["pre", "global"])
+    answer(page, ["allow", "allow"])
+    text = page.inner_text("#answers")
+    check("a narrow exclusion is not retold as a general bar",
+          "reaches only global-related programmes" in text and "general line about other startup funding" not in text, text)
+    page.uncheck('input[data-list="want"][data-id="pre"]')
+    pick(page, want=["region"])
+    answer(page, ["allow"])
+    text = page.inner_text("#answers")
+    check("a notice that permits anything off its list is not turned into a yes",
+          "Regional Startup Package notice allows it" in text and "That is not a yes" in text
+          and page.locator('#answers li[data-a="yes"]').count() == 0, text)
+    page.click('[data-tab="say"]')
+    page.click('[data-tab="pick"]')
+    check("the box for saying it in your own words leaves the page",
+          page.locator("#words").count() == 1 and not page.locator("#words").is_visible()
+          and page.evaluate("getComputedStyle(document.querySelector('#say')).display") == "none")
+    page.context.close()
+
+    # What was ticked survives a refresh, a stale consent card is taken back, and the answers
+    # take the keyboard when they arrive.
+    page = open_main(browser)
+    pick(page, want=["pre", "local"])
+    answer(page, ["allow", "allow"])
+    check("the answers take the keyboard when they arrive",
+          page.evaluate("document.activeElement.id") == "ah", page.evaluate("document.activeElement.id"))
+    page.reload()
+    page.wait_for_function("window.__nsweb")
+    check("a refresh keeps what was ticked",
+          page.is_checked('input[data-list="want"][data-id="pre"]') and page.is_checked('input[data-list="want"][data-id="local"]'),
+          page.inner_text("#picker")[:200])
+    page.uncheck('input[data-list="want"][data-id="pre"]')
+    page.uncheck('input[data-list="want"][data-id="local"]')
+    pick(page, want=["pre", "local"])
+    page.click("#askbar [data-ask]")
+    page.wait_for_selector("#consents .consent")
+    page.uncheck('input[data-list="want"][data-id="pre"]')
+    page.uncheck('input[data-list="want"][data-id="local"]')
+    check("a card for choices that are gone is taken back",
+          page.locator("#consents .consent").count() == 0 and "You declined" not in page.inner_text("#desks"), page.inner_text("#desks"))
+    page.context.close()
+
+    # Everything the dark theme shows in the assistant's own settings has to be readable.
+    page = open_main(browser)
+    page.evaluate("document.documentElement.dataset.theme = 'dark'")
+    unfold(page)
+    page.wait_for_selector("#ns-key")
+    dim = page.evaluate("""() => {
+      const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => {
+        const x = Number(v) / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const bad = [];
+      for (const el of document.querySelectorAll('.ns-settings-body input, .ns-settings-body select, .ns-settings-body a, #agent-app .ns-key-help a')) {
+        if (!el.offsetParent) continue;
+        const s = getComputedStyle(el);
+        let bg = s.backgroundColor, node = el;
+        while (/rgba\(0, 0, 0, 0\)|transparent/.test(bg) && node.parentElement) { node = node.parentElement; bg = getComputedStyle(node).backgroundColor; }
+        const [a, b] = [lum(s.color), lum(bg)].sort((x, y) => y - x);
+        const ratio = (a + 0.05) / (b + 0.05);
+        if (ratio < 4.5) bad.push([el.tagName + (el.name || el.className || ''), s.color, bg, Math.round(ratio * 100) / 100]);
+      }
+      return bad;
+    }""")
+    check("the dark theme keeps the AI settings readable", dim == [], dim)
+    page.context.close()
+
+    # A turn that fails has to say so on the page, because the transcript is folded away.
+    for case, status, want in (("a refused key", 401, "key"), ("a provider that is down", 503, "503")):
+        page = open_main(browser)
+        page.route("https://api.otari.ai/**", lambda route: route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*"})
+                   if route.request.method == "OPTIONS" else
+                   route.fulfill(status=status, headers={"access-control-allow-origin": "*", "content-type": "application/json"},
+                                 body=json.dumps({"error": {"message": "no good"}})))
+        unfold(page)
+        page.fill("#ns-key", "test-key-not-real")
+        page.click("#ns-apply")
+        page.wait_for_function("document.querySelector('#assistant-status').textContent.includes('connected')", timeout=15000)
+        page.click('[data-tab="say"]')
+        page.click("#useex")
+        page.click("#send")
+        page.wait_for_selector("#note .note", timeout=30000)
+        note = page.inner_text("#note")
+        check(f"{case} is said on the page", "did not go through" in note and want in note.lower(), note)
+        page.context.close()
+
+    # A model that answers with a question instead of filling the choices leaves the page quiet.
+    page = open_main(browser)
+    scripted(page, lambda body, _n: "Which year did you sign that one?", [])
+    say(page, "Can I take two of these?")
+    page.click('[data-tab="say"]')
+    page.wait_for_function("document.querySelector('#say').textContent.includes('without filling the choices')", timeout=30000)
+    check("a question back from the assistant is shown next to the box", "Which year did you sign" in page.inner_text("#say"), page.inner_text("#say"))
+    check("no page errors in the failure paths", page.errors == [], page.errors)
+    page.context.close()
     browser.close()
 
 if os.environ.get("SAVE_REQUESTS"):

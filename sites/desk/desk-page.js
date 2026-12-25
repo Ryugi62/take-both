@@ -14,7 +14,9 @@ const THEME = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true
 const HEAD = {
   past_no: ["no", "Shut out if you ever had"], past_if: ["depends", "Depends if you had"], past_yes: ["yes", "Fine after"],
   other_year: ["yes", "Other programme years"], year_no: ["no", "Never in the same year as"],
-  year_all: ["ask", "Other funding in the same year"], year_yes: ["yes", "Allowed in the same year"], cap: ["depends", "Limit on earlier agreements"],
+  year_all: ["ask", "Other funding in the same year"],
+  year_scope: ["no", "Never in the same year as the programmes on its own list"],
+  year_listed_only: ["yes", "Anything not on its list may run at the same time"], year_yes: ["yes", "Allowed in the same year"], cap: ["depends", "Limit on earlier agreements"],
 };
 const WORD = { no: "No", depends: "Depends", yes: "Yes", ask: "Ask them" };
 
@@ -23,8 +25,9 @@ const rule = (r) => {
   const named = Object.entries(r.on || {});
   return `<li class="rule" data-a="${answer}">${glyph(answer)}<div><h4><span class="sr">${WORD[answer]}. </span>${head}</h4>`
     + (named.length ? `<ul class="names">${named.map(([id, line]) => `<li><b>${esc(NAMES[id] || id)}</b> <span lang="ko">${esc(line)}</span></li>`).join("")}</ul>` : "")
+    + (r.scope ? `<p class="cond">Reaches ${esc(r.scope)}.</p>` : "")
     + (r.cond ? `<p class="cond">${esc(r.cond)}</p>` : "")
-    + `</div><div><blockquote lang="ko"><mark>${esc(r.ko)}</mark></blockquote><p class="en">${esc(r.en)}</p><p class="pg">Page ${r.page}${r.listPage ? `, list on page ${r.listPage}` : ""}</p></div></li>`;
+    + `</div><div><blockquote lang="ko"><mark>${esc(r.ko)}</mark></blockquote><p class="en">${esc(r.en)}</p><p class="pg">Page ${r.paper || r.page}${r.listPage ? `, list on page ${r.paperList || r.listPage}` : ""}</p></div></li>`;
 };
 const block = (title, rules) => (rules.length ? `<h3>${title}</h3><ul>${rules.map(rule).join("")}</ul>` : "");
 

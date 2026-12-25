@@ -100,3 +100,24 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+
+/* The runtime's own text fields take no colours of their own, so in the dark theme the
+   page's light ink sat on the browser's white field and the desk names were unreadable. */
+#agent-app input[type="text"],
+#agent-app input[type="password"],
+#agent-app input:not([type]),
+#agent-app textarea,
+#agent-app select { background: var(--bg); color: var(--ink); }
+/* The fixed blue is there for white text to sit on it, and several of the runtime's buttons
+   do exactly that, so it stays. Only as link text on black is it too dim: those links take
+   the lighter blue this page uses for Ask them in the dark theme. */
+:root[data-theme="dark"] #agent-app .ns-key-help > a,
+:root[data-theme="dark"] #agent-app .ns-key-providers a,
+:root[data-theme="dark"] #agent-app .ns-openrouter-key a,
+:root[data-theme="dark"] #agent-app .ns-otari-key a { color: #86a8ff; border-color: #86a8ff; }
+/* The agent cards and the dots carry their own white background, so in the dark theme the
+   desk names were white on white. The panel they sit in is this site's, so they take its ink. */
+:root[data-theme="dark"] #agent-app .ns-anode { background: var(--panel); }
+:root[data-theme="dark"] #agent-app .ns-anode .ns-adot { background: var(--edge); }
+/* The runtime's hint is a fixed amber that is too dim on black and on the pale key panel. */
+#agent-app .ns-hint { color: var(--ink); }

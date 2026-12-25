@@ -9,8 +9,15 @@
 //   other_year the notice's default for programmes of another programme year
 //   year_no    the notice names `on` as not allowed in the same programme year
 //   year_all   the notice bars same-year central-government startup funding in general, without naming it
+//   year_scope the notice's general same-year exclusion reaches only the programmes in `scope`, so it bars
+//              neither this programme nor any other one here. Not a ban and not a permission.
+//   year_listed_only the notice says a programme that is not on its own list may be run at the same time,
+//              so for anything it does not name it is a permission. `scope` says where the list is.
 //   year_yes   the notice says same-year funding is allowed
 //   cap        at most `max` earlier agreements out of `on`
+//
+// `page` and `listPage` count the notice's own file. Where the number printed on the paper is a
+// different one, `paper` and `paperList` carry it, because that is the number a reader looks for.
 
 const KISED_YEAR = "2026년 중소벤처기업부 및 타 중앙정부·공공기관의 ‘창업사업화 지원사업*’에 선정되어 사업을 수행 중인 자(기업)";
 const KISED_YEAR_EN = "Anyone selected for, and now running, a 2026 startup commercialisation programme of the Ministry of SMEs or another central government body is excluded.";
@@ -114,7 +121,9 @@ export const PROGRAMMES = [
     notice: n("176102", "2026-62", "2026-01-30", "2026년도 창업성공패키지(글로벌창업사관학교) 입교기업 모집공고"),
     rules: [
       { kind: "year_no", page: 11, ko: "‘청년창업사관학교’와 ‘글로벌창업사관학교’ 및 ‘딥테크창업사관학교’는 동시 신청이 가능하나 최종선정 및 협약체결은 택1 필수", en: "You may apply to the Youth, Global and Deep-Tech academies together, but can sign with only one.", on: { youth: "‘청년창업사관학교’와 ‘글로벌창업사관학교’" } },
-      { kind: "year_all", page: 21, ko: "중소벤처기업부 개별 창업지원 사업 공고에서 ‘글로벌창업사관학교’를 동시수행 불가한 사업으로 명시하는 경우, 해당 사업에 제시된 기준을 따름", en: "If another ministry notice names the Global Startup Academy as not allowed together, that notice's rule applies." },
+      { kind: "year_scope", page: 20, listPage: 21, ko: "2026년 중소벤처기업부 및 타 중앙정부·공공기관의 ‘글로벌 관련 지원사업*’에 선정되어 사업을 수행 중인 자(기업), [참고 5] 참고", en: "Anyone running a 2026 global-related support programme of the ministry or another central body is excluded.",
+        scope: "global-related programmes, the twelve listed on page 21",
+        cond: "If a ministry notice for one startup programme names the Global Startup Academy as not allowed together, that notice's rule applies (p. 21)." },
       { kind: "other_year", page: 11, ko: "기 선정된 창업지원사업과 새로 신청하는 창업지원사업간 사업연도가 상이할 경우, 사업 수행여부, 잔여 협약기간에 관계없이 신청가능", en: "If the two programmes are from different programme years, you may apply whatever the state of the earlier one.", cond: "Another clause (p. 20) excludes a project identical to one the ministry already funded." },
     ],
   },
@@ -141,8 +150,8 @@ export const PROGRAMMES = [
     notice: n("177438", "", "2026-04-20", "「2026년 글로벌 소상공인(K-소상공인) 육성 사업」 소상공인 모집 공고"),
     rules: [
       { kind: "past_yes", page: 1, ko: "신사업창업사관학교 졸업기업, 로컬크리에이터 육성 수혜업체, 강한 소상공인 선정기업,", en: "Having taken one of these programmes is itself one way to qualify.", on: { local: "로컬크리에이터 육성 수혜업체", strong: "강한 소상공인 선정기업" }, helps: "It is one of the ways to qualify." },
-      { kind: "year_no", page: 4, listPage: 8, ko: "중소벤처기업부 산하기관 또는 타부처 정부의 지원사업과 당해년도 동시에 수행 불가", en: "It cannot be run in the same year as support from ministry agencies or other ministries.", on: { local: "(舊 로컬크리에이터 육성, 강한 소상공인 지원사업)", strong: "강한 소상공인 육성지원" } },
-      { kind: "year_all", page: 4, ko: "중소벤처기업부 산하기관 또는 타부처 정부의 지원사업과 당해년도 동시에 수행 불가", en: "It cannot be run in the same year as support from ministry agencies or other ministries." },
+      { kind: "year_no", page: 4, paper: 7, listPage: 8, paperList: 15, ko: "중소벤처기업부 산하기관 또는 타부처 정부의 지원사업과 당해년도 동시에 수행 불가", en: "It cannot be run in the same year as support from ministry agencies or other ministries.", on: { local: "(舊 로컬크리에이터 육성, 강한 소상공인 지원사업)", strong: "강한 소상공인 육성지원" } },
+      { kind: "year_all", page: 4, paper: 7, ko: "중소벤처기업부 산하기관 또는 타부처 정부의 지원사업과 당해년도 동시에 수행 불가", en: "It cannot be run in the same year as support from ministry agencies or other ministries." },
     ],
   },
   {
@@ -154,7 +163,8 @@ export const PROGRAMMES = [
       { kind: "year_no", page: 12, listPage: 16, ko: "투자연계형창업패키지는’26년중소벤처기업부및타중앙정부, 공공기관의창업사업화지원사업과동시수행(협약체결) 불가", en: "It cannot be run together with another 2026 central-government startup commercialisation programme.", on: {
         pre: "예비창업패키지", early: "초기창업패키지(일반형)", scaleup: "창업도약패키지(일반형)", univ: "창업중심대학", restart: "재도전성공패키지", youth: "창업성공패키지(청년창업사관학교)" } },
       { kind: "year_no", page: 12, ko: "지역창업패키지는 타 창업사업화와 동시수행 가능하나, 투자연계형 창업패키지와 동시수행 불가", en: "The Regional Startup Package can run together with other startup programmes, but not with this one.", on: { region: "투자연계형 창업패키지와 동시수행 불가" } },
-      { kind: "year_all", page: 12, ko: "투자연계형창업패키지는’26년중소벤처기업부및타중앙정부, 공공기관의창업사업화지원사업과동시수행(협약체결) 불가", en: "It cannot be run together with another 2026 central-government startup commercialisation programme." },
+      { kind: "year_listed_only", page: 12, listPage: 16, ko: "동시수행이 불가한 중앙정부, 공공기관의 창업사업화 지원사업은 ｢참고1. 2026년 동시수행 불가 창업지원사업 목록｣에서 확인(목록에 포함되지 않은 사업은 동시수행 가능)", en: "The programmes that cannot be run together are the ones on the list; a programme that is not on the list can be run together.",
+        scope: "the thirty-six programmes listed on page 16" },
       { kind: "other_year", page: 6, ko: "현재 수행 중인 창업지원사업의 연도가 2026년이 아닌 경우 사업 선정·수행 여부, 잔여 협약기간에 관계 없이 신청·선정 가능", en: "If the programme you are running is not a 2026 one, you may apply whatever time is left on it." },
     ],
   },

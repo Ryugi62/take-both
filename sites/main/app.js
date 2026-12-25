@@ -5,6 +5,15 @@ import { Collector } from "./collector.js";
 import { render } from "./view.js";
 
 export const MAX_WANT = 6;
+// Saving an AI key reloads the page, and so does a plain refresh. What was ticked is kept for
+// the session, or the visitor comes back to an empty page and has to answer everything again.
+const KEPT = "take-both-picks";
+const keep = (held, want) => {
+  try { sessionStorage.setItem(KEPT, JSON.stringify({ held, want })); } catch { /* a private window can refuse */ }
+};
+const kept = () => {
+  try { return JSON.parse(sessionStorage.getItem(KEPT) || "{}"); } catch { return {}; }
+};
 
 export class App {
   static held = [];
@@ -30,6 +39,7 @@ export class App {
     if (wanted.length > MAX_WANT) return { ok: false, reason: `Pick at most ${MAX_WANT} programmes you want.` };
     App.held = known(held);
     App.want = wanted;
+    keep(App.held, App.want);
     App.draw();
     return { ok: true };
   }
@@ -103,4 +113,8 @@ export class App {
   }
 }
 
-if (typeof document !== "undefined") App.draw();
+if (typeof document !== "undefined") {
+  const back = kept();
+  if (back.held?.length || back.want?.length) App.choose({ held: back.held || [], want: back.want || [] });
+  App.draw();
+}

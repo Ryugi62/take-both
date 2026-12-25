@@ -102,7 +102,7 @@
    "global",
    "invest"
   ],
-  "gold": "ask",
+  "gold": "silent",
   "oneSided": false,
   "lang": "en",
   "text": "Do Global Startup Academy and Investment-Linked Package go together in one programme year?"
@@ -210,7 +210,7 @@
    "global",
    "local"
   ],
-  "gold": "ask",
+  "gold": "silent",
   "oneSided": false,
   "lang": "en",
   "text": "Would the Global Startup Academy and the Local Business Growth cancel each other out if I sign both agreements this year?"
@@ -510,7 +510,7 @@
    "global",
    "region"
   ],
-  "gold": "ask",
+  "gold": "silent",
   "oneSided": false,
   "lang": "ko",
   "text": "글로벌창업사관학교하고 지역창업패키지 둘 다 붙었어요. 하나 포기해야 하나요?"
@@ -1050,7 +1050,7 @@
    "strong",
    "global"
   ],
-  "gold": "ask",
+  "gold": "silent",
   "oneSided": false,
   "lang": "en",
   "text": "Do Strong Small Business and Global Startup Academy go together in one programme year?"

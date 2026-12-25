@@ -3,7 +3,7 @@
 
 const receipt = (from, about, rule) => ({
   from, about, kind: rule.kind, ko: rule.ko, en: rule.en, page: rule.page,
-  line: rule.on?.[about], listPage: rule.listPage, cond: rule.cond, helps: rule.helps,
+  line: rule.on?.[about], listPage: rule.listPage, paper: rule.paper, paperList: rule.paperList, cond: rule.cond, helps: rule.helps, scope: rule.scope,
 });
 const named = (programme, kind, other) => (programme?.rules || []).find((r) => r.kind === kind && r.on?.[other]);
 const general = (programme, kind) => (programme?.rules || []).find((r) => r.kind === kind);
@@ -21,14 +21,20 @@ export function sameYear(a, b, rules) {
     };
   }
   if (missing.length) return { answer: "unchecked", missing, receipts: [], silent: [] };
+  // A notice can say four things about same-year funding it never names: nothing, a general bar,
+  // a bar that reaches only its own closed list, or a permission for anything off that list.
   const said = sides.map(([me, other]) => {
-    const r = general(rules[me], "year_yes") || general(rules[me], "year_all");
+    const r = general(rules[me], "year_yes") || general(rules[me], "year_listed_only")
+      || general(rules[me], "year_all") || general(rules[me], "year_scope");
     return r ? receipt(me, other, r) : null;
   });
   const receipts = said.filter(Boolean);
+  const allows = (r) => r.kind === "year_yes" || r.kind === "year_listed_only";
   let answer = "silent";
   if (receipts.some((r) => r.kind === "year_all")) answer = "ask";
-  else if (receipts.length === 2) answer = "yes";
+  else if (receipts.length === 2 && receipts.every(allows)) answer = "yes";
+  // A notice whose exclusion reaches only its own list, and a notice that permits everything off its
+  // list, have both said something: neither is a side that stayed silent.
   return { answer, missing, receipts, silent: sides.map(([me]) => me).filter((_, i) => !said[i]) };
 }
 

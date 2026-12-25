@@ -22,6 +22,20 @@ export function notCheckedText(ids, book) {
   return `${said.join(" ")} That is not a yes.`;
 }
 
+/**
+ * How far the other notice's own same-year exclusion reaches, when it never names this programme.
+ * A general bar, a bar that covers only a closed list, and a permission for anything off that list
+ * are three different things, and saying "it bars other funding in general" for the last two is wrong.
+ */
+function reach(other, me, book) {
+  const rules = book.rules[other]?.rules || [];
+  const found = rules.find((r) => ["year_all", "year_scope", "year_listed_only"].includes(r.kind));
+  if (!found) return "";
+  if (found.kind === "year_all") return "; there is only a general line about other startup funding";
+  if (found.kind === "year_listed_only") return `, and its list of what it bars (${found.scope}) does not either`;
+  return `, and its general exclusion reaches only ${found.scope}`;
+}
+
 /** One or two sentences for a same-year pair. `book` gives name(id), desk(id) and rules[id]. */
 export function sameYearText(a, b, result, book) {
   const both = `${book.name(a)} and ${book.name(b)}`;
@@ -31,15 +45,24 @@ export function sameYearText(a, b, result, book) {
     const [me] = says;
     const other = me === a ? b : a;
     if (result.missing.includes(other)) return `Not in the same year. The ${book.name(me)} notice names ${book.name(other)}. The other notice was not checked.`;
-    const broad = (book.rules[other]?.rules || []).some((r) => r.kind === "year_all");
-    return `Not in the same year. Only the ${book.name(me)} notice names the other one. The exclusions in the ${book.name(other)} notice never name ${book.name(me)}${broad ? "; there is only a general line about other startup funding" : ""}.`;
+    return `Not in the same year. Only the ${book.name(me)} notice names the other one. The exclusions in the ${book.name(other)} notice never name ${book.name(me)}${reach(other, me, book)}.`;
   }
   if (result.answer === "yes") return "Both notices allow same-year funding.";
   if (result.answer === "ask") {
     const from = result.receipts.filter((r) => r.kind === "year_all").map((r) => book.name(r.from));
-    return `Neither notice names the other, but the ${list(from)} notice${from.length > 1 ? "s bar" : " bars"} other startup funding in general. Only the agency can say.`;
+    // A notice that allows it outright is half the answer, so it is said here and not only in the receipts.
+    const permit = result.receipts.filter((r) => r.kind === "year_yes" || r.kind === "year_listed_only").map((r) => book.name(r.from));
+    return `Neither notice names the other, but the ${list(from)} notice${from.length > 1 ? "s bar" : " bars"} other startup funding in general.`
+      + `${permit.length ? ` The ${list(permit)} notice allows it.` : ""} Only the agency can say.`;
   }
-  if (result.answer === "silent") return `Neither ban nor permission is written for ${both}. That is not a yes.`;
+  if (result.answer === "silent") {
+    const permit = result.receipts.filter((r) => r.kind === "year_yes" || r.kind === "year_listed_only").map((r) => book.name(r.from));
+    if (permit.length) {
+      const quiet = [a, b].map(book.name).filter((nm) => !permit.includes(nm));
+      return `The ${list(permit)} notice allows it. The ${list(quiet)} notice writes neither ban nor permission. That is not a yes.`;
+    }
+    return `Neither ban nor permission is written for ${both}. That is not a yes.`;
+  }
   return notCheckedText(result.missing, book);
 }
 

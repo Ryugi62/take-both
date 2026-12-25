@@ -7,7 +7,10 @@ export async function mount({ greeting, prepare = () => {} }) {
     const { engine } = await boot("#agent-app", { originUrl: siteBase, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href });
     prepare(engine);
     const needsKey = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
-    status.textContent = needsKey ? "The assistant needs your AI provider key. Add it in AI model settings below." : "Assistant connected to this page.";
+    // Picking from the list needs no key at all, so a missing key is not something missing from the page.
+    status.textContent = needsKey
+      ? "Saying it in your own words needs your own AI key, which goes in AI model settings below. Picking from the list works without one."
+      : "Assistant connected to this page.";
     if (!needsKey) document.querySelector("#ns-msgs .ns-msg.bot").textContent = greeting;
     return engine;
   } catch (error) {

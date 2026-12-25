@@ -72,6 +72,9 @@ h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.02em; font-weight: 75
 .tick input:checked { background: var(--ink) var(--tick) center/16px no-repeat; border-color: var(--ink); }
 :root { --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8'/%3E%3C/svg%3E"); }
 :root[data-theme="dark"] { --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8'/%3E%3C/svg%3E"); }
+/* A tab panel is laid out with grid, and grid beats the hidden attribute, so the panel the
+   visitor switched away from stayed on the page under the list. */
+[hidden] { display: none !important; }
 .note { border-left: 4px solid var(--no); padding: 8px 12px; background: var(--panel); font-size: 14px; margin-top: 12px; }
 
 /* say it */

@@ -21,7 +21,14 @@ for (const p of PROGRAMMES) {
     const on = (page, ko) => (pg[page] || "").includes(squash(ko));
     const where = (ko) => Object.keys(pg).filter((k) => pg[k].includes(squash(ko)));
     const bad = [];
+    // Where a rule carries the number printed on the paper, it has to be the one on that page.
+    const header = (page) => (readFileSync(`${DIR}/${p.notice.sn}.txt`, "utf8").split(`###p${page}\n`)[1] || "").slice(0, 40).match(/-\s*(\d+)\s*-/);
     for (const r of p.rules) {
+      for (const [num, page] of [[r.paper, r.page], [r.paperList, r.listPage]]) {
+        if (num === undefined) continue;
+        const printed = header(page);
+        if (!printed || Number(printed[1]) !== num) bad.push(["paper", `file p${page}`, `says ${num}`, "printed", printed ? printed[1] : "none"]);
+      }
       if (!on(r.page, r.ko)) bad.push([r.kind, `p${r.page}`, r.ko.slice(0, 40), "found on", where(r.ko).join()]);
       for (const [id, line] of Object.entries(r.on || {})) {
         const at = r.listPage || r.page;

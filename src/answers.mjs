@@ -2,7 +2,7 @@
 import { inOrder, plan, sameYear } from "./verdict.mjs";
 import { LABEL, askLine, inOrderText, notCheckedText, planText, sameYearText } from "./words.mjs";
 
-const KINDS = ["past_no", "past_if", "past_yes", "other_year", "year_no", "year_all", "year_yes", "cap"];
+const KINDS = ["past_no", "past_if", "past_yes", "other_year", "year_no", "year_all", "year_scope", "year_listed_only", "year_yes", "cap"];
 const SOURCE = "https://www.k-startup.go.kr/";
 const text = (v, max = 1200) => typeof v === "string" && v.length > 0 && v.length <= max;
 const optional = (v) => v === undefined || text(v);
@@ -23,7 +23,9 @@ export function readReply(reply, deskId, asked, catalogue) {
     for (const r of p.rules) {
       const on = r.on === undefined ? {} : r.on;
       const fine = KINDS.includes(r.kind) && text(r.ko) && text(r.en) && pageNo(r.page) && (r.listPage === undefined || pageNo(r.listPage))
-        && optional(r.cond) && optional(r.helps) && on && typeof on === "object" && Object.values(on).every((v) => text(v))
+        && (r.paper === undefined || pageNo(r.paper)) && (r.paperList === undefined || pageNo(r.paperList))
+        && optional(r.cond) && optional(r.helps) && optional(r.scope)
+        && (!["year_scope", "year_listed_only"].includes(r.kind) || text(r.scope)) && on && typeof on === "object" && Object.values(on).every((v) => text(v))
         && (r.kind !== "cap" || Number.isInteger(r.max));
       if (!fine) throw new Error(`Malformed clause for ${p.id}.`);
     }

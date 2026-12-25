@@ -56,3 +56,19 @@ test("plan with no full order keeps the largest set that works and names what it
   const r = plan([], ["a", "b"], { a, b });
   assert.equal(r.workable, 0); assert.equal(r.best.order.length, 1); assert.equal(r.dropped.length, 1);
 });
+
+test("same year: an exclusion that reaches only its own list is neither a ban nor a yes", () => {
+  const a = { id: "a", rules: [{ kind: "year_scope", ko: "k", en: "e", page: 1, scope: "global programmes only" }] };
+  const b = { id: "b", rules: [] };
+  const v = sameYear("a", "b", { a, b });
+  assert.equal(v.answer, "silent");
+  assert.deepEqual(v.receipts.map((r) => r.kind), ["year_scope"]);
+});
+test("same year: a notice that permits anything off its list is a permission, and needs the other side too", () => {
+  const off = { kind: "year_listed_only", ko: "k", en: "e", page: 1, scope: "the list on page 16" };
+  const a = { id: "a", rules: [off] };
+  assert.equal(sameYear("a", "b", { a, b: { id: "b", rules: [] } }).answer, "silent");
+  assert.equal(sameYear("a", "b", { a, b: { id: "b", rules: [off] } }).answer, "yes");
+  assert.equal(sameYear("a", "b", { a, b: { id: "b", rules: [{ kind: "year_all", ko: "k", en: "e", page: 1 }] } }).answer, "ask");
+  assert.equal(sameYear("a", "b", { a, b: { id: "b", rules: [{ kind: "year_no", on: { a: "A" }, ko: "k", en: "e", page: 1 }] } }).answer, "no");
+});
