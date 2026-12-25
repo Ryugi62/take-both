@@ -49,7 +49,7 @@ h1 { font-size: 44px; line-height: 1.08; letter-spacing: -.035em; font-weight: 8
 /* two halves: choose on the left, answers on the right */
 .halves { display: grid; grid-template-columns: 472px minmax(0,1fr); gap: 40px; align-items: start; border-top: 1.5px solid var(--ink); }
 /* Taller than the window: it scrolls with the page, then rests on its last row. app sets --stick = min(0, window - own height). */
-.choose { position: sticky; top: var(--stick,0px); padding: 20px 0 24px; }
+.choose { position: sticky; top: var(--stick,0px); padding: 20px 0 96px; }
 .result { position: sticky; top: var(--stick,0px); padding: 20px 0 96px; min-width: 0; }
 h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.02em; font-weight: 750; }
 
@@ -75,7 +75,10 @@ h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.02em; font-weight: 75
 /* A tab panel is laid out with grid, and grid beats the hidden attribute, so the panel the
    visitor switched away from stayed on the page under the list. */
 [hidden] { display: none !important; }
-.note { border-left: 4px solid var(--no); padding: 8px 12px; background: var(--panel); font-size: 14px; margin-top: 12px; }
+/* Seventh pick: a line under the pressed row. Black bar (white in dark) because colour is kept for answers. */
+.row-note { margin: 0; scroll-margin-bottom: 88px; border-bottom: 1px solid var(--line); line-height: 1.45; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.note { border-left: 4px solid var(--ink); padding: 8px 12px; background: var(--panel); font-size: 14px; margin-top: 12px; }
 
 /* say it */
 .say { padding-top: 16px; display: grid; gap: 12px; }
@@ -193,7 +196,7 @@ mark { background: var(--mark); color: var(--mark-ink); padding: 3px 4px; -webki
 .rule .en { font-size: 14px; margin-top: 8px; } .rule .pg { font-size: 13px; color: var(--soft); margin-top: 6px; font-weight: 600; }
 .askdesk { border-top: 1.5px solid var(--ink); padding-top: 24px; max-width: 640px; }
 
-@media (max-width: 1080px) { .halves { grid-template-columns: 1fr; gap: 0; } .choose { position: static; } .result { position: static; border-top: 1.5px solid var(--ink); } }
+@media (max-width: 1080px) { .halves { grid-template-columns: 1fr; gap: 0; } .choose { position: static; padding-bottom: 24px; } .result { position: static; border-top: 1.5px solid var(--ink); } }
 @media (max-width: 760px) {
   .wrap { padding: 0 16px; } .top { height: 56px; }
   .hero { padding: 8px 0 20px; } h1 { font-size: 30px; } .hero p { font-size: 16px; margin-top: 8px; }

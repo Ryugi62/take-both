@@ -127,7 +127,16 @@ with sync_playwright() as p:
     check("the only working order is found", "1 of 6 orders works" in page.inner_text("#answers"), page.inner_text("#answers"))
     pick(page, want=["early", "scaleup", "univ"])
     page.click('input[data-list="want"][data-id="local"]')
-    check("a seventh wish is refused with a reason", "at most 6" in page.inner_text("#note") and not page.is_checked('input[data-list="want"][data-id="local"]'))
+    check("a seventh wish is refused with a reason", "up to 6" in page.inner_text("#limit") and not page.is_checked('input[data-list="want"][data-id="local"]'))
+    line = page.locator(".row-note")
+    pressed = page.locator('input[data-list="want"][data-id="local"]')
+    check("the refusal sits right under the pressed row", line.count() == 1 and "up to 6" in line.inner_text()
+          and page.evaluate("(i) => i.closest('.row').nextElementSibling.classList.contains('row-note')", pressed.element_handle()))
+    page.wait_for_timeout(500)
+    box = line.bounding_box(); vh = page.viewport_size["height"]
+    check("the refusal is on screen where the finger is", box and box["y"] >= 0 and box["y"] + box["height"] <= vh, box)
+    page.click('input[data-list="want"][data-id="univ"]')
+    check("the refusal goes once another box is pressed", page.locator(".row-note").count() == 0 and page.inner_text("#limit") == "")
     page.context.close()
 
     for lazy in (False, True):

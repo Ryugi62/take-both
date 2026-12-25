@@ -33,7 +33,8 @@ let engine = null;
 const KEPT = "take-both-words";
 // `trouble` is what went wrong in the visitor's own words, and `said` is a reply that came
 // back without filling the choices. Both belong on the page: the transcript is folded away.
-const view = { tab: sessionStorage.getItem(KEPT) ? "say" : "pick", words: sessionStorage.getItem(KEPT) || "", busy: false, letters: {}, writing: "", note: "", trouble: "", said: "" };
+const LIMIT_HINT = "Untick one of the 6 you picked, then tick this one.";
+const view = { tab: sessionStorage.getItem(KEPT) ? "say" : "pick", words: sessionStorage.getItem(KEPT) || "", busy: false, letters: {}, writing: "", note: "", limit: "", trouble: "", said: "" };
 
 /** The assistant's own chat is folded away, so this page's text box pushes the same engine. */
 function sendToChat(text) {
@@ -71,6 +72,15 @@ function drawLeft() {
   for (const input of document.querySelectorAll("#picker [data-list]")) input.checked = app[input.dataset.list].includes(input.dataset.id);
   // Both tabs show a failed turn: the Korean letter is asked for from the answers, which the
   // visitor can be reading with the list tab open.
+  // The seventh wish is refused where the finger is: the top of the list is off screen by then.
+  for (const line of document.querySelectorAll(".row-note")) line.remove();
+  const pressed = view.limit && document.querySelector(`#picker [data-list="want"][data-id="${view.limit}"]`)?.closest(".row");
+  if (pressed) {
+    pressed.insertAdjacentHTML("afterend", `<p class="note row-note" aria-hidden="true"><b>You can want up to 6.</b> ${esc(LIMIT_HINT)}</p>`);
+    const line = pressed.nextElementSibling;
+    if (line.getBoundingClientRect().bottom > innerHeight - 88) line.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  $("#limit").textContent = view.limit ? `You can want up to 6. ${LIMIT_HINT}` : "";
   $("#note").innerHTML = (view.note ? `<p class="note">${esc(view.note)}</p>` : "")
     + (view.trouble ? `<p class="note"><b>That did not go through.</b> ${esc(view.trouble)}</p>` : "");
   for (const tab of document.querySelectorAll("[role=tab]")) {
@@ -251,7 +261,9 @@ function choose(list, id, on) {
   const next = { held: [...app.held], want: [...app.want] };
   next[list] = on ? [...next[list], id] : next[list].filter((x) => x !== id);
   const set = app.choose(next);
-  view.note = set.ok ? "" : set.reason;
+  const tooMany = !set.ok && list === "want" && on && next.want.length > 6;
+  view.limit = tooMany ? id : "";
+  view.note = set.ok || tooMany ? "" : set.reason;
   // The card asks about a desk the visitor wanted. Once nothing on the page needs that desk,
   // the question is stale, and allowing it would contact a site for choices that are gone.
   if (pending) {
