@@ -58,7 +58,7 @@ def reading(model, q, pages, ids):
 
 def site(model, q, front, page):
     messages = [{"role": "system", "content": front["system"]}, {"role": "user", "content": q["text"]}]
-    chosen, asked, calls, final, error = {}, [], [], None, None
+    chosen, asked, calls, final, error, reminded = {}, [], [], None, None, False
     for _ in range(12):
         msg, _u = model(messages, front["tools"])
         if msg.get("error"): error = msg["error"]; break
@@ -72,7 +72,8 @@ def site(model, q, front, page):
             calls.append([name, args])
             if name == "website_set_choices":
                 chosen = {k: args.get(k) or [] for k in ("earlier", "this_year", "want")}
-                out = page(**chosen, asked=asked)["set"]
+                told = page(**chosen, asked=asked, words=q["text"], reminded=reminded)
+                out, reminded = told["set"], told["reminded"]
             elif name == "website_get_answers": out = page(**chosen, asked=asked)["get"]
             elif name.endswith("_desk"):
                 again = name in asked

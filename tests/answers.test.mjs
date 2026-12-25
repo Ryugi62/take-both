@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PROGRAMMES, SITES } from "../data/notices.mjs";
-import { answers, answerLines, desksFor, readReply, requestText } from "../src/answers.mjs";
+import { answers, answerLines, desksFor, namedIn, readReply, requestText } from "../src/answers.mjs";
 
 const all = Object.fromEntries(PROGRAMMES.map((p) => [p.id, { rules: p.rules, notice: p.notice }]));
 const only = (...ids) => Object.fromEntries(ids.map((id) => [id, all[id]]));
@@ -66,4 +66,10 @@ test("a desk can speak only for its own programmes, with a source, and malformed
   const noSource = structuredClone(reply); noSource.programmes[0].notice.url = "https://example.com";
   assert.throws(() => readReply(noSource, "semas", ["local"], PROGRAMMES), /source/);
   assert.throws(() => readReply({}, "semas", ["local"], PROGRAMMES));
+});
+
+test("programmes named in the visitor's words are found in English and Korean", () => {
+  assert.deepEqual(namedIn("I'm an alumnus of the startup university. Can I go for the Scale-Up Package?", PROGRAMMES), ["scaleup", "univ"]);
+  assert.deepEqual(namedIn("예비창업패키지 로컬기업 육성 동시에 가능?", PROGRAMMES), ["pre", "local"]);
+  assert.deepEqual(namedIn(undefined, PROGRAMMES), []);
 });

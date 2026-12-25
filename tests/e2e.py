@@ -158,6 +158,22 @@ with sync_playwright() as p:
         page.context.close()
 
     page = open_main(browser)
+
+    def steps(body, _n):
+        tools = [t["function"]["name"] for t in body.get("tools", [])]
+        done = len(tool_results(body))
+        if done == 1:
+            check("a dropped programme is pointed out to the model once", "also named Startup University" in tool_results(body)[0]["content"], tool_results(body)[0]["content"])
+        return [("website_set_choices", {"earlier": [], "this_year": [], "want": ["scaleup"]})] if done < 2 else "They do not conflict."
+
+    scripted(page, steps, [])
+    say(page, "I'm an alumnus of the Startup University. Can I go for the Scale-Up Package?")
+    page.wait_for_function("document.querySelector('#ns-msgs').textContent.includes('I read this as')", timeout=30000)
+    chat = page.inner_text("#ns-msgs")
+    check("a model that keeps dropping it cannot hide that from the visitor", "You also named Startup University" in chat and "do not conflict" not in chat, chat[-500:])
+    page.context.close()
+
+    page = open_main(browser)
     letter = "[이름]입니다. 두 사업을 같은 해에 협약해도 되는지 여쭙니다."
 
     def steps(body, _n):

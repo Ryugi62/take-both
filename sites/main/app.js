@@ -1,5 +1,5 @@
 // The page: two lists of choices, the desks to ask, and the answers. Works without an AI key.
-import { answers, answerLines, desksFor, replyText, requestText } from "./answers.mjs";
+import { answers, answerLines, desksFor, namedIn, replyText, requestText } from "./answers.mjs";
 import { CATALOGUE, DESKS } from "./catalogue.js";
 import { Collector } from "./collector.js";
 import { render } from "./view.js";
@@ -32,6 +32,9 @@ export class App {
     return { ok: true };
   }
 
+  /** Names the visitor wrote that are in none of the given choices. */
+  static unused(ids) { return namedIn(App.words, CATALOGUE).filter((id) => !ids.includes(id)).map((id) => CATALOGUE.find((c) => c.id === id).en); }
+
   /** Ask every desk that is still needed, one after another. */
   static async askDesks() {
     if (App.asking) return;
@@ -44,6 +47,11 @@ export class App {
 
   /** For the assistant: set the choices and say whom to ask. */
   static setChoices({ earlier = [], this_year = [], want = [] }) {
+    const dropped = App.unused([...earlier, ...this_year, ...want]);
+    if (dropped.length && !App.reminded) {
+      App.reminded = true;
+      return { ok: false, reason: `The visitor also named ${dropped.join(" and ")}. Call website_set_choices again with every programme they named, each in the list that fits.` };
+    }
     // Anything from this year is judged against the rest as a same-year pair, never as earlier funding.
     const now = [...this_year, ...want];
     const set = App.choose({ held: earlier.filter((id) => !this_year.includes(id)), want: now });
@@ -67,11 +75,13 @@ export class App {
     let letter = false;
     engine.trace.addEventListener("event", ({ detail }) => { if (detail.kind === "agent" && detail.agent === "agency_letter_writer") letter = true; });
     engine.runTurn = async (...args) => {
-      App.chosenThisTurn = letter = false;
+      App.chosenThisTurn = App.reminded = letter = false;
+      App.words = args[0];
       const result = await run(...args);
       if (!App.chosenThisTurn || !App.want.length) return result;
       await App.collector.finishAllowed(App.needed());
-      const said = replyText(App, App.result(), CATALOGUE, DESKS);
+      const unused = App.unused([...App.held, ...App.want]);
+      const said = (unused.length ? `You also named ${unused.join(" and ")}, but I did not use it. Tick it on the page if it matters.\n\n` : "") + replyText(App, App.result(), CATALOGUE, DESKS);
       result.text = letter ? `${said}\n\n${result.text}` : said;
       const last = engine.history.at(-1);
       if (last?.role === "assistant") last.content = result.text;

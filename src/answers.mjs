@@ -39,6 +39,12 @@ export function desksFor(want, catalogue) {
   return ids;
 }
 
+/** Programmes named in full in the visitor's own words. A small model sometimes drops one ("I'm an alumnus of ..."). */
+export function namedIn(words, catalogue) {
+  const said = String(words || "").toLowerCase();
+  return catalogue.filter((c) => said.includes(c.en.toLowerCase()) || said.includes(c.ko)).map((c) => c.id);
+}
+
 /** The exact text sent to a desk. It carries programme names only, never what the visitor already had. */
 export function requestText(ids, catalogue) {
   return `Exclusion rules for: ${ids.map((id) => catalogue.find((c) => c.id === id).en).join("; ")}`;
