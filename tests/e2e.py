@@ -85,7 +85,7 @@ with sync_playwright() as p:
     check("nothing is contacted before Allow", seen == [], seen[:3])
     page.click("#ask-desks")
     card = page.inner_text("#consents")
-    check("the card shows who and the exact text", "localhost:809" in card and "Exclusion rules for: Pre-Startup Package" in card, card)
+    check("the card shows who and the exact text", page.evaluate("new URL(document.querySelector('#desks [data-needed] a').href).host") in card and "Exclusion rules for: Pre-Startup Package" in card, card)
     check("still nothing contacted while the card waits", seen == [], seen[:3])
     page.click('#consents [data-d="allow"]')
     page.click('#consents [data-d="allow"]')
@@ -107,7 +107,7 @@ with sync_playwright() as p:
     check("declining both never becomes a yes", page.locator('[data-answer="unchecked"]').count() == 1 and "That is not a yes" in text, text)
     page.context.close()
 
-    page = open_main(browser, block="http://localhost:8093/**" if "localhost" in MAIN else "**/small_business_desk*")
+    page = open_main(browser, block="http://localhost:8093/**" if "localhost" in MAIN else "https://take-both-small-business.vercel.app/**")
     pick(page, want=["pre", "local"])
     answer(page, ["allow", "allow"])
     check("a desk that is down is shown as not checked", "Did not answer" in page.inner_text("#desks") and page.locator('[data-answer="unchecked"]').count() == 1, page.inner_text("#desks"))
