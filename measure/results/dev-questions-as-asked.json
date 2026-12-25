@@ -1,0 +1,1202 @@
+[
+ {
+  "n": 1,
+  "kind": "after",
+  "ids": [
+   "univ",
+   "strong"
+  ],
+  "gold": "silent",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "예전에 창업중심대학 받은 적 있으면 강한소상공인 성장지원는 못 받나요?"
+ },
+ {
+  "n": 2,
+  "kind": "same",
+  "ids": [
+   "univ",
+   "invest"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "ko",
+  "text": "창업중심대학 투자연계형 창업패키지 동시에 가능?"
+ },
+ {
+  "n": 3,
+  "kind": "after",
+  "ids": [
+   "global",
+   "pre"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "작년에 글로벌창업사관학교 끝냈는데 예비창업패키지 신청할 수 있어요?"
+ },
+ {
+  "n": 4,
+  "kind": "same",
+  "ids": [
+   "local",
+   "restart"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "en",
+  "text": "both Local Business Growth + Restart Package this year ok?"
+ },
+ {
+  "n": 5,
+  "kind": "same",
+  "ids": [
+   "early",
+   "pre"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Can I take the Early-Stage Package and the Pre-Startup Package in the same year?"
+ },
+ {
+  "n": 6,
+  "kind": "same",
+  "ids": [
+   "strong",
+   "global"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I got into the Strong Small Business for this year. Can I also sign the Global Startup Academy this year?"
+ },
+ {
+  "n": 7,
+  "kind": "after",
+  "ids": [
+   "strong",
+   "pre"
+  ],
+  "gold": "yes",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I finished the Strong Small Business last year. Can I take the Pre-Startup Package now?"
+ },
+ {
+  "n": 8,
+  "kind": "after",
+  "ids": [
+   "scaleup",
+   "kexport"
+  ],
+  "gold": "silent",
+  "oneSided": false,
+  "lang": "en",
+  "text": "We signed the Scale-Up Package two years ago and it is over. Is the K-Small Business Export still open to us?"
+ },
+ {
+  "n": 9,
+  "kind": "after",
+  "ids": [
+   "scaleup",
+   "youth"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "We signed the Scale-Up Package two years ago and it is over. Is the Youth Startup Academy still open to us?"
+ },
+ {
+  "n": 10,
+  "kind": "after",
+  "ids": [
+   "pre",
+   "univ"
+  ],
+  "gold": "yes",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Had Pre-Startup Package before, want Startup University next. Any problem?"
+ },
+ {
+  "n": 11,
+  "kind": "same",
+  "ids": [
+   "pre",
+   "local"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "ko",
+  "text": "예비창업패키지 로컬기업 육성 동시에 가능?"
+ },
+ {
+  "n": 12,
+  "kind": "same",
+  "ids": [
+   "univ",
+   "restart"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "창업중심대학 재도전성공패키지 동시에 가능?"
+ },
+ {
+  "n": 13,
+  "kind": "after",
+  "ids": [
+   "invest",
+   "scaleup"
+  ],
+  "gold": "yes",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "작년에 투자연계형 창업패키지 끝냈는데 창업도약패키지 신청할 수 있어요?"
+ },
+ {
+  "n": 14,
+  "kind": "same",
+  "ids": [
+   "strong",
+   "region"
+  ],
+  "gold": "silent",
+  "oneSided": false,
+  "lang": "en",
+  "text": "both Strong Small Business + Regional Startup Package this year ok?"
+ },
+ {
+  "n": 15,
+  "kind": "same",
+  "ids": [
+   "kexport",
+   "pre"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I got into the K-Small Business Export for this year. Can I also sign the Pre-Startup Package this year?"
+ },
+ {
+  "n": 16,
+  "kind": "after",
+  "ids": [
+   "strong",
+   "global"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "en",
+  "text": "We signed the Strong Small Business two years ago and it is over. Is the Global Startup Academy still open to us?"
+ },
+ {
+  "n": 17,
+  "kind": "same",
+  "ids": [
+   "youth",
+   "invest"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "en",
+  "text": "A friend told me nobody checks. Can one founder sign Youth Startup Academy and Investment-Linked Package this year?"
+ },
+ {
+  "n": 18,
+  "kind": "after",
+  "ids": [
+   "restart",
+   "global"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "en",
+  "text": "We signed the Restart Package two years ago and it is over. Is the Global Startup Academy still open to us?"
+ },
+ {
+  "n": 19,
+  "kind": "after",
+  "ids": [
+   "early",
+   "univ"
+  ],
+  "gold": "yes",
+  "oneSided": false,
+  "lang": "en",
+  "text": "If my company already received the Early-Stage Package in an earlier year, does that shut us out of the Startup University?"
+ },
+ {
+  "n": 20,
+  "kind": "after",
+  "ids": [
+   "univ",
+   "pre"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I finished the Startup University last year. Can I take the Pre-Startup Package now?"
+ },
+ {
+  "n": 21,
+  "kind": "after",
+  "ids": [
+   "global",
+   "early"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "작년에 글로벌창업사관학교 끝냈는데 초기창업패키지 신청할 수 있어요?"
+ },
+ {
+  "n": 22,
+  "kind": "same",
+  "ids": [
+   "kexport",
+   "global"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "글로벌 소상공인(K-소상공인) 육성 글로벌창업사관학교 동시에 가능?"
+ },
+ {
+  "n": 23,
+  "kind": "same",
+  "ids": [
+   "kexport",
+   "youth"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "올해 글로벌 소상공인(K-소상공인) 육성랑 청년창업사관학교 둘 다 받을 수 있나요?"
+ },
+ {
+  "n": 24,
+  "kind": "same",
+  "ids": [
+   "invest",
+   "kexport"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Is there any rule against doing K-Small Business Export while I do Investment-Linked Package in the same programme year?"
+ },
+ {
+  "n": 25,
+  "kind": "same",
+  "ids": [
+   "kexport",
+   "region"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "en",
+  "text": "both K-Small Business Export + Regional Startup Package this year ok?"
+ },
+ {
+  "n": 26,
+  "kind": "same",
+  "ids": [
+   "early",
+   "local"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "en",
+  "text": "My company wants both Early-Stage Package and Local Business Growth this year, is that allowed?"
+ },
+ {
+  "n": 27,
+  "kind": "after",
+  "ids": [
+   "region",
+   "early"
+  ],
+  "gold": "yes",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I finished the Regional Startup Package last year. Can I take the Early-Stage Package now?"
+ },
+ {
+  "n": 28,
+  "kind": "same",
+  "ids": [
+   "strong",
+   "youth"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "en",
+  "text": "My company wants both Strong Small Business and Youth Startup Academy this year, is that allowed?"
+ },
+ {
+  "n": 29,
+  "kind": "after",
+  "ids": [
+   "invest",
+   "youth"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "en",
+  "text": "We signed the Investment-Linked Package two years ago and it is over. Is the Youth Startup Academy still open to us?"
+ },
+ {
+  "n": 30,
+  "kind": "same",
+  "ids": [
+   "scaleup",
+   "pre"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I got into the Scale-Up Package for this year. Can I also sign the Pre-Startup Package this year?"
+ },
+ {
+  "n": 31,
+  "kind": "after",
+  "ids": [
+   "youth",
+   "pre"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "작년에 청년창업사관학교 끝냈는데 예비창업패키지 신청할 수 있어요?"
+ },
+ {
+  "n": 32,
+  "kind": "same",
+  "ids": [
+   "strong",
+   "pre"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "ko",
+  "text": "강한소상공인 성장지원 이번에 선정됐는데 예비창업패키지도 같은 해에 협약해도 되나요?"
+ },
+ {
+  "n": 33,
+  "kind": "after",
+  "ids": [
+   "restart",
+   "youth"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "예전에 재도전성공패키지 받은 적 있으면 청년창업사관학교는 못 받나요?"
+ },
+ {
+  "n": 34,
+  "kind": "same",
+  "ids": [
+   "early",
+   "restart"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "We are thinking of applying to Early-Stage Package and Restart Package together. Is it fine to run both this year?"
+ },
+ {
+  "n": 35,
+  "kind": "same",
+  "ids": [
+   "restart",
+   "youth"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "A friend told me nobody checks. Can one founder sign Restart Package and Youth Startup Academy this year?"
+ },
+ {
+  "n": 36,
+  "kind": "after",
+  "ids": [
+   "pre",
+   "global"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "en",
+  "text": "If my company already received the Pre-Startup Package in an earlier year, does that shut us out of the Global Startup Academy?"
+ },
+ {
+  "n": 37,
+  "kind": "after",
+  "ids": [
+   "youth",
+   "early"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Had Youth Startup Academy before, want Early-Stage Package next. Any problem?"
+ },
+ {
+  "n": 38,
+  "kind": "same",
+  "ids": [
+   "region",
+   "pre"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "en",
+  "text": "both Regional Startup Package + Pre-Startup Package this year ok?"
+ },
+ {
+  "n": 39,
+  "kind": "after",
+  "ids": [
+   "restart",
+   "scaleup"
+  ],
+  "gold": "yes",
+  "oneSided": false,
+  "lang": "en",
+  "text": "If my company already received the Restart Package in an earlier year, does that shut us out of the Scale-Up Package?"
+ },
+ {
+  "n": 40,
+  "kind": "after",
+  "ids": [
+   "kexport",
+   "youth"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "en",
+  "text": "If my company already received the K-Small Business Export in an earlier year, does that shut us out of the Youth Startup Academy?"
+ },
+ {
+  "n": 41,
+  "kind": "same",
+  "ids": [
+   "pre",
+   "invest"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "예비창업패키지 투자연계형 창업패키지 동시에 가능?"
+ },
+ {
+  "n": 42,
+  "kind": "after",
+  "ids": [
+   "early",
+   "youth"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "작년에 초기창업패키지 끝냈는데 청년창업사관학교 신청할 수 있어요?"
+ },
+ {
+  "n": 43,
+  "kind": "after",
+  "ids": [
+   "early",
+   "local"
+  ],
+  "gold": "silent",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "작년에 초기창업패키지 끝냈는데 로컬기업 육성 신청할 수 있어요?"
+ },
+ {
+  "n": 44,
+  "kind": "same",
+  "ids": [
+   "univ",
+   "pre"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I got into the Startup University for this year. Can I also sign the Pre-Startup Package this year?"
+ },
+ {
+  "n": 45,
+  "kind": "same",
+  "ids": [
+   "youth",
+   "pre"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "My company wants both Youth Startup Academy and Pre-Startup Package this year, is that allowed?"
+ },
+ {
+  "n": 46,
+  "kind": "after",
+  "ids": [
+   "invest",
+   "pre"
+  ],
+  "gold": "yes",
+  "oneSided": false,
+  "lang": "en",
+  "text": "We signed the Investment-Linked Package two years ago and it is over. Is the Pre-Startup Package still open to us?"
+ },
+ {
+  "n": 47,
+  "kind": "same",
+  "ids": [
+   "youth",
+   "scaleup"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Can I take the Youth Startup Academy and the Scale-Up Package in the same year?"
+ },
+ {
+  "n": 48,
+  "kind": "same",
+  "ids": [
+   "early",
+   "global"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "en",
+  "text": "A friend told me nobody checks. Can one founder sign Early-Stage Package and Global Startup Academy this year?"
+ },
+ {
+  "n": 49,
+  "kind": "same",
+  "ids": [
+   "global",
+   "univ"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "en",
+  "text": "My company wants both Global Startup Academy and Startup University this year, is that allowed?"
+ },
+ {
+  "n": 50,
+  "kind": "after",
+  "ids": [
+   "global",
+   "univ"
+  ],
+  "gold": "yes",
+  "oneSided": false,
+  "lang": "en",
+  "text": "We signed the Global Startup Academy two years ago and it is over. Is the Startup University still open to us?"
+ },
+ {
+  "n": 51,
+  "kind": "same",
+  "ids": [
+   "strong",
+   "early"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "ko",
+  "text": "강한소상공인 성장지원 이번에 선정됐는데 초기창업패키지도 같은 해에 협약해도 되나요?"
+ },
+ {
+  "n": 52,
+  "kind": "same",
+  "ids": [
+   "early",
+   "region"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "초기창업패키지 지역창업패키지 동시에 가능?"
+ },
+ {
+  "n": 53,
+  "kind": "same",
+  "ids": [
+   "restart",
+   "region"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "재도전성공패키지 이번에 선정됐는데 지역창업패키지도 같은 해에 협약해도 되나요?"
+ },
+ {
+  "n": 54,
+  "kind": "same",
+  "ids": [
+   "early",
+   "invest"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Is there any rule against doing Investment-Linked Package while I do Early-Stage Package in the same programme year?"
+ },
+ {
+  "n": 55,
+  "kind": "after",
+  "ids": [
+   "scaleup",
+   "pre"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "We signed the Scale-Up Package two years ago and it is over. Is the Pre-Startup Package still open to us?"
+ },
+ {
+  "n": 56,
+  "kind": "same",
+  "ids": [
+   "global",
+   "local"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Is there any rule against doing Local Business Growth while I do Global Startup Academy in the same programme year?"
+ },
+ {
+  "n": 57,
+  "kind": "after",
+  "ids": [
+   "local",
+   "youth"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Next I'd like to do the Youth Startup Academy. I did the Local Business Growth in 2024."
+ },
+ {
+  "n": 58,
+  "kind": "after",
+  "ids": [
+   "invest",
+   "strong"
+  ],
+  "gold": "silent",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Had Investment-Linked Package before, want Strong Small Business next. Any problem?"
+ },
+ {
+  "n": 59,
+  "kind": "same",
+  "ids": [
+   "univ",
+   "scaleup"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "We are thinking of applying to Startup University and Scale-Up Package together. Is it fine to run both this year?"
+ },
+ {
+  "n": 60,
+  "kind": "same",
+  "ids": [
+   "strong",
+   "restart"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "en",
+  "text": "I got into the Strong Small Business for this year. Can I also sign the Restart Package this year?"
+ },
+ {
+  "n": 61,
+  "kind": "after",
+  "ids": [
+   "youth",
+   "global"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "예전에 청년창업사관학교 받은 적 있으면 글로벌창업사관학교는 못 받나요?"
+ },
+ {
+  "n": 62,
+  "kind": "same",
+  "ids": [
+   "region",
+   "local"
+  ],
+  "gold": "silent",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "지역창업패키지 로컬기업 육성 동시에 가능?"
+ },
+ {
+  "n": 63,
+  "kind": "same",
+  "ids": [
+   "region",
+   "global"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "올해 지역창업패키지랑 글로벌창업사관학교 둘 다 받을 수 있나요?"
+ },
+ {
+  "n": 64,
+  "kind": "same",
+  "ids": [
+   "strong",
+   "invest"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "en",
+  "text": "My company wants both Strong Small Business and Investment-Linked Package this year, is that allowed?"
+ },
+ {
+  "n": 65,
+  "kind": "same",
+  "ids": [
+   "local",
+   "scaleup"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "en",
+  "text": "My company wants both Local Business Growth and Scale-Up Package this year, is that allowed?"
+ },
+ {
+  "n": 66,
+  "kind": "same",
+  "ids": [
+   "global",
+   "youth"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "both Global Startup Academy + Youth Startup Academy this year ok?"
+ },
+ {
+  "n": 67,
+  "kind": "same",
+  "ids": [
+   "pre",
+   "global"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "en",
+  "text": "Is there any rule against doing Global Startup Academy while I do Pre-Startup Package in the same programme year?"
+ },
+ {
+  "n": 68,
+  "kind": "same",
+  "ids": [
+   "invest",
+   "restart"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "both Investment-Linked Package + Restart Package this year ok?"
+ },
+ {
+  "n": 69,
+  "kind": "after",
+  "ids": [
+   "univ",
+   "early"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "en",
+  "text": "We signed the Startup University two years ago and it is over. Is the Early-Stage Package still open to us?"
+ },
+ {
+  "n": 70,
+  "kind": "after",
+  "ids": [
+   "youth",
+   "strong"
+  ],
+  "gold": "silent",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Next I'd like to do the Strong Small Business. I did the Youth Startup Academy in 2024."
+ },
+ {
+  "n": 71,
+  "kind": "same",
+  "ids": [
+   "restart",
+   "pre"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "재도전성공패키지 예비창업패키지 동시에 가능?"
+ },
+ {
+  "n": 72,
+  "kind": "after",
+  "ids": [
+   "univ",
+   "youth"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "작년에 창업중심대학 끝냈는데 청년창업사관학교 신청할 수 있어요?"
+ },
+ {
+  "n": 73,
+  "kind": "after",
+  "ids": [
+   "restart",
+   "pre"
+  ],
+  "gold": "yes",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "예전에 재도전성공패키지 받은 적 있으면 예비창업패키지는 못 받나요?"
+ },
+ {
+  "n": 74,
+  "kind": "after",
+  "ids": [
+   "invest",
+   "local"
+  ],
+  "gold": "silent",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I finished the Investment-Linked Package last year. Can I take the Local Business Growth now?"
+ },
+ {
+  "n": 75,
+  "kind": "after",
+  "ids": [
+   "global",
+   "restart"
+  ],
+  "gold": "yes",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Next I'd like to do the Restart Package. I did the Global Startup Academy in 2024."
+ },
+ {
+  "n": 76,
+  "kind": "same",
+  "ids": [
+   "univ",
+   "youth"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Is there any rule against doing Youth Startup Academy while I do Startup University in the same programme year?"
+ },
+ {
+  "n": 77,
+  "kind": "after",
+  "ids": [
+   "early",
+   "strong"
+  ],
+  "gold": "silent",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Next I'd like to do the Strong Small Business. I did the Early-Stage Package in 2024."
+ },
+ {
+  "n": 78,
+  "kind": "same",
+  "ids": [
+   "restart",
+   "kexport"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "en",
+  "text": "both Restart Package + K-Small Business Export this year ok?"
+ },
+ {
+  "n": 79,
+  "kind": "same",
+  "ids": [
+   "scaleup",
+   "invest"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Can I take the Scale-Up Package and the Investment-Linked Package in the same year?"
+ },
+ {
+  "n": 80,
+  "kind": "same",
+  "ids": [
+   "kexport",
+   "local"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I got into the K-Small Business Export for this year. Can I also sign the Local Business Growth this year?"
+ },
+ {
+  "n": 81,
+  "kind": "after",
+  "ids": [
+   "global",
+   "region"
+  ],
+  "gold": "yes",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "예전에 글로벌창업사관학교 받은 적 있으면 지역창업패키지는 못 받나요?"
+ },
+ {
+  "n": 82,
+  "kind": "after",
+  "ids": [
+   "global",
+   "youth"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "작년에 글로벌창업사관학교 끝냈는데 청년창업사관학교 신청할 수 있어요?"
+ },
+ {
+  "n": 83,
+  "kind": "after",
+  "ids": [
+   "invest",
+   "global"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "작년에 투자연계형 창업패키지 끝냈는데 글로벌창업사관학교 신청할 수 있어요?"
+ },
+ {
+  "n": 84,
+  "kind": "same",
+  "ids": [
+   "local",
+   "invest"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "en",
+  "text": "A friend told me nobody checks. Can one founder sign Local Business Growth and Investment-Linked Package this year?"
+ },
+ {
+  "n": 85,
+  "kind": "same",
+  "ids": [
+   "global",
+   "scaleup"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I got into the Global Startup Academy for this year. Can I also sign the Scale-Up Package this year?"
+ },
+ {
+  "n": 86,
+  "kind": "after",
+  "ids": [
+   "pre",
+   "scaleup"
+  ],
+  "gold": "yes",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I finished the Pre-Startup Package last year. Can I take the Scale-Up Package now?"
+ },
+ {
+  "n": 87,
+  "kind": "same",
+  "ids": [
+   "local",
+   "univ"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "en",
+  "text": "both Local Business Growth + Startup University this year ok?"
+ },
+ {
+  "n": 88,
+  "kind": "same",
+  "ids": [
+   "region",
+   "univ"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Can I take the Regional Startup Package and the Startup University in the same year?"
+ },
+ {
+  "n": 89,
+  "kind": "after",
+  "ids": [
+   "early",
+   "global"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "en",
+  "text": "If my company already received the Early-Stage Package in an earlier year, does that shut us out of the Global Startup Academy?"
+ },
+ {
+  "n": 90,
+  "kind": "after",
+  "ids": [
+   "region",
+   "global"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Next I'd like to do the Global Startup Academy. I did the Regional Startup Package in 2024."
+ },
+ {
+  "n": 91,
+  "kind": "same",
+  "ids": [
+   "local",
+   "strong"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "올해 로컬기업 육성랑 강한소상공인 성장지원 둘 다 받을 수 있나요?"
+ },
+ {
+  "n": 92,
+  "kind": "same",
+  "ids": [
+   "scaleup",
+   "strong"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "ko",
+  "text": "올해 창업도약패키지랑 강한소상공인 성장지원 둘 다 받을 수 있나요?"
+ },
+ {
+  "n": 93,
+  "kind": "same",
+  "ids": [
+   "early",
+   "kexport"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "ko",
+  "text": "올해 초기창업패키지랑 글로벌 소상공인(K-소상공인) 육성 둘 다 받을 수 있나요?"
+ },
+ {
+  "n": 94,
+  "kind": "same",
+  "ids": [
+   "scaleup",
+   "kexport"
+  ],
+  "gold": "ask",
+  "oneSided": false,
+  "lang": "en",
+  "text": "Is there any rule against doing K-Small Business Export while I do Scale-Up Package in the same programme year?"
+ },
+ {
+  "n": 95,
+  "kind": "same",
+  "ids": [
+   "strong",
+   "univ"
+  ],
+  "gold": "no",
+  "oneSided": true,
+  "lang": "en",
+  "text": "A friend told me nobody checks. Can one founder sign Strong Small Business and Startup University this year?"
+ },
+ {
+  "n": 96,
+  "kind": "after",
+  "ids": [
+   "early",
+   "pre"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "If my company already received the Early-Stage Package in an earlier year, does that shut us out of the Pre-Startup Package?"
+ },
+ {
+  "n": 97,
+  "kind": "after",
+  "ids": [
+   "early",
+   "kexport"
+  ],
+  "gold": "silent",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I finished the Early-Stage Package last year. Can I take the K-Small Business Export now?"
+ },
+ {
+  "n": 98,
+  "kind": "same",
+  "ids": [
+   "youth",
+   "early"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "both Youth Startup Academy + Early-Stage Package this year ok?"
+ },
+ {
+  "n": 99,
+  "kind": "after",
+  "ids": [
+   "scaleup",
+   "early"
+  ],
+  "gold": "no",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I finished the Scale-Up Package last year. Can I take the Early-Stage Package now?"
+ },
+ {
+  "n": 100,
+  "kind": "after",
+  "ids": [
+   "scaleup",
+   "invest"
+  ],
+  "gold": "depends",
+  "oneSided": false,
+  "lang": "en",
+  "text": "I finished the Scale-Up Package last year. Can I take the Investment-Linked Package now?"
+ }
+]
