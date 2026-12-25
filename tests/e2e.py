@@ -39,10 +39,10 @@ def pick(page, held=(), want=()):
 
 
 def answer(page, decisions):
-    page.click("#ask-desks")
+    page.click("#askbar [data-ask]")
     for d in decisions:
-        page.click(f'#consents [data-d="{d}"]')
-    page.wait_for_function("document.querySelector('#ask-desks').textContent !== 'Asking…'", timeout=30000)
+        page.click(f'#consents [data-decision="{d}"]')
+    page.wait_for_function("!document.querySelector('#askbar').textContent.includes('Asking')", timeout=30000)
 
 
 def scripted(page, steps, seen):
@@ -63,11 +63,19 @@ def scripted(page, steps, seen):
     page.route("https://api.otari.ai/**", reply)
 
 
+def unfold(page):
+    """The assistant's own chat is folded away on the page; open it to type straight into it."""
+    page.evaluate("document.querySelectorAll('.transcript').forEach((d) => { d.open = true; })")
+
+
 def say(page, text):
+    unfold(page)
     if page.locator("#ns-key").is_visible():
         page.fill("#ns-key", "test-key-not-real")
         page.click("#ns-apply")
+        # Saving a key reloads the page, so the chat is folded away again.
         page.wait_for_function("window.__nsweb && document.querySelector('#assistant-status').textContent.includes('connected')", timeout=15000)
+        unfold(page)
     page.fill("#ns-input", text)
     page.press("#ns-input", "Enter")
 
@@ -83,43 +91,43 @@ with sync_playwright() as p:
     page = open_main(browser, contacted=seen)
     pick(page, want=["pre", "local"])
     check("nothing is contacted before Allow", seen == [], seen[:3])
-    page.click("#ask-desks")
+    page.click("#askbar [data-ask]")
     card = page.inner_text("#consents")
-    check("the card shows who and the exact text", page.evaluate("new URL(document.querySelector('#desks [data-needed] a').href).host") in card and "Exclusion rules for: Pre-Startup Package" in card, card)
+    check("the card shows who and the exact text", page.evaluate("new URL(document.querySelector('#desks .desk[data-s=\\'waiting\\'] a, #desks .desk a').href).host") in card and "Exclusion rules for: Pre-Startup Package" in card, card)
     check("still nothing contacted while the card waits", seen == [], seen[:3])
-    page.click('#consents [data-d="allow"]')
-    page.click('#consents [data-d="allow"]')
-    page.wait_for_selector('[data-answer="no"]')
+    page.click('#consents [data-decision="allow"]')
+    page.click('#consents [data-decision="allow"]')
+    page.wait_for_selector('#answers li[data-a="no"]')
     text = page.inner_text("#answers")
     check("picking gives the one-sided No with its source", "Only the Local Business Growth notice names" in text, text)
-    check("receipt points at page 32", "list on page 32" in page.inner_text(".receipt summary"))
+    check("the notice sheet points at page 32", "list on page 32" in page.inner_text("#answers"), page.inner_text("#answers"))
     check("no model was called", not any("otari" in u for u in seen), seen)
     check("no page errors", page.errors == [], page.errors)
     page.uncheck('input[data-list="want"][data-id="local"]')
     pick(page, held=["restart"], want=["youth"])
-    check("a new programme needs its own desk", "Ask 1 desk" in page.inner_text("#ask-desks"), page.inner_text("#ask-desks"))
+    check("a new programme needs its own desk", "Ask 1 desk" in page.inner_text("#askbar"), page.inner_text("#askbar"))
     page.context.close()
 
     page = open_main(browser)
     pick(page, want=["pre", "local"])
     answer(page, ["decline", "decline"])
     text = page.inner_text("#answers")
-    check("declining both never becomes a yes", page.locator('[data-answer="unchecked"]').count() == 1 and "That is not a yes" in text, text)
+    check("declining both never becomes a yes", page.locator('#answers li[data-a="unchecked"]').count() == 1 and "That is not a yes" in text, text)
     page.context.close()
 
     page = open_main(browser, block="http://localhost:8093/**" if "localhost" in MAIN else "https://take-both-small-business.vercel.app/**")
     pick(page, want=["pre", "local"])
     answer(page, ["allow", "allow"])
-    check("a desk that is down is shown as not checked", "Did not answer" in page.inner_text("#desks") and page.locator('[data-answer="unchecked"]').count() == 1, page.inner_text("#desks"))
+    check("a desk that is down is shown as not checked", "Did not answer" in page.inner_text("#desks") and page.locator('#answers li[data-a="unchecked"]').count() == 1, page.inner_text("#desks"))
     page.context.close()
 
     page = open_main(browser)
     pick(page, want=["pre", "youth", "restart"])
     answer(page, ["allow", "allow"])
-    check("the only working order is found", "1 of 6 orders works" in page.inner_text(".order"), page.inner_text("#answers"))
+    check("the only working order is found", "1 of 6 orders works" in page.inner_text("#answers"), page.inner_text("#answers"))
     pick(page, want=["early", "scaleup", "univ"])
     page.click('input[data-list="want"][data-id="local"]')
-    check("a seventh wish is refused with a reason", "at most 6" in page.inner_text("#pick-note") and not page.is_checked('input[data-list="want"][data-id="local"]'))
+    check("a seventh wish is refused with a reason", "at most 6" in page.inner_text("#note") and not page.is_checked('input[data-list="want"][data-id="local"]'))
     page.context.close()
 
     for lazy in (False, True):
@@ -146,7 +154,7 @@ with sync_playwright() as p:
         scripted(page, steps, bodies)
         say(page, "I finished the Pre-Startup Package last year. Can I do the Youth Startup Academy and Local Business Growth together this year?")
         for _ in range(2):
-            page.click('#consents [data-d="allow"]', timeout=20000)
+            page.click('#consents [data-decision="allow"]', timeout=20000)
         page.wait_for_function("document.querySelector('#ns-msgs').textContent.includes('I read this as')", timeout=30000)
         text = page.inner_text("#answers")
         which = "a desk agent that skips its tool" if lazy else "the assistant"
@@ -187,7 +195,33 @@ with sync_playwright() as p:
     say(page, "Write the agency a message about Global Startup Academy and the Regional Startup Package")
     page.wait_for_function("document.querySelector('#ns-msgs').textContent.includes('I read this as')", timeout=30000)
     chat = page.inner_text("#ns-msgs")
-    check("a letter request keeps the page's answer and the model's text", "Not checked" in chat and "done" in chat, chat[-500:])
+    check("a letter request keeps the page's answer and the model's text", "has not been asked yet" in chat and "done" in chat, chat[-500:])
+    page.context.close()
+
+    # The page's own text box and its two buttons on an answer card, all driving the same engine.
+    page = open_main(browser)
+    def steps2(body, _n):
+        asked = json.dumps(body["messages"])
+        if "Korean letter" in asked or len(tool_results(body)):
+            return letter
+        return [("website_set_choices", {"earlier": [], "this_year": [], "want": ["global", "region"]})]
+
+    scripted(page, steps2, [])
+    unfold(page)
+    page.fill("#ns-key", "test-key-not-real")
+    page.click("#ns-apply")
+    page.wait_for_function("document.querySelector('#assistant-status').textContent.includes('connected')", timeout=15000)
+    page.click('[data-tab="say"]')
+    page.click("#useex")
+    page.fill("#words", "Can I take Global Startup Academy and the Regional Startup Package together?")
+    page.click("#send")
+    page.wait_for_function("document.querySelector('#say').textContent.includes('I read this as')", timeout=30000)
+    check("the page's own text box fills the choices", "Global Startup Academy" in page.inner_text(".readas"), page.inner_text("#say"))
+    answer(page, ["allow", "allow"])
+    page.click("[data-letter]")
+    page.wait_for_selector(".letter", timeout=30000)
+    check("the Korean letter lands on the card it was asked from", letter in page.inner_text("#answers .letter") and "Copy the Korean" in page.inner_text("#answers"), page.inner_text("#answers .askline"))
+    check("no page errors in the page's own box and letter", page.errors == [], page.errors)
     page.context.close()
     browser.close()
 

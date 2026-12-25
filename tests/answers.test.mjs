@@ -5,7 +5,7 @@ import { answers, answerLines, desksFor, namedIn, readReply, requestText } from 
 
 const all = Object.fromEntries(PROGRAMMES.map((p) => [p.id, { rules: p.rules, notice: p.notice }]));
 const only = (...ids) => Object.fromEntries(ids.map((id) => [id, all[id]]));
-const go = (held, want, rules = all) => answers({ held, want }, rules, PROGRAMMES, SITES);
+const go = (held, want, rules = all, status = {}) => answers({ held, want, status }, rules, PROGRAMMES, SITES);
 
 test("a ban written on one side only says which notice, and that the other never mentions it", () => {
   const [p] = go([], ["pre", "local"]).pairs;
@@ -29,6 +29,21 @@ test("one desk is enough for a no, and the unchecked side is still named", () =>
   assert.equal(p.answer, "no");
   assert.match(p.text, /was not checked/);
   assert.doesNotMatch(p.text, /never name/);
+});
+
+test("one side only is claimed after both desks answered, never before", () => {
+  const [half] = go([], ["pre", "local"], only("local")).pairs;
+  assert.equal(half.answer, "no");
+  assert.equal(half.oneSided, false, "the Pre-Startup desk has not spoken yet");
+  assert.equal(go([], ["pre", "local"]).pairs[0].oneSided, true);
+});
+
+test("a desk nobody asked, a desk you declined and a desk that failed are three different sentences", () => {
+  const say = (status) => go([], ["pre", "local"], only("pre"), status).pairs[0].text;
+  assert.match(say({}), /^The Small Business desk has not been asked yet\. That is not a yes\.$/);
+  assert.match(say({ semas: "declined" }), /^You declined the Small Business desk\. That is not a yes\.$/);
+  assert.match(say({ semas: "unreachable" }), /^The Small Business desk did not answer\. That is not a yes\.$/);
+  assert.match(go(["pre"], ["local"], only("pre"), { semas: "declined" }).after[0].text, /^You declined the Small Business desk\./);
 });
 
 test("order search text", () => {

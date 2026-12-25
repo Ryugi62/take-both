@@ -34,6 +34,8 @@ function site(id, template, net, extra) {
   cpSync(path.join(root, "sites", template), out, { recursive: true });
   cpSync(path.join(skill, "runtime"), path.join(out, "runtime"), { recursive: true });
   cpSync(path.join(root, "sites/styles.css"), path.join(out, "styles.css"));
+  cpSync(path.join(root, "sites/look.css"), path.join(out, "look.css"));
+  cpSync(path.join(root, "sites/PublicSans.woff2"), path.join(out, "PublicSans.woff2"));
   cpSync(path.join(root, "src/mount.js"), path.join(out, "mount.js"));
   for (const [file, text] of Object.entries(extra)) { mkdirSync(path.dirname(path.join(out, file)), { recursive: true }); writeFileSync(path.join(out, file), text); }
   writeFileSync(path.join(out, `${net.name}.hocon`), json(net.hocon));
@@ -47,7 +49,10 @@ for (const [id, info] of Object.entries(SITES)) {
   const own = PROGRAMMES.filter((p) => p.site === id);
   const html = readFileSync(path.join(root, "sites/desk/index.html"), "utf8")
     .replaceAll("__NAME__", info.name).replaceAll("__AGENCY__", info.agency).replaceAll("__AGENCY_KO__", info.agencyKo).replaceAll("__MAIN__", origins.main);
-  site(id, "desk", deskNetwork(info, own), { "desk-data.js": js({ DESK: info, PROGRAMMES: own }), "index.html": html });
+  // Names only for the other agencies' programmes: a rule here can name one, and the clause lists
+  // would otherwise be Korean only. No other agency's rules are shipped to a desk.
+  const names = Object.fromEntries(PROGRAMMES.map((p) => [p.id, p.en]));
+  site(id, "desk", deskNetwork(info, own), { "desk-data.js": js({ DESK: info, NAMES: names, PROGRAMMES: own }), "index.html": html });
 }
 
 const desks = Object.fromEntries(Object.entries(SITES).map(([id, s]) => [id, { name: s.name, network: s.network, url: origins[id] }]));

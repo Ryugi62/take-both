@@ -5,6 +5,22 @@ export const LABEL = {
 };
 
 const list = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
+const up = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/**
+ * Why a programme still has no clauses. A desk nobody asked, a desk the visitor declined and a desk
+ * that failed to answer are three different things, and none of them is a yes.
+ */
+export function notCheckedText(ids, book) {
+  const said = [];
+  for (const desk of [...new Set(ids.map((id) => book.desk(id)))]) {
+    const state = book.state(ids.find((id) => book.desk(id) === desk));
+    said.push(state === "declined" ? `You declined ${desk}.`
+      : state === "unreachable" ? `${up(desk)} did not answer.`
+        : `${up(desk)} has not been asked yet.`);
+  }
+  return `${said.join(" ")} That is not a yes.`;
+}
 
 /** One or two sentences for a same-year pair. `book` gives name(id), desk(id) and rules[id]. */
 export function sameYearText(a, b, result, book) {
@@ -24,7 +40,7 @@ export function sameYearText(a, b, result, book) {
     return `Neither notice names the other, but the ${list(from)} notice${from.length > 1 ? "s bar" : " bars"} other startup funding in general. Only the agency can say.`;
   }
   if (result.answer === "silent") return `Neither ban nor permission is written for ${both}. That is not a yes.`;
-  return `Not checked: ${list(result.missing.map((id) => book.desk(id)))} did not answer. That is not a yes.`;
+  return notCheckedText(result.missing, book);
 }
 
 /** The question to send the agency when the notices do not settle it. */
@@ -42,7 +58,7 @@ export function inOrderText(first, then, result, book) {
   if (result.answer === "depends") return `It depends. ${result.cond}`;
   if (result.answer === "yes") return `Yes. The ${now} notice allows it.${result.helps ? ` ${result.helps}` : ""}`;
   if (result.answer === "silent") return `The ${now} notice says nothing about an earlier ${before}. That is not a yes.`;
-  return `Not checked: ${book.desk(then)} did not answer. That is not a yes.`;
+  return notCheckedText([then], book);
 }
 
 /** What the order search found, or "" when nothing can be said yet. */

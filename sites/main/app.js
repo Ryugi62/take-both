@@ -11,13 +11,15 @@ export class App {
   static want = [];
   static collector = new Collector({ desks: DESKS, catalogue: CATALOGUE, onChange: () => App.draw() });
   static asking = false;
+  /** True once the assistant filled the choices from the visitor's own words. */
+  static read = false;
 
   static needed() {
     const ids = App.want.filter((id) => !App.collector.rules[id]);
     return desksFor(ids, CATALOGUE);
   }
 
-  static result() { return answers({ held: App.held, want: App.want }, App.collector.rules, CATALOGUE, DESKS); }
+  static result() { return answers({ held: App.held, want: App.want, status: App.collector.status }, App.collector.rules, CATALOGUE, DESKS); }
 
   static draw() { if (typeof document !== "undefined") render(App); }
 
@@ -81,7 +83,9 @@ export class App {
       if (!App.chosenThisTurn || !App.want.length) return result;
       await App.collector.finishAllowed(App.needed());
       const unused = App.unused([...App.held, ...App.want]);
-      const said = (unused.length ? `You also named ${unused.join(" and ")}, but I did not use it. Tick it on the page if it matters.\n\n` : "") + replyText(App, App.result(), CATALOGUE, DESKS);
+      App.read = true;
+      const said = (unused.length ? `You also named ${unused.join(" and ")}, but I did not use it. Tick it on the page if it matters.\n\n` : "")
+        + replyText({ held: App.held, want: App.want, status: App.collector.status }, App.result(), CATALOGUE, DESKS);
       result.text = letter ? `${said}\n\n${result.text}` : said;
       const last = engine.history.at(-1);
       if (last?.role === "assistant") last.content = result.text;

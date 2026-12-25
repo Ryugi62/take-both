@@ -1,6 +1,6 @@
 // Everything the page and the agent show for one set of choices. Pure: choices and collected clauses in, answers out.
 import { inOrder, plan, sameYear } from "./verdict.mjs";
-import { LABEL, askLine, inOrderText, planText, sameYearText } from "./words.mjs";
+import { LABEL, askLine, inOrderText, notCheckedText, planText, sameYearText } from "./words.mjs";
 
 const KINDS = ["past_no", "past_if", "past_yes", "other_year", "year_no", "year_all", "year_yes", "cap"];
 const SOURCE = "https://www.k-startup.go.kr/";
@@ -50,15 +50,17 @@ export function requestText(ids, catalogue) {
   return `Exclusion rules for: ${ids.map((id) => catalogue.find((c) => c.id === id).en).join("; ")}`;
 }
 
-export function answers({ held, want }, rules, catalogue, desks) {
+export function answers({ held, want, status = {} }, rules, catalogue, desks) {
   const row = (id) => catalogue.find((c) => c.id === id);
-  const book = { rules, name: (id) => row(id).en, ko: (id) => row(id).ko, desk: (id) => `the ${desks[row(id).site].name}` };
+  const book = { rules, name: (id) => row(id).en, ko: (id) => row(id).ko, desk: (id) => `the ${desks[row(id).site].name}`,
+    state: (id) => status[row(id).site] || "idle" };
   const withNotice = (receipts) => receipts.map((r) => ({ ...r, notice: rules[r.from].notice }));
   const pairs = [];
   want.forEach((a, i) => want.slice(i + 1).forEach((b) => {
     const r = sameYear(a, b, rules);
     pairs.push({ a, b, answer: r.answer, label: LABEL[r.answer], text: sameYearText(a, b, r, book), ask: askLine(a, b, r, book),
-      oneSided: r.answer === "no" && r.receipts.length === 1, receipts: withNotice(r.receipts) });
+      // One side only is a finding about two notices, so it waits until both desks have answered.
+      oneSided: r.answer === "no" && r.receipts.length === 1 && Boolean(rules[a] && rules[b]), receipts: withNotice(r.receipts) });
   }));
   const after = [];
   for (const first of held) for (const then of want) {
@@ -88,13 +90,14 @@ export function answerLines(result, catalogue) {
  * The assistant's reply, written here and not by the model: small models read a No and still say "you can take both".
  * It starts with what was understood, so a misread choice is easy to spot.
  */
-export function replyText({ held, want }, result, catalogue, desks) {
+export function replyText({ held, want, status = {} }, result, catalogue, desks) {
   const names = (ids) => ids.map((id) => catalogue.find((c) => c.id === id).en).join(", ");
   const lines = answerLines(result, catalogue);
+  const book = { desk: (site) => `the ${desks[site].name}`, state: (site) => status[site] || "idle" };
   return [
     `I read this as: ${held.length ? `you signed ${names(held)} in an earlier year; ` : ""}${want.length > 1 ? "this year or next, you want" : "now you want"} ${names(want)}.`,
     ...lines.sameYear, ...lines.afterEarlier, lines.order,
-    result.notChecked.length ? `Not checked: ${result.notChecked.map((id) => desks[id].name).join(", ")}. That is not a yes.` : "",
+    result.notChecked.length ? notCheckedText(result.notChecked, book) : "",
     "This answer is worked out from the notices, not written by the AI. The receipts are on the page. The agency decides.",
   ].filter(Boolean).join("\n\n");
 }

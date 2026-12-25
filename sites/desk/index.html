@@ -4,29 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>__NAME__</title>
+  <link rel="preload" href="PublicSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="look.css">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="desk-page.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <header>
-    <p><strong>Unofficial demo. Rules copied from public notices. Not run by the agency.</strong></p>
-    <h1>__NAME__</h1>
-    <p>What the 2026 notices of __AGENCY__ (<span lang="ko">__AGENCY_KO__</span>) say about combining programmes. This desk knows only its own notices. Another agency's notice can still say no.</p>
-    <p><a href="__MAIN__/">Check both sides on Take Both?</a></p>
-  </header>
-  <main>
-    <section aria-labelledby="programmes-title"><h2 id="programmes-title">Programmes</h2><div id="programmes"></div></section>
-    <section id="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask this desk</h2>
-      <p>Your words go to the AI provider you choose below.</p>
-      <p id="assistant-status" role="status">Connecting the assistant…</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
-        <div data-ns-slot="settings"></div>
+  <p class="unofficial">Unofficial demo. Rules copied from public notices. Not run by the agency.</p>
+  <main class="wrap">
+    <div style="position:relative">
+      <button class="theme" type="button" aria-label="Switch light and dark" style="position:absolute;right:0;top:24px"></button>
+      <header class="deskhead" style="padding-right:48px">
+        <h1>__NAME__</h1>
+        <p class="agency">__AGENCY__ <span lang="ko">__AGENCY_KO__</span></p>
+        <p class="only soft">What the 2026 notices say about combining programmes. This desk knows only its own notices. Another agency's notice can still say no.</p>
+        <p style="margin-top:10px"><a href="__MAIN__/"><b>Check both sides on Take Both?</b></a></p>
+      </header>
+    </div>
+    <div class="deskhalves">
+      <nav class="index" id="index" aria-label="Programmes"></nav>
+      <div>
+        <div id="programmes"></div>
+        <section class="askdesk dprog" id="assistant" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask this desk</h2>
+          <p id="assistant-status" role="status">Connecting the assistant…</p>
+          <details class="transcript">
+            <summary>Open the assistant and its AI model settings</summary>
+            <div id="agent-app">
+              <div data-ns-slot="header"></div>
+              <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+              <div data-ns-slot="settings"></div>
+            </div>
+          </details>
+          <p class="small soft" style="margin-top:12px">Your words go to the AI provider you choose in those settings. Everything above can be read without a key.</p>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
 </body>
 </html>

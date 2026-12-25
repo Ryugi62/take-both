@@ -1,5 +1,11 @@
-/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
+/* Assistant layout. Loaded after look.css, which sets the palette this reads. */
 .assistant { margin-top: 48px; }
+
+/* The assistant's own chat is folded away: the page's own text box calls the same engine.
+   It opens for the full transcript, and for the AI model settings that take the visitor's key. */
+.transcript { margin-top: 28px; border-top: 1.5px solid var(--ink); padding-top: 8px; }
+.transcript > summary { padding: 12px 0; }
+#assistant-status { font-size: 14px; color: var(--soft); margin-top: 8px; }
 
 /* The runtime reads these variables for its chat, settings and agent panels.
    The chat background below also uses --ns-bg. White text sits on --ns-primary (the
@@ -7,15 +13,16 @@
    (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
    --ns-accent also underlines the chat header. */
 #agent-app {
-  --ns-font: system-ui, sans-serif;
-  --ns-bg: #ffffff;
-  --ns-fg: #1f2328;
-  --ns-primary: #2563eb;
-  --ns-accent: #2563eb;
-  --ns-border: #d0d7de;
-  --ns-panelbg: #ffffff;
-  --ns-msgbg: #f6f8fa;
-  --ns-muted: #59636e;
+  --ns-font: var(--sans);
+  --ns-bg: var(--bg);
+  --ns-fg: var(--ink);
+  /* White text sits on these two, in both themes, so they stay a fixed blue instead of the ink. */
+  --ns-primary: #1b4fd1;
+  --ns-accent: #1b4fd1;
+  --ns-border: var(--edge);
+  --ns-panelbg: var(--bg);
+  --ns-msgbg: var(--panel);
+  --ns-muted: var(--soft);
 }
 
 .assistant-panels {
@@ -60,7 +67,7 @@
 #agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
 /* The runtime's message rule hides the partner consent card's own background, and its
    Decline label then has too little contrast. */
-#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-consent { background: var(--panel); }
 /* While a consent card waits, the status line above it already says "Contacting", though
    nothing has been sent. Hide it until the visitor answers. */
 #agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
