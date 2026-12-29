@@ -49,10 +49,11 @@ export class App {
 
   /**
    * The page promises that earlier funding stays on it and that only wanted programmes are asked about.
-   * A model does not always keep to that, so once the choices are filled the page holds it to them.
+   * A model does not always keep to that, so the page holds it to the choices. Before this turn's
+   * words have filled them nobody knows what is needed, so the assistant may not ask any desk yet.
    */
-  static mayAsk(desk, text) {
-    if (!App.chosenThisTurn) return true;
+  static mayAsk(desk, text, byAssistant) {
+    if (byAssistant && !App.chosenThisTurn) return false;
     return desk in App.needed() && !namedIn(text, CATALOGUE).some((id) => App.held.includes(id) && !App.want.includes(id));
   }
 

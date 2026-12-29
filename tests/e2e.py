@@ -406,6 +406,55 @@ with sync_playwright() as p:
           and "You declined" not in page.inner_text("#desks") and "I read this as" in page.inner_text("#say"), (asked, page.inner_text("#desks"), page.inner_text("#say")))
     page.context.close()
 
+    # The same model can ask before it has filled the choices at all, so the page cannot yet tell what is
+    # needed. It refuses then too, also a desk the visitor once always allowed, and the needed desk still follows.
+    for case in ("nothing ticked", "choices ticked", "desk always allowed"):
+        seen, bodies_early = [], []
+        page = open_main(browser, contacted=seen)
+        if case != "nothing ticked":
+            page.click('[data-tab="pick"]')
+        if case == "choices ticked":
+            pick(page, held=["pre"], want=["youth"])
+        unfold(page)
+        page.fill("#ns-key", "test-key-not-real")
+        page.click("#ns-apply")
+        page.wait_for_function("window.__nsweb && document.querySelector('#assistant-status').textContent.includes('connected')", timeout=15000)
+        if case == "desk always allowed":
+            pick(page, want=["pre"])
+            answer(page, ["always"])
+            page.uncheck('input[data-list="want"][data-id="pre"]')
+
+        def steps(body, _n):
+            tools = [t["function"]["name"] for t in body.get("tools", [])]
+            done = len(tool_results(body))
+            if "website_get_exclusion_rules" in tools:
+                return "Noted." if done else [("website_get_exclusion_rules", {"programmes": ["youth" if "Youth" in json.dumps(body["messages"][-1]) else "pre"]})]
+            peers = {("sme" if "sme" in n else "pre"): n for n in tools if not n.startswith("website_") and ("sme" in n or "startup_agency" in n)}
+            return [[(peers["pre"], {"request": "Exclusion rules for: Pre-Startup Package"})],
+                    [("website_set_choices", {"earlier": ["pre"], "this_year": [], "want": ["youth"]})],
+                    [(peers["sme"], {"request": "Exclusion rules for: Youth Startup Academy"})],
+                    "Done."][min(done, 3)]
+
+        host = page.evaluate("[...document.querySelectorAll('#desks .desk')].find((d) => d.textContent.includes('Startup Agency')).querySelector('a').href")
+        seen.clear()
+        scripted(page, steps, bodies_early)
+        say(page, "I finished the Pre-Startup Package last year. Can I do the Youth Startup Academy?")
+        page.click('[data-tab="say"]')
+        asked = []
+        for _ in range(200):
+            page.wait_for_timeout(100)
+            if page.locator("#consents .sent").count():
+                asked.append(page.inner_text("#consents .sent"))
+                page.click('#consents [data-decision="allow"]')
+            elif page.locator("#say .readas, #note .note").count() and page.locator("#answers li").count():
+                break
+        told = [b for b in bodies_early if "website_get_exclusion_rules" in json.dumps(b.get("tools", [])) and any("Pre-Startup Package" in json.dumps(m) for m in b["messages"] if m["role"] == "user")]
+        check(f"asked before the choices were filled, earlier funding stays here ({case})",
+              asked == ["Exclusion rules for: Youth Startup Academy"] and not any(host in u for u in seen) and not told, (asked, [u for u in seen if host in u], len(told)))
+        check(f"and the needed desk still answers ({case})", "I read this as" in page.inner_text("#say") and "Youth Startup Academy" in page.inner_text("#answers")
+              and "Not checked" not in page.inner_text("#answers") and page.errors == [], (page.inner_text("#say"), page.inner_text("#answers"), page.errors))
+        page.context.close()
+
     # The desks answered and then the model ran out of time retelling it. The page works the answer
     # out itself, so this is not a failure. A model lost before the desks were asked still is one.
     for case, lost_after, fine in (("after the desks answered", 3, True), ("before any desk was asked", 1, False)):

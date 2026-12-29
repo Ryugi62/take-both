@@ -37,7 +37,7 @@ For founders in Korea (and the people who advise them) who are about to sign a s
 - AC-1 Given two programmes and no key, when the visitor allows both desks, then the answer and its receipt appear. (`tests/e2e.py`)
 - AC-2 Given a card is open, when nothing was pressed, then no request has left for a desk. (`tests/e2e.py`)
 - AC-3 Given a desk was declined or is down, then the pair says Not checked. (`tests/e2e.py`, `tests/answers.test.mjs`)
-- AC-4 Given a sentence, when the assistant runs, then earlier funding is not sent to a desk. (`tests/e2e.py`)
+- AC-4 Given a sentence, when the assistant runs, then earlier funding is not sent to a desk, also when the model asks before filling the choices or the desk was always allowed. The needed desk can still be asked after that. (`tests/e2e.py`)
 - AC-5 Given a desk agent that skips its tool, when it was allowed, then the page reads the clauses itself. (`tests/e2e.py`)
 - AC-6 Every Korean sentence is found on the page it cites. (`tests/quotes.test.mjs`)
 - AC-7 A desk's reply counts only for its own programmes and only with a source. (`tests/answers.test.mjs`)

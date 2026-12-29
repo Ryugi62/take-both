@@ -48,14 +48,20 @@ export class Collector {
 
   /**
    * Watch the runtime: which desks the visitor allowed, and what each desk's read returned.
-   * `mayAsk(desk, text)` lets the page refuse a contact the model made up before anyone is shown it.
+   * `mayAsk(desk, text, byAssistant)` lets the page refuse a contact the model made up before anyone is shown it.
+   * The assistant's requests are checked ahead of the runtime, which lets an always allowed desk through without a card.
    */
   attach(engine, mayAsk = () => true) {
     this.engine = engine;
+    this.request = engine.requestConsent.bind(engine);
+    engine.requestConsent = async (info, composition) => {
+      const desk = this.deskAt(info.peerOrigin);
+      return desk && !mayAsk(desk, info.requestText, true) ? "decline" : this.request({ ...info, byAssistant: true }, composition);
+    };
     const show = engine.onConsent;
     engine.onConsent = async (info) => {
       const desk = this.deskAt(info.peerOrigin);
-      if (desk && !mayAsk(desk, info.requestText)) return "decline";
+      if (desk && !mayAsk(desk, info.requestText, info.byAssistant)) return "decline";
       if (desk) this.set(desk, "waiting");
       const decision = await show(info);
       // "cancel" is the page taking its own question back, after the visitor unticked what it was for.
@@ -79,7 +85,7 @@ export class Collector {
   /** Ask one desk by picking. The visitor's answer comes first. */
   async ask(desk, ids) {
     const { url, name } = this.desks[desk];
-    const decision = await this.engine.requestConsent({ kind: "network", peerLabel: name, peerOrigin: new URL(url).host, requestText: requestText(ids, this.catalogue) });
+    const decision = await this.request({ kind: "network", peerLabel: name, peerOrigin: new URL(url).host, requestText: requestText(ids, this.catalogue) });
     if (decision !== "allow") {
       if (decision !== "decline") this.set(desk, "idle");
       return;
