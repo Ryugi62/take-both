@@ -55,6 +55,8 @@ def scripted(page, steps, seen):
         body = json.loads(route.request.post_data)
         seen.append(body)
         step = steps(body, len(seen))
+        if step is None:
+            return route.fulfill(status=400, headers={"access-control-allow-origin": "*", "content-type": "application/json"}, body=json.dumps({"error": {"message": "lost"}}))
         message = {"role": "assistant", "content": step if isinstance(step, str) else None}
         if not isinstance(step, str):
             message["tool_calls"] = [{"index": i, "id": f"c{len(seen)}_{i}", "type": "function", "function": {"name": n, "arguments": json.dumps(a)}} for i, (n, a) in enumerate(step)]
@@ -367,6 +369,40 @@ with sync_playwright() as p:
                 seen = 0 <= box["y"] and box["y"] + box["height"] <= h
                 check(f"a letter that failed ({case}) from the {place} at {w} is in view" + ("" if edge else " and the page stays put"),
                       seen and (edge or after == before), (box, h, before, after))
+        page.context.close()
+
+    # The desks answered and then the model ran out of time retelling it. The page works the answer
+    # out itself, so this is not a failure. A model lost before the desks were asked still is one.
+    for case, lost_after, fine in (("after the desks answered", 3, True), ("before any desk was asked", 1, False)):
+        page = open_main(browser)
+
+        def steps(body, _n):
+            tools = [t["function"]["name"] for t in body.get("tools", [])]
+            done = len(tool_results(body))
+            if "website_get_exclusion_rules" in tools:
+                ids = ["youth"] if "Youth" in json.dumps(body["messages"][-1]) else ["local"]
+                return "Noted." if done else [("website_get_exclusion_rules", {"programmes": ids})]
+            if done >= lost_after:
+                return None
+            if done == 0:
+                return [("website_set_choices", {"earlier": [], "this_year": [], "want": ["youth", "local"]})]
+            todo = json.loads(tool_results(body)[0]["content"])
+            ask = todo.get("askNow") or todo.get("result", {}).get("askNow") or todo["receipts"][0]["result"]["askNow"]
+            return [(a["tool"], {"request": a["request"]}) for a in ask]
+
+        scripted(page, steps, [])
+        say(page, "Can I do the Youth Startup Academy and Local Business Growth together?")
+        page.click('[data-tab="say"]')
+        if fine:
+            for _ in range(2):
+                page.click('#consents [data-decision="allow"]', timeout=20000)
+        page.wait_for_selector("#say .readas, #note .note", timeout=60000)
+        page.wait_for_timeout(300)
+        said, note, text = page.inner_text("#say"), page.inner_text("#note"), page.inner_text("#answers")
+        if fine:
+            check(f"a model lost {case} does not hide the page's answer", "I read this as" in said and note.strip() == "" and "Not in the same year" in text, (said, note, text))
+        else:
+            check(f"a model lost {case} is still said to have failed", "did not go through" in note and "I read this as" not in said, (said, note))
         page.context.close()
 
     page = open_main(browser)

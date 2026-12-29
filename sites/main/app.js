@@ -89,7 +89,15 @@ export class App {
     engine.runTurn = async (...args) => {
       App.chosenThisTurn = App.reminded = letter = false;
       App.words = args[0];
-      const result = await run(...args);
+      let result;
+      try { result = await run(...args); } catch (error) {
+        // Once every desk has answered or been declined, the page works the answer out itself, so a
+        // model that ran out of time retelling it has cost the visitor nothing.
+        const settled = App.chosenThisTurn && App.want.length
+          && Object.keys(App.needed()).every((desk) => ["asking", "declined", "unreachable"].includes(App.collector.status[desk]));
+        if (!settled || error?.name === "AbortError") throw error;
+        result = { text: "" };
+      }
       if (!App.chosenThisTurn || !App.want.length) return result;
       await App.collector.finishAllowed(App.needed());
       const unused = App.unused([...App.held, ...App.want]);
