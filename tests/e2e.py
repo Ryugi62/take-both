@@ -371,6 +371,41 @@ with sync_playwright() as p:
                       seen and (edge or after == before), (box, h, before, after))
         page.context.close()
 
+    # A model can ask a desk nobody needs, about funding the visitor already had. The page says that
+    # stays here, so it refuses by itself: no card, no contact.
+    seen = []
+    page = open_main(browser, contacted=seen)
+
+    def steps(body, _n):
+        tools = [t["function"]["name"] for t in body.get("tools", [])]
+        done = len(tool_results(body))
+        if "website_get_exclusion_rules" in tools:
+            return "Noted." if done else [("website_get_exclusion_rules", {"programmes": ["youth"]})]
+        if done == 0:
+            return [("website_set_choices", {"earlier": ["pre"], "this_year": [], "want": ["youth"]})]
+        if done == 1:
+            peers = {("sme" if "sme" in n else "pre"): n for n in tools if not n.startswith("website_") and ("sme" in n or "startup_agency" in n)}
+            return [(peers["pre"], {"request": "Exclusion rules for: Pre-Startup Package"}), (peers["sme"], {"request": "Exclusion rules for: Youth Startup Academy"})]
+        return "Done."
+
+    scripted(page, steps, [])
+    say(page, "I finished the Pre-Startup Package last year. Can I do the Youth Startup Academy?")
+    page.click('[data-tab="say"]')
+    page.wait_for_selector("#consents .sent", timeout=20000)
+    asked = [page.inner_text("#consents .sent")]
+    page.click('#consents [data-decision="allow"]')
+    for _ in range(100):
+        page.wait_for_timeout(100)
+        if page.locator("#consents .sent").count():
+            asked.append(page.inner_text("#consents .sent"))
+            page.click('#consents [data-decision="allow"]')
+        if page.locator("#say .readas, #note .note").count():
+            break
+    check("a desk nobody needs is never asked about earlier funding", asked == ["Exclusion rules for: Youth Startup Academy"]
+          and not any(page.evaluate("[...document.querySelectorAll('#desks .desk')].find((d) => d.textContent.includes('Startup Agency')).querySelector('a').href") in u for u in seen)
+          and "You declined" not in page.inner_text("#desks") and "I read this as" in page.inner_text("#say"), (asked, page.inner_text("#desks"), page.inner_text("#say")))
+    page.context.close()
+
     # The desks answered and then the model ran out of time retelling it. The page works the answer
     # out itself, so this is not a failure. A model lost before the desks were asked still is one.
     for case, lost_after, fine in (("after the desks answered", 3, True), ("before any desk was asked", 1, False)):

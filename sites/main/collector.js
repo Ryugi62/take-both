@@ -46,12 +46,16 @@ export class Collector {
     this.keep();
   }
 
-  /** Watch the runtime: which desks the visitor allowed, and what each desk's read returned. */
-  attach(engine) {
+  /**
+   * Watch the runtime: which desks the visitor allowed, and what each desk's read returned.
+   * `mayAsk(desk, text)` lets the page refuse a contact the model made up before anyone is shown it.
+   */
+  attach(engine, mayAsk = () => true) {
     this.engine = engine;
     const show = engine.onConsent;
     engine.onConsent = async (info) => {
       const desk = this.deskAt(info.peerOrigin);
+      if (desk && !mayAsk(desk, info.requestText)) return "decline";
       if (desk) this.set(desk, "waiting");
       const decision = await show(info);
       // "cancel" is the page taking its own question back, after the visitor unticked what it was for.

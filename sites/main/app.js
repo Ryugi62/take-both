@@ -47,6 +47,15 @@ export class App {
   /** Names the visitor wrote that are in none of the given choices. */
   static unused(ids) { return namedIn(App.words, CATALOGUE).filter((id) => !ids.includes(id)).map((id) => CATALOGUE.find((c) => c.id === id).en); }
 
+  /**
+   * The page promises that earlier funding stays on it and that only wanted programmes are asked about.
+   * A model does not always keep to that, so once the choices are filled the page holds it to them.
+   */
+  static mayAsk(desk, text) {
+    if (!App.chosenThisTurn) return true;
+    return desk in App.needed() && !namedIn(text, CATALOGUE).some((id) => App.held.includes(id) && !App.want.includes(id));
+  }
+
   /** Ask every desk that is still needed, one after another. */
   static async askDesks() {
     if (App.asking) return;
